@@ -4,9 +4,9 @@
 
 No public Windows package is available yet. The following instructions apply once a release is published. In the meantime, see [building from source](../CONTRIBUTING.md#build-from-source).
 
-1. Download the complete Windows x64 ZIP from the [official releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases). Compare its SHA-256 with the matching release checksum.
-2. Extract the entire folder into a new, writable location with enough space for both versions. Keep `MANIFEST.json` and `FPVChaseAndTag.Updater.exe` beside `FPVChaseAndTag.exe`. Launch the application from the extracted folder.
-3. Open **Settings → Application updates**. Choose **Download and update** when a newer version is available. Optional startup checks run at most once every 12 hours after a successful check.
+For a fresh copy, download the Windows x64 ZIP from the [official releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases). Choose **Extract All** in a new folder and double-click `FPVChaseAndTag.exe`. Keep the files together. See [first launch help](../SUPPORT.md#first-launch) if needed.
+
+To update an existing copy, open **Settings → Application updates** and choose **Download and update** when a newer version is available. Optional startup checks run at most once every 12 hours after a successful check.
 
 Earlier beta installations use a [separate update channel](private-updates.md). Public releases support anonymous checks. When the app lacks a configured repository, it uses the official repository above.
 

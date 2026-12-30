@@ -151,6 +151,18 @@ try {
     foreach ($body in @($actual, $privateBody)) {
         $end = $body.IndexOf('<!-- FPVCT-LAUNCHER-NOTES-V1:END -->', [StringComparison]::Ordinal)
         $download = $body.IndexOf("[Download the Windows x64 ZIP]($repo/releases/download/v1.2.3/$zipName)", [StringComparison]::Ordinal)
+        $optional = $body.IndexOf('<details>', $download, [StringComparison]::Ordinal)
+        $close = $body.IndexOf('</details>', [StringComparison]::Ordinal)
+        if ($optional -le $download -or $close -le $optional) {
+            throw 'Keep optional download checks in a collapsed section after the launch instructions.'
+        }
+        $steps = $body.Substring($download, $optional - $download)
+        $checks = $body.Substring($optional, $close - $optional)
+        if ($steps -notmatch '(?s)Extract All.*FPVChaseAndTag\.exe' -or
+            $steps -match 'PowerShell|Get-FileHash|SHA256SUMS|SHA-256|Unblock' -or
+            -not $checks.Contains('SHA256SUMS.txt') -or -not $checks.Contains("ZIP SHA-256 ``$sha``")) {
+            throw 'The portable app must start from one extracted ZIP with optional checksum instructions.'
+        }
         foreach ($link in @(
             "$repo/blob/v1.2.3/THIRD_PARTY_NOTICES.md",
             "$repo/blob/v1.2.3/third_party/release/DOTNET-WINDOWS-LIBRARY-LICENSE.txt",
@@ -161,6 +173,15 @@ try {
             if ($end -lt 0 -or $position -le $end -or $position -ge $download) {
                 throw 'Place the component terms and matching source outside the launcher notes and before the download.'
             }
+        }
+    }
+    foreach ($page in 'README.md', 'SUPPORT.md') {
+        $markdown = Get-Content -LiteralPath (Join-Path $root $page) -Raw
+        $intro = [regex]::Match($markdown, '(?ms)^## (?:Get started|First launch)\r?\n.*?(?=^<details>|^## |\z)').Value
+        if ([regex]::Matches($intro, '(?m)^\d+\. ').Count -ne 3 -or
+            $intro -notmatch '(?s)Windows x64 ZIP.*Extract All.*FPVChaseAndTag\.exe' -or
+            $intro -match 'PowerShell|Get-FileHash|SHA256SUMS|SHA-256|Unblock') {
+            throw "Keep the three-step portable launch separate from optional verification in $page."
         }
     }
     $guide = Get-Content -LiteralPath (Join-Path $root 'packaging/app/START-HERE.txt') -Raw
