@@ -28,6 +28,8 @@ The Windows x64 runtime package and the matching Microsoft source revision provi
 
 ## Microsoft distribution terms
 
+**Release decision for the source preview.** Keep the single portable ZIP design. Windows binaries remain on hold pending the [distributor review and acceptance record](windows-distribution.md). Source publication, asset clearance and a successful package build do not record acceptance.
+
 The [Windows licensing overview](https://github.com/dotnet/core/blob/main/license-information-windows.md) distinguishes binary terms from the MIT source and package metadata. It assigns the runtime embedded in both single-file executables, PresentationNative, vcruntime140 and wpfgfx to the [.NET Library License](https://dotnet.microsoft.com/en-us/dotnet_library_license.htm). The .NET SDKs 10.0.402 and 10.0.405 for Windows supplied a separate `LICENSE.txt`, preserved in full, including the original bilingual terms, as `DOTNET-WINDOWS-LIBRARY-LICENSE.txt`. The online and installed editions differ in wording. Review the edition governing the actual build.
 
 The packaged `D3DCompiler_47_cor3.dll` matched the x64 `Redist/D3D/d3dcompiler_47.dll` shipped by Windows SDK 10.0.26100.0, file version 10.0.26100.7705, SHA-256 `A05F99734F7C4822FEFC12B367AF21FD0976ED6608752FB1E1E80B6ECE7ECBBB`. See the [Windows SDK license](https://learn.microsoft.com/en-us/legal/windows-sdk/license) and [WPF redistributable design](https://github.com/dotnet/wpf/blob/main/Documentation/redistributables.md).

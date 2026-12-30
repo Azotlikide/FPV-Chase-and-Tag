@@ -6,7 +6,7 @@ This page makes optional data sharing, diagnostic recording, diagnostic export, 
 
 ## Controls
 
-- **Share Steam profile** controls whether the locally chosen public profile identity may be shared with match peers; the default is enabled for the current preference version.
+- **Share Steam profile** controls whether match peers receive your Steam display name and picture. It starts on for a new profile. Upgrades keep the saved choice. If the saved choice is missing or unreadable, sharing stays off.
 - **Record detailed diagnostics** enables bounded product diagnostic capture.
 - **Export diagnostics** creates a user-selected redacted diagnostic bundle; progress and cancellation are shown.
 - **Save runs** controls local run-report archiving.

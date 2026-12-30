@@ -21,13 +21,15 @@ and repository settings describe the original experiment. For current
 instructions use the [player guide](ui.md), [update guide](application-updates.md)
 and [release rule](release-readiness.md#release-rule).
 
-## `0.9.21` candidate — 29 December 2026
+## `0.9.21` candidate — 30 December 2026
 
 Package checksum pending the verified release workflow.
 
 This public source tree has no published Windows binary yet. Its first commit starts a new history. The update client, package metadata and release notes target [the public repository](https://github.com/Azotlikide/FPV-Chase-and-Tag). The [release checklist](release-readiness.md) applies before a version can be tagged.
 
-The [CodeQL workflow](../.github/workflows/codeql.yml) covers C#, JavaScript/TypeScript and GitHub Actions. Check the analysis jobs on the exact public commit. An earlier private availability check skipped analysis.
+On public commit [5b33b9d](https://github.com/Azotlikide/FPV-Chase-and-Tag/commit/5b33b9da5b991cc6953e4f1566699e87d81612b8), [CodeQL](https://github.com/Azotlikide/FPV-Chase-and-Tag/actions/runs/52676670664) completed C#, JavaScript/TypeScript and GitHub Actions analysis. [Windows CI](https://github.com/Azotlikide/FPV-Chase-and-Tag/actions/runs/52676670722), [source quality](https://github.com/Azotlikide/FPV-Chase-and-Tag/actions/runs/52676670790) and [UI compatibility](https://github.com/Azotlikide/FPV-Chase-and-Tag/actions/runs/52676670662) also passed. Recheck each later candidate on its own commit.
+
+On 30 December the existing service answered the protocol 1 health check. The separate readiness route returned HTTP 404, so configuration, storage and capacity remain unverified. No room was created. No service was deployed. See [room service operations](signaling-operations.md).
 
 The clean-checkout command `tools/test.ps1 -SkipNativeProcessTests` excludes the generated native networking, GNS security and private-LAN-interface fixtures. Separate isolated runs are needed to cover those paths. The CI package uses an example signaling origin and no private update client. It never deploys a service.
 

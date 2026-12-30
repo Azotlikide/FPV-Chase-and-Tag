@@ -14,15 +14,20 @@ summary is tracked, while the detailed maintainer log is local.
 
 - Publish only an existing stable `vMAJOR.MINOR.PATCH` tag matching
   `build/Version.props`. Numeric components use the launcher's 0–999 range
-  without leading zeroes. Both the portable release and the unpublished
-  signed installer draft use the complete tag as their only title.
+  without leading zeroes. Derive the expected Windows file version by
+  appending `.0` to the declared application version. The policy test
+  checks this relationship without pinning a release number. Both the
+  portable release and the unpublished signed installer draft use the
+  complete tag as their only title.
 - Replace the descriptive title input with a required 8–96 character
   single-line summary. It opens the Markdown body. Preserve the versioned
   launcher markers and the exact changelog change and validation bullets.
   Keep the unsigned ZIP warning, tag-specific evidence, download links,
   digest and private bridge guidance outside those markers.
 - Require a reviewed commit on `main` and successful CI, source quality and
-  hosted Windows UI push runs for that commit. Keep the approval variables,
+  hosted Windows UI push runs for that commit. Public releases additionally
+  require [all three CodeQL analyses](0023-explicit-codeql-availability-gate.md#public-release-evidence)
+  from the exact commit's push to `main`. Keep the approval variables,
   protected environment, license checks, signing restrictions and private
   repository version limit. Reject a dirty tagged checkout before building
   and recheck the source before archiving. CI's disposable tag points at the

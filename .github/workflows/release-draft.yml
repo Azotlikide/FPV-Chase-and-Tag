@@ -113,6 +113,26 @@ jobs:
           require_successful_push_run 'quality.yml' 'source-quality validation'
           require_successful_push_run 'ui-compatibility.yml' 'hosted Windows UI compatibility'
 
+      - name: Require all three CodeQL analyses for the public release commit
+        if: ${{ github.event.repository.private != true }}
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EXPECTED_RELEASE_SHA: ${{ steps.resolve-release-sha.outputs.release-sha }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $actions = "repos/$env:GITHUB_REPOSITORY/actions"
+          $runs = gh api --method GET "$actions/workflows/codeql.yml/runs" `
+            -f branch=main -f event=push -f "head_sha=$env:EXPECTED_RELEASE_SHA" -f per_page=1 | ConvertFrom-Json
+          $run = $runs.workflow_runs[0]
+          [long] $runId = $run.id
+          if ($runId -le 0) { throw 'No CodeQL push run found for the public release commit.' }
+          $jobList = gh api --method GET "$actions/runs/$runId/jobs" `
+            -f filter=latest -f per_page=100 | ConvertFrom-Json
+          $env:GH_TOKEN = $null
+          ./tools/assert-release-codeql.ps1 -ExpectedSha $env:EXPECTED_RELEASE_SHA -Run $run -JobList $jobList
+
       - name: Require explicit immutable release configuration
         env:
           PUBLIC_RELEASE_ASSETS_APPROVED: ${{ vars.PUBLIC_RELEASE_ASSETS_APPROVED }}
@@ -184,12 +204,17 @@ jobs:
             throw "Release checkout mismatch: expected $($env:EXPECTED_RELEASE_SHA), observed $actual."
           }
 
+      - name: Check the configured signaling Worker before building the public ZIP
+        if: ${{ github.event.repository.private != true && inputs.kind == 'portable-release' }}
+        shell: pwsh
+        run: ./tools/assert-signaling-ready.ps1
+
       - name: Enable long paths for the pinned native dependency checkout
         shell: pwsh
         run: git config --global core.longpaths true
 
       - name: Install .NET SDK
-        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
           global-json-file: global.json
 
@@ -198,7 +223,7 @@ jobs:
         run: ./tools/assert-release-licenses.ps1 -VerifySdk
 
       - name: Install Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: "22.23.4"
           cache: npm
@@ -213,7 +238,7 @@ jobs:
         run: ./tools/fetch-package-dependencies.ps1
 
       - name: Restore verified vcpkg binary packages
-        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~\AppData\Local\vcpkg\archives
           key: windows-vcpkg-${{ vars.PINNED_VCPKG_COMMIT }}-${{ hashFiles('tools/build-gns-ice.ps1') }}

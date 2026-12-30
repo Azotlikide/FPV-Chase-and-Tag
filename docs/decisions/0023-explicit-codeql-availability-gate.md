@@ -5,9 +5,9 @@
 
 ## Context
 
-The first CodeQL workflow run after the private repository was created built the project, then failed while uploading results with `Resource not accessible by integration` and `Code scanning is not enabled for this repository`. This does not identify a defect in the analyzed code: the code-scanning API is unavailable to this private repository without GitHub Advanced Security (GHAS).
+The first CodeQL run in the earlier private repository built the project, then failed to upload results with `Resource not accessible by integration` and `Code scanning is not enabled for this repository`. That repository lacked GitHub Advanced Security (GHAS). The separate public repository runs all three analyses.
 
-Automatically retrying, ignoring the upload error, or marking the step `continue-on-error` would create a false green result. Removing CodeQL instead would prevent automatic activation when the repository becomes public.
+Ignoring the upload error would have misreported that private run. The workflow keeps its explicit fallback for private checkouts.
 
 ## Decision
 
@@ -19,7 +19,7 @@ The `github/codeql-action/init` and `github/codeql-action/analyze` actions must 
 
 ## Consequences
 
-- On an eligible trigger, a public repository runs C#, JavaScript/TypeScript and GitHub Actions analysis. After a visibility change, run the workflow manually on the reviewed commit and check all three analysis jobs and their results before releasing.
+- On an eligible trigger, a public repository runs C#, JavaScript/TypeScript and GitHub Actions analysis. A public release requires all three analyses from the latest `main` push run for the exact tagged commit. Manual and scheduled runs remain useful for investigation.
 - A private repository without GHAS reports an explicit skip instead of repeating an integration error or implying a successful analysis.
 - A private repository with GHAS requires a deliberate owner action after the service is actually enabled.
 - A green workflow containing only the `SKIP` job cannot be cited as CodeQL evidence.
@@ -28,3 +28,9 @@ The `github/codeql-action/init` and `github/codeql-action/analyze` actions must 
 ## Scheduling and eligibility
 
 The [workflow](../../.github/workflows/codeql.yml) checks eligibility on pushes and pull requests targeting the configured branches, on Mondays at 04:23 UTC and on manual runs. [GitHub Actions usage](https://docs.github.com/en/billing/concepts/product-billing/github-actions) resets each billing cycle. That allowance does not enable [private code scanning](https://docs.github.com/en/code-security/reference/code-scanning/troubleshoot-analysis-errors/private-repository-enablement). For a private repository, GitHub requires an eligible organization plan with GitHub Code Security enabled. A private personal repository cannot qualify through a variable or a fresh allowance.
+
+## Public release evidence
+
+The [release workflow](../../.github/workflows/release-draft.yml) reads the CodeQL run and its latest jobs with read-only Actions access. The [validator](../../tools/assert-release-codeql.ps1) checks the event, branch, commit and run identity. Each language needs one completed, successful job with successful initialization and analysis. The C# job also needs a successful build. Missing evidence, incomplete results and skipped analyses block publication. The private availability explanation can remain skipped when the real analyses run.
+
+These checks confirm execution. Maintainers must still inspect the findings for the candidate and address open issues before distribution.

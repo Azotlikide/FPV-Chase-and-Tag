@@ -23,7 +23,7 @@ partial class Program
         using var scope = new TemporaryDirectory();
         var path = Path.Combine(scope.Path, "settings.json");
         File.WriteAllText(path, "{not-json");
-        Equal(new LocalSettings(), LocalSettings.LoadFromPath(path));
+        Equal(new LocalSettings(ShareSteamProfileWithPeers: false), LocalSettings.LoadFromPath(path));
     }
 
     static void DetailedDiagnosticsAreExplicitAndRedacted()

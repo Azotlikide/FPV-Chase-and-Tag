@@ -253,5 +253,86 @@ finally {
     }
 }
 
-Write-Host 'Cloudflare deployment script policy tests passed: redacted account pinning, Windows PowerShell 5.1 DPAPI support and protect-before-upload ordering are enforced.'
+# Exercise only the two pure validators. The normal test suite never contacts the live service.
+$probePath = Join-Path $projectRoot 'tools/assert-signaling-ready.ps1'
+$source = Get-Content -LiteralPath $probePath -Raw
+$tree = [Management.Automation.Language.Parser]::ParseFile($probePath, [ref]$null, [ref]$null)
+foreach ($name in 'Test-SignalingOrigin', 'Assert-SignalingResponse') {
+    $definition = $tree.Find({
+        param($element)
+        $element -is [Management.Automation.Language.FunctionDefinitionAst] -and $element.Name -ceq $name
+    }, $false)
+    if ($null -eq $definition) { throw "Missing signaling validator $name." }
+    . ([scriptblock]::Create($definition.Extent.Text))
+}
+$origin = 'https://signal.example.workers.dev'
+foreach ($valid in $origin, "$origin/") {
+    if (-not (Test-SignalingOrigin $valid)) { throw 'Rejected a valid Worker origin.' }
+}
+foreach ($invalid in @(
+    '', 'http://signal.example.workers.dev', 'https://example.workers.dev',
+    $origin.Replace('.example.', '..'), $origin.Replace('signal', '-signal'),
+    $origin.Replace('signal', 'name@signal'), "$origin.invalid",
+    "$origin`n", "$origin`:443", "$origin/?query", "$origin/#fragment", "$origin/path"
+)) {
+    if (Test-SignalingOrigin $invalid) { throw 'Accepted an invalid Worker origin.' }
+}
+
+function Test-ProbeFixture([string] $Probe, [string] $Body, [int] $Status = 200, [string] $Type = 'application/json') {
+    $response = [Net.Http.HttpResponseMessage]::new($Status)
+    try {
+        $response.Content = [Net.Http.StringContent]::new($Body, [Text.Encoding]::UTF8, $Type)
+        try { Assert-SignalingResponse $Probe $response }
+        catch { return $false }
+        return $true
+    }
+    finally { $response.Dispose() }
+}
+$health = '{"status":"ok","protocolVersion":1,"carriesGameTraffic":false,"requiresEndToEndPeerAuthentication":true}'
+$ready = '{"status":"ready","protocolVersion":1,"activeRooms":7,"storageReady":true,"securityReady":true}'
+if (-not (Test-ProbeFixture 'healthz' $health) -or -not (Test-ProbeFixture 'readyz' $ready) -or
+    -not (Test-ProbeFixture 'readyz' $ready.Replace(':7,', ':0,'))) {
+    throw 'Valid Worker protocol 1 fixtures must pass with and without active rooms.'
+}
+foreach ($probe in 'healthz', 'readyz') {
+    $body = if ($probe -eq 'healthz') { $health } else { $ready }
+    if ((Test-ProbeFixture $probe $body 302) -or (Test-ProbeFixture $probe $body 503) -or
+        (Test-ProbeFixture $probe $body 200 'text/html')) {
+        throw "The $probe check accepted an invalid HTTP response."
+    }
+    foreach ($invalid in @(
+        '{}', '{', (' ' * 4096 + $body), $body.Replace(':1,', ':2,'), $body.Replace(':1,', ':"1",'),
+        $body.Replace(':1,', ':1,"protocolVersion":1,'), $body.Replace('true', '"true"'),
+        $body.Replace('true', 'false'), $body.Replace('status', 'unknown')
+    )) {
+        if (Test-ProbeFixture $probe $invalid) { throw "The $probe check accepted an invalid JSON response." }
+    }
+}
+if ((Test-ProbeFixture 'healthz' $health.Replace('false', 'true')) -or
+    (Test-ProbeFixture 'readyz' $ready.Replace('"ready"', '"not-ready"')) -or
+    (Test-ProbeFixture 'readyz' $ready.Replace('"storageReady":true', '"storageReady":false')) -or
+    (Test-ProbeFixture 'readyz' $ready.Replace('"securityReady":true', '"securityReady":false'))) {
+    throw 'The Worker checks accepted an unhealthy or unready service.'
+}
+foreach ($invalidCount in '-1', '1.5', '"1"', '1024', '1025') {
+    if (Test-ProbeFixture 'readyz' $ready.Replace(':7,', ":$invalidCount,")) {
+        throw 'A public ZIP requires a valid room count below capacity.'
+    }
+}
+foreach ($required in @(
+    '$handler.AllowAutoRedirect = $false', '$handler.UseCookies = $false',
+    '$client.Timeout = [TimeSpan]::FromSeconds(8)', '$client.MaxResponseContentBufferSize = 4096',
+    "foreach (`$probe in 'healthz', 'readyz')", '$client.GetAsync($uri, [Net.Http.HttpCompletionOption]::ResponseContentRead)'
+)) {
+    if (-not $source.Contains($required)) { throw "Worker readiness check missing: $required" }
+}
+$release = Get-Content -LiteralPath (Join-Path $projectRoot '.github/workflows/release-draft.yml') -Raw
+$build = [regex]::Match($release, '(?ms)^  build:\r?\n.*?(?=^  attest:)').Value
+$probeIndex = $build.IndexOf('run: ./tools/assert-signaling-ready.ps1', [StringComparison]::Ordinal)
+if ($probeIndex -lt 0 -or $probeIndex -ge $build.IndexOf('./tools/package-app.ps1', [StringComparison]::Ordinal) -or
+    -not $build.Contains('PUBLIC_SIGNALING_ENDPOINT: ${{ vars.PUBLIC_SIGNALING_ENDPOINT }}') -or
+    -not $build.Contains('signalingEndpoint = $env:PUBLIC_SIGNALING_ENDPOINT')) {
+    throw 'The release must check the configured signaling origin before packaging.'
+}
+Write-Host 'PASS Cloudflare deployment policy and offline Worker health and readiness validation.'
 $global:LASTEXITCODE = 0

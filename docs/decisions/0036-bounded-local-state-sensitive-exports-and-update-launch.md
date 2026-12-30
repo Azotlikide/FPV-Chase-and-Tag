@@ -24,10 +24,11 @@ second confirmation. Serialization/compression runs outside the UI thread,
 reports progress, accepts cancellation, and publishes only a completed
 temporary file.
 
-Steam identity sharing is a separate setting that defaults to off. With the
-setting off, peers receive the neutral name `Pilot` and no image. With it on,
-only the bounded display name and normalized avatar may be sent; Steam IDs and
-local paths remain excluded.
+Steam identity sharing is a separate setting. [ADR 0011](0011-local-steam-display-name.md)
+defines the default for new profiles and the handling of existing preferences.
+With sharing off, peers receive the neutral name `Pilot` and no image. With it
+on, only the bounded display name and normalized avatar may be sent. Steam IDs
+and local paths remain excluded.
 
 Network avatars are accepted only as structurally valid baseline or progressive
 JPEG with exactly 48 × 48 pixels, no more than 1 KiB of metadata, and the

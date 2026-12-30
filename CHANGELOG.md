@@ -4,8 +4,23 @@ All notable product changes are recorded here. Releases use `vMAJOR.MINOR.PATCH`
 
 ## [Unreleased]
 
+### Changed
+
+- Use the visual tour to compare Classic and Infection, read the HUD and find the rematch controls. The player guide now covers Windows compatibility and uninstalling the companion.
+- Keep manual download checks in the help section. The portable app still starts from a single extracted ZIP.
+
+### Fixed
+
+- Preserve a saved Steam profile sharing choice when upgrading from older settings. If existing settings are incomplete or unreadable, sharing stays off. New profiles still start with sharing on.
+
+### Validation status
+
+- Public source preview. The Windows package has not been released. Game integration remains limited to approved solo tests.
+- Before connecting, check your sharing choice under Settings → Diagnostics & privacy. An older build may already have overwritten an earlier preference.
+
 ### Release checks
 
+- Require successful CodeQL analysis of all three languages on the release commit. Check the configured signaling service before building a public ZIP.
 - Verify GitHub's signed release record against the original ZIP, software inventory and checksum list after portable publication.
 - Report the correct count when the publication audit checks zero files or one file.
 

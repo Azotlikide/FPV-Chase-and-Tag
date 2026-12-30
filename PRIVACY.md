@@ -14,7 +14,7 @@ Open **Settings → Diagnostics & privacy** before connecting. These controls ar
 | Save a report for every run | On | Saves local run summaries. Disabling it leaves previously saved reports in place. |
 | Record detailed diagnostics | Off | Enables bounded local recording that can contain exact flight paths. Export is a separate step. |
 
-Older settings without the current profile-sharing preference version migrate once to sharing enabled. Check the toggle after an upgrade or a settings reset. Turning sharing off cannot recall a profile already sent. You may still see your local profile.
+Steam sharing starts on for a new profile. Upgrades keep your saved choice, including an older opt-out. If an existing settings file has no sharing preference or cannot be read, the app keeps sharing off until it can load a valid choice or you turn it on. If an earlier build already changed your setting, check the toggle before connecting. Turning sharing off cannot recall a profile already sent. You may still see your local profile.
 
 **Drone information is separate from the Steam preference.** The app can read the selected drone and its saved image on an approved game build. It can send the model identity, display name and a small thumbnail to participants even when Steam sharing is off. The larger cached preview stays on your PC. See [drone profile discovery](docs/decisions/0063-keep-profile-discovery-outside-the-game.md).
 
