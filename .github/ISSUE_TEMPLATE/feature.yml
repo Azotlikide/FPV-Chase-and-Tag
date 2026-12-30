@@ -1,0 +1,45 @@
+name: Feature request
+description: Describe a task you want to make easier or a limitation you have found.
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first. Use fictional examples and keep private data out of the title, description and attachments.
+        Report vulnerabilities and leaked credentials through the [security policy](https://github.com/Azotlikide/FPV-Chase-and-Tag/blob/main/SECURITY.md).
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Explain where you get stuck, who is affected and what you do today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed outcome
+      description: Describe the behavior you would expect and how someone could tell that it works.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Include any workarounds you have tried and what they leave unresolved.
+  - type: textarea
+    id: impact
+    attributes:
+      label: Privacy and compatibility
+      description: Mention changes to stored or shared data, permissions, networking, updates or existing settings, if any.
+  - type: checkboxes
+    id: boundaries
+    attributes:
+      label: Safety and privacy
+      options:
+        - label: This request preserves flight controls, game physics, anti-cheat protections and Steam identity boundaries.
+          required: true
+        - label: The participant host keeps authority over match rules. Signaling carries no scores or trajectories.
+          required: true
+        - label: I removed private information and described any privacy, networking or update impact.
+          required: true

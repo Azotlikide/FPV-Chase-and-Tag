@@ -1,0 +1,36 @@
+<Solution>
+  <Folder Name="/product/">
+    <Project Path="src/FPVChaseAndTag.App/FPVChaseAndTag.App.csproj" />
+    <Project Path="src/FPVChaseAndTag.Core/FPVChaseAndTag.Core.csproj" />
+    <Project Path="src/FPVChaseAndTag.Installation/FPVChaseAndTag.Installation.csproj" />
+    <Project Path="src/FPVChaseAndTag.Integration/FPVChaseAndTag.Integration.csproj" />
+    <Project Path="src/FPVChaseAndTag.Networking/FPVChaseAndTag.Networking.csproj" />
+    <Project Path="src/FPVChaseAndTag.Persistence/FPVChaseAndTag.Persistence.csproj" />
+    <Project Path="src/FPVChaseAndTag.Telemetry/FPVChaseAndTag.Telemetry.csproj" />
+    <Project Path="src/FPVChaseAndTag.Updater/FPVChaseAndTag.Updater.csproj" />
+    <Project Path="src/FPVChaseAndTag.Updates/FPVChaseAndTag.Updates.csproj" />
+  </Folder>
+  <Folder Name="/services/">
+    <Project Path="src/FPVChaseAndTag.Signaling/FPVChaseAndTag.Signaling.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="src/FPVChaseAndTag.NetworkingDemo/FPVChaseAndTag.NetworkingDemo.csproj" />
+    <Project Path="src/FPVChaseAndTag.NetworkTest/FPVChaseAndTag.NetworkTest.csproj" />
+    <Project Path="src/FPVChaseAndTag.PrivateMatchTest/FPVChaseAndTag.PrivateMatchTest.csproj" />
+    <Project Path="src/FPVChaseAndTag.Telemetry.Probe/FPVChaseAndTag.Telemetry.Probe.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FPVChaseAndTag.Adversarial.Tests/FPVChaseAndTag.Adversarial.Tests.csproj" />
+    <Project Path="tests/FPVChaseAndTag.App.Tests/FPVChaseAndTag.App.Tests.csproj" />
+    <Project Path="tests/FPVChaseAndTag.Core.Tests/FPVChaseAndTag.Core.Tests.csproj" />
+    <Project Path="tests/FPVChaseAndTag.Integration.Tests/FPVChaseAndTag.Integration.Tests.csproj" />
+    <Project Path="tests/FPVChaseAndTag.Networking.Tests/FPVChaseAndTag.Networking.Tests.csproj" />
+    <Project Path="tests/FPVChaseAndTag.Signaling.Tests/FPVChaseAndTag.Signaling.Tests.csproj" />
+    <Project Path="tests/FPVChaseAndTag.Telemetry.Tests/FPVChaseAndTag.Telemetry.Tests.csproj" />
+    <Project Path="tests/FPVChaseAndTag.Networking.Testing/FPVChaseAndTag.Networking.Testing.csproj" />
+    <Project Path="tests/FPVChaseAndTag.Telemetry.Testing/FPVChaseAndTag.Telemetry.Testing.csproj" />
+    <Project Path="tests/FPVChaseAndTag.UpdateRelaunchProbe/FPVChaseAndTag.UpdateRelaunchProbe.csproj" />
+    <Project Path="tests/FPVChaseAndTag.UiPreview/FPVChaseAndTag.UiPreview.csproj" />
+    <Project Path="tests/FPVChaseAndTag.Updates.Tests/FPVChaseAndTag.Updates.Tests.csproj" />
+  </Folder>
+</Solution>

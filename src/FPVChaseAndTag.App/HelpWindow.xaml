@@ -1,0 +1,46 @@
+<Window x:Class="FPVChaseAndTag.App.HelpWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:automation="clr-namespace:System.Windows.Automation;assembly=PresentationCore"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="{DynamicResource Help}" Width="760" Height="620"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" WindowStyle="None"
+        AllowsTransparency="True" Background="Transparent" Icon="Assets/AppMarkWhite.ico"
+        SnapsToDevicePixels="True" UseLayoutRounding="True" ShowInTaskbar="True">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="32" CornerRadius="10" GlassFrameThickness="0"
+                            ResizeBorderThickness="0" UseAeroCaptionButtons="False" />
+    </shell:WindowChrome.WindowChrome>
+    <Grid Background="Transparent">
+        <Rectangle Fill="{StaticResource WindowBrush}" Stroke="{StaticResource BorderBrush}"
+                   StrokeThickness="1" RadiusX="10" RadiusY="10" Margin="0.5"
+                   SnapsToDevicePixels="False" />
+        <Grid>
+            <Grid.RowDefinitions><RowDefinition Height="32" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+            <Grid Background="Transparent" MouseLeftButtonDown="TitleBarMouseLeftButtonDown">
+                <Button Content="&#xE8BB;" Style="{StaticResource CloseCaptionButtonStyle}" HorizontalAlignment="Right"
+                        automation:AutomationProperties.Name="{DynamicResource Close}"
+                        Click="CloseClicked" shell:WindowChrome.IsHitTestVisibleInChrome="True" />
+            </Grid>
+            <Grid Grid.Row="1" Margin="37,13,37,33">
+                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="16" /><RowDefinition Height="Auto" /><RowDefinition Height="18" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                    <Border Width="54" Height="54" CornerRadius="14" Background="{StaticResource SelectedSurfaceBrush}" Margin="0,0,16,0"><TextBlock Text="&#xE897;" FontFamily="{StaticResource SymbolFontFamily}" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center"><TextBlock Text="{DynamicResource HelpTitle}" FontSize="30" FontWeight="Bold" FontFamily="{StaticResource DisplayFontFamily}" /><TextBlock Text="{DynamicResource AppSubtitle}" Style="{StaticResource CaptionStyle}" Margin="1,3,0,0" /></StackPanel>
+                </Grid>
+                <Border Grid.Row="2" Background="{StaticResource SelectedSurfaceBrush}" CornerRadius="12" Padding="16,13">
+                    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions><TextBlock Text="&#xE946;" FontFamily="{StaticResource SymbolFontFamily}" FontSize="17" Foreground="{StaticResource AccentBrush}" Margin="0,1,12,0" /><TextBlock Grid.Column="1" Text="{DynamicResource HelpPreviewWarning}" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" /></Grid>
+                </Border>
+                <Grid Grid.Row="4">
+                    <Grid.RowDefinitions><RowDefinition Height="*" /><RowDefinition Height="14" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="14" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                    <Border Background="{StaticResource SurfaceRaisedBrush}" CornerRadius="12" Padding="18"><StackPanel><TextBlock Text="{DynamicResource HelpCreateTitle}" FontSize="17" FontWeight="SemiBold" /><TextBlock Text="{DynamicResource HelpCreateBody}" Style="{StaticResource CaptionStyle}" TextWrapping="Wrap" Margin="0,7,0,0" /></StackPanel></Border>
+                    <Border Grid.Column="2" Background="{StaticResource SurfaceRaisedBrush}" CornerRadius="12" Padding="18"><StackPanel><TextBlock Text="{DynamicResource HelpOverlayTitle}" FontSize="17" FontWeight="SemiBold" /><TextBlock Text="{DynamicResource HelpOverlayBody}" Style="{StaticResource CaptionStyle}" TextWrapping="Wrap" Margin="0,7,0,0" /></StackPanel></Border>
+                    <Border Grid.Row="2" Background="{StaticResource SurfaceRaisedBrush}" CornerRadius="12" Padding="18"><StackPanel><TextBlock Text="{DynamicResource HelpGameTitle}" FontSize="17" FontWeight="SemiBold" /><TextBlock Text="{DynamicResource HelpGameBody}" Style="{StaticResource CaptionStyle}" TextWrapping="Wrap" Margin="0,7,0,0" /></StackPanel></Border>
+                    <Border Grid.Row="2" Grid.Column="2" Background="{StaticResource SurfaceRaisedBrush}" CornerRadius="12" Padding="18"><StackPanel><TextBlock Text="{DynamicResource HelpPrivacyTitle}" FontSize="17" FontWeight="SemiBold" /><TextBlock Text="{DynamicResource HelpPrivacyBody}" Style="{StaticResource CaptionStyle}" TextWrapping="Wrap" Margin="0,7,0,0" /></StackPanel></Border>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

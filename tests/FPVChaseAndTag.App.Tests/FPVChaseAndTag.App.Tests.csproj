@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../fixtures/DroneCardThumbnailFixture.cs" Link="DroneCardThumbnailFixture.cs" />
+    <Compile Include="../fixtures/SavedDroneThumbnailFixture.cs" Link="SavedDroneThumbnailFixture.cs" />
+    <ProjectReference Include="../../src/FPVChaseAndTag.App/FPVChaseAndTag.App.csproj" />
+    <ProjectReference Include="../../src/FPVChaseAndTag.Persistence/FPVChaseAndTag.Persistence.csproj" />
+  </ItemGroup>
+</Project>

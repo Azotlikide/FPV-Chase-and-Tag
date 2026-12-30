@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>FPVChaseAndTag.UiPreview</AssemblyName>
+    <RootNamespace>FPVChaseAndTag.UiPreview</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <Description>Test-only deterministic UI preview renderer excluded from the primary application package.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../fixtures/DroneCardThumbnailFixture.cs" Link="DroneCardThumbnailFixture.cs" />
+    <Compile Include="../fixtures/SavedDroneThumbnailFixture.cs" Link="SavedDroneThumbnailFixture.cs" />
+    <ProjectReference Include="../../src/FPVChaseAndTag.App/FPVChaseAndTag.App.csproj" />
+    <Compile Include="../../src/FPVChaseAndTag.App/Services/UiPreviewRenderer.cs"
+             Link="UiPreviewRenderer.cs" />
+  </ItemGroup>
+</Project>

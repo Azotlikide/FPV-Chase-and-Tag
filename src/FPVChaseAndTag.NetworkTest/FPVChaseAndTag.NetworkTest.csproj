@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>FPVChaseAndTag-NetworkTest</AssemblyName>
+    <RootNamespace>FPVChaseAndTag.NetworkTest</RootNamespace>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <Description>Portable authenticated Internet P2P validation utility for FPV Chase &amp; Tag.</Description>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <Version>0.5.0-preview.3</Version>
+    <FileVersion>0.5.0.3</FileVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../FPVChaseAndTag.Networking/FPVChaseAndTag.Networking.csproj" />
+    <ProjectReference Include="../../tests/FPVChaseAndTag.Networking.Testing/FPVChaseAndTag.Networking.Testing.csproj" />
+  </ItemGroup>
+</Project>

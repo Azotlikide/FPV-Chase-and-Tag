@@ -1,0 +1,58 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    groups:
+      action-updates:
+        applies-to: version-updates
+        update-types: [minor, patch]
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Zurich
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: nuget
+    directory: /
+    groups:
+      nuget-updates:
+        applies-to: version-updates
+        update-types: [minor, patch]
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:15"
+      timezone: Europe/Zurich
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: npm
+    directory: /deploy/cloudflare-signaling
+    groups:
+      signaling-updates:
+        applies-to: version-updates
+        update-types: [minor, patch]
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:30"
+      timezone: Europe/Zurich
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: docker
+    directory: /deploy/signaling
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:45"
+      timezone: Europe/Zurich
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: npm
+    directory: /tools/lua-syntax-check
+    schedule:
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Europe/Zurich
+    open-pull-requests-limit: 2

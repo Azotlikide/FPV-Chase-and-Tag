@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Troubleshooting and support
+    url: https://github.com/Azotlikide/FPV-Chase-and-Tag/blob/main/SUPPORT.md
+    about: Check the ZIP, telemetry status, room connection and update steps first.
+  - name: Security and exposed credentials
+    url: https://github.com/Azotlikide/FPV-Chase-and-Tag/blob/main/SECURITY.md
+    about: Read the private reporting instructions. Keep sensitive details out of issues.

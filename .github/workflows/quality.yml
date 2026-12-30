@@ -1,0 +1,133 @@
+name: Source quality
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+
+concurrency:
+  group: source-quality-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sdk-security:
+    name: Security analyzers and locked NuGet audit
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Install .NET SDK
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
+        with:
+          global-json-file: global.json
+
+      - name: Audit the locked graph including transitive packages
+        shell: pwsh
+        run: |
+          dotnet restore ./FPVChaseAndTag.slnx -p:RestoreLockedMode=true `
+            -p:NuGetAudit=true -p:NuGetAuditMode=all `
+            '-warnaserror:NU1900;NU1901;NU1902;NU1903;NU1904;NU1905'
+
+      - name: Require SDK security analysis in every solution project
+        shell: pwsh
+        run: ./tools/check-security-profile.ps1
+
+  dotnet-and-powershell:
+    name: .NET format and PowerShell analysis
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Install .NET SDK
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
+        with:
+          global-json-file: global.json
+
+      - name: Restore the locked graph
+        shell: pwsh
+        run: dotnet restore ./FPVChaseAndTag.slnx -p:RestoreLockedMode=true
+
+      - name: Verify .NET formatting and analyzers
+        shell: pwsh
+        run: dotnet format ./FPVChaseAndTag.slnx --verify-no-changes --no-restore --severity warn
+
+      - name: Run pinned PSScriptAnalyzer
+        shell: pwsh
+        run: ./tools/run-powershell-analysis.ps1
+
+  critical-coverage:
+    name: Measured critical coverage
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Install .NET SDK
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
+        with:
+          global-json-file: global.json
+
+      - name: Restore the locked graph
+        shell: pwsh
+        run: dotnet restore ./FPVChaseAndTag.slnx -p:RestoreLockedMode=true
+
+      - name: Measure critical assemblies and enforce thresholds
+        shell: pwsh
+        run: ./tools/check-critical-coverage.ps1 -NoRestore
+
+      - name: Preserve the inspectable Cobertura report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: critical-coverage-${{ github.run_id }}
+          path: artifacts/coverage/critical.cobertura.xml
+          if-no-files-found: error
+          retention-days: 14
+
+  lua:
+    name: Lua parser validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: tools/lua-syntax-check
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Install Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '22.23.4'
+          cache: npm
+          cache-dependency-path: tools/lua-syntax-check/package-lock.json
+
+      - name: Install the locked parser
+        run: npm ci --ignore-scripts --no-audit
+
+      - name: Check the parser dependency graph
+        run: npm audit --audit-level=high
+
+      - name: Parse every shipped and diagnostic Lua module
+        run: npm run check

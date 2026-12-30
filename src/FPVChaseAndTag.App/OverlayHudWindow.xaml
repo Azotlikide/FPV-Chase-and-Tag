@@ -1,0 +1,820 @@
+<Window x:Class="FPVChaseAndTag.App.OverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:FPVChaseAndTag.App.Controls"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ShowInTaskbar="False" ShowActivated="False" Topmost="True"
+        ResizeMode="NoResize" Focusable="False"
+        UseLayoutRounding="True" SnapsToDevicePixels="True">
+    <Window.Resources>
+        <FontFamily x:Key="FlightDigits">Bahnschrift, Segoe UI</FontFamily>
+        <FontFamily x:Key="FlightText">Segoe UI</FontFamily>
+        <Style x:Key="FlightPlate" TargetType="Border" BasedOn="{StaticResource OverlayHudCardStyle}">
+            <Setter Property="Background" Value="{DynamicResource FlightSurface}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource FlightKeyline}" />
+            <Setter Property="Padding" Value="8" />
+        </Style>
+        <Style x:Key="FlightPanel" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource FlightBase}" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="TextElement.FontFamily" Value="{StaticResource FlightText}" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource FlightPrimary}" />
+        </Style>
+        <Style x:Key="FlightHeader" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource FlightField}" />
+            <Setter Property="CornerRadius" Value="8,8,0,0" />
+            <Setter Property="Height" Value="32" />
+            <Setter Property="Padding" Value="0,0,0,4" />
+        </Style>
+        <Style x:Key="InstrumentIcon" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource FlightField}" />
+            <Setter Property="CornerRadius" Value="8,0,0,8" />
+            <Setter Property="Width" Value="64" />
+        </Style>
+        <Style x:Key="FlightLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource FlightSecondary}" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="FlightName" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource FlightPrimary}" />
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsLocal}" Value="True">
+                    <Setter Property="FontWeight" Value="ExtraBold" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="FlightValue" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource FlightPrimary}" />
+            <Setter Property="FontFamily" Value="{StaticResource FlightDigits}" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="FontSize" Value="21" />
+            <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
+            <Setter Property="Typography.NumeralStyle" Value="Lining" />
+        </Style>
+        <Style x:Key="FlightRank" TargetType="TextBlock" BasedOn="{StaticResource FlightLabel}">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="TextAlignment" Value="Center" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsLocal}" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource FlightPrimary}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding RankText}" Value="1st">
+                    <Setter Property="Foreground" Value="{DynamicResource FlightGold}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="RoleTextStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource FlightEvader}" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Text" Value="{DynamicResource RunnerRole}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsHunter}" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource FlightHunter}" />
+                    <Setter Property="Text" Value="{DynamicResource HunterRole}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="RoleGlyph" TargetType="Path">
+            <Setter Property="Data" Value="{StaticResource EvaderWingGeometry}" />
+            <Setter Property="Fill" Value="{DynamicResource FlightEvader}" />
+            <Setter Property="Stretch" Value="Uniform" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsHunter}" Value="True">
+                    <Setter Property="Data" Value="{StaticResource HunterTargetGeometry}" />
+                    <Setter Property="Fill" Value="{DynamicResource FlightHunter}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+    <Canvas x:Name="OverlayCanvas" Background="Transparent">
+        <!-- 1. Compact live leaderboard. -->
+        <Grid x:Name="LeaderboardWidget" Tag="leaderboard" Background="Transparent"
+              MouseLeftButtonDown="WidgetMouseLeftButtonDown"
+              MouseLeftButtonUp="WidgetMouseLeftButtonUp"
+              MouseMove="WidgetMouseMove">
+            <Border x:Name="LeaderboardBody" Width="340" Style="{StaticResource FlightPanel}"
+                    AutomationProperties.Name="{DynamicResource OverlayWidgetLeaderboard}">
+                <StackPanel>
+                    <Border Style="{StaticResource FlightHeader}">
+                        <DockPanel Margin="8,0,12,0">
+                            <TextBlock Width="48" Margin="0,0,4,0" Text="#" TextAlignment="Center" Style="{StaticResource FlightLabel}"
+                                       Visibility="{Binding ShowLeaderboardRank, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                            <Viewbox DockPanel.Dock="Right" Width="96" Height="24" StretchDirection="DownOnly"
+                                     Visibility="{Binding ShowLeaderboardGap, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                <TextBlock Text="{Binding GapLabel}" Style="{StaticResource FlightLabel}" />
+                            </Viewbox>
+                            <TextBlock DockPanel.Dock="Right" Width="72" Text="{DynamicResource HudTime}" TextAlignment="Center"
+                                       Style="{StaticResource FlightLabel}"
+                                       Visibility="{Binding ShowLeaderboardTotal, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                            <TextBlock Text="{DynamicResource PlayerColumn}" Style="{StaticResource FlightLabel}"
+                                       Visibility="{Binding ShowLeaderboardName, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                        </DockPanel>
+                    </Border>
+                    <ItemsControl ItemsSource="{Binding Leaderboard}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Height="40">
+                                    <Border Margin="8,4" CornerRadius="5" BorderThickness="{StaticResource OverlayAccentBorderThickness}"
+                                            Visibility="{Binding IsLocal, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="BorderBrush" Value="{DynamicResource FlightEvader}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsHunter}" Value="True">
+                                                        <Setter Property="BorderBrush" Value="{DynamicResource FlightHunter}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                    </Border>
+                                    <DockPanel Margin="8,0,12,0">
+                                        <TextBlock Width="48" Margin="0,0,4,2" Text="{Binding RankText}" Style="{StaticResource FlightRank}"
+                                                   Visibility="{Binding DataContext.ShowLeaderboardRank, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                        <Viewbox Width="96" Height="28" Margin="0,2,0,0" DockPanel.Dock="Right" StretchDirection="DownOnly"
+                                                 Visibility="{Binding DataContext.ShowLeaderboardGap, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                            <TextBlock Text="{Binding GapText}" FontSize="18">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock" BasedOn="{StaticResource FlightValue}">
+                                                        <Setter Property="Foreground" Value="{DynamicResource FlightSecondary}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsLocal}" Value="True">
+                                                                <Setter Property="Foreground" Value="{DynamicResource FlightPrimary}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </Viewbox>
+                                        <Viewbox Width="72" Height="28" Margin="0,3,0,0" DockPanel.Dock="Right" StretchDirection="DownOnly"
+                                                 Visibility="{Binding DataContext.ShowLeaderboardTotal, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                            <TextBlock Text="{Binding TotalText}" Style="{StaticResource FlightValue}" />
+                                        </Viewbox>
+                                        <controls:PilotNamePresenter Margin="0,0,4,0"
+                                                Visibility="{Binding DataContext.ShowLeaderboardName, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                            <TextBlock Text="{Binding DisplayName}" Style="{StaticResource FlightName}" />
+                                        </controls:PilotNamePresenter>
+                                    </DockPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+            <Border x:Name="LeaderboardSelectionOutline" Visibility="Collapsed" IsHitTestVisible="False"
+                    BorderBrush="{StaticResource AccentBrush}" BorderThickness="2" CornerRadius="12" />
+        </Grid>
+
+        <!-- 2. Personal cumulative/current timer. -->
+        <Grid x:Name="PersonalTimerWidget" Tag="personal-timer" Background="Transparent"
+              MouseLeftButtonDown="WidgetMouseLeftButtonDown"
+              MouseLeftButtonUp="WidgetMouseLeftButtonUp"
+              MouseMove="WidgetMouseMove">
+            <Border x:Name="PersonalTimerBody" Style="{StaticResource FlightPanel}"
+                    Width="240" Height="64" AutomationProperties.Name="{DynamicResource OverlayWidgetPersonalTimer}">
+                <DockPanel>
+                    <Border Style="{StaticResource InstrumentIcon}">
+                        <Path Width="28" Height="28" Stretch="Uniform" StrokeThickness="2.2"
+                              Stroke="{DynamicResource FlightPrimary}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Path.Style>
+                                <Style TargetType="Path">
+                                    <Setter Property="Data" Value="{StaticResource StopwatchPausedGeometry}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsTimerRunning}" Value="True">
+                                            <Setter Property="Data" Value="{StaticResource StopwatchGeometry}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding IsCountdownVisible}" Value="True">
+                                            <Setter Property="Data" Value="{StaticResource StopwatchGeometry}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Path.Style>
+                        </Path>
+                    </Border>
+                    <Grid>
+                        <DockPanel Visibility="{Binding HasLiveMatch, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <Grid DockPanel.Dock="Right" Width="84"
+                                  Visibility="{Binding ShowSecondaryTime, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                <Viewbox Margin="2,3,2,17" StretchDirection="DownOnly">
+                                    <TextBlock Text="{Binding SecondaryTime}" Style="{StaticResource FlightValue}" FontSize="26" />
+                                </Viewbox>
+                                <TextBlock Margin="0,34,0,0" Text="{DynamicResource HudAttempt}" Style="{StaticResource FlightLabel}" HorizontalAlignment="Center" />
+                            </Grid>
+                            <Grid>
+                                <Viewbox Margin="2,4,2,16" StretchDirection="DownOnly">
+                                    <TextBlock Text="{Binding PersonalTime}" FontFamily="{StaticResource FlightDigits}"
+                                               RenderTransformOrigin="0.5,0.5"
+                                               FontWeight="ExtraBold" Typography.NumeralAlignment="Tabular" Typography.NumeralStyle="Lining">
+                                        <TextBlock.RenderTransform>
+                                            <ScaleTransform ScaleX="0.98" ScaleY="1.09" />
+                                        </TextBlock.RenderTransform>
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="FontSize" Value="39" />
+                                                <Setter Property="Foreground" Value="{DynamicResource FlightPrimary}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding ShowSecondaryTime}" Value="True">
+                                                        <Setter Property="FontSize" Value="30" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Viewbox>
+                                <Viewbox Margin="2,37,2,5" StretchDirection="DownOnly">
+                                    <TextBlock>
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource FlightLabel}">
+                                                <Setter Property="Text" Value="{Binding TimerLabel}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding HasRoundIndicator}" Value="True">
+                                                        <Setter Property="Text" Value="{Binding RoundText}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Viewbox>
+                            </Grid>
+                        </DockPanel>
+                        <TextBlock Text="{Binding StandbyText}" Foreground="{DynamicResource FlightPrimary}" FontSize="16" FontWeight="SemiBold"
+                                   VerticalAlignment="Center" HorizontalAlignment="Center" AutomationProperties.LiveSetting="Polite">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding HasLiveMatch}" Value="True">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+                </DockPanel>
+            </Border>
+            <Border x:Name="PersonalTimerSelectionOutline" Visibility="Collapsed" IsHitTestVisible="False"
+                    BorderBrush="{StaticResource AccentBrush}" BorderThickness="2" CornerRadius="12" />
+        </Grid>
+
+        <!-- 3. Role and clock share their icon alignment and caption baseline. -->
+        <Grid x:Name="LocalRoleWidget" Tag="local-role" Background="Transparent"
+              MouseLeftButtonDown="WidgetMouseLeftButtonDown"
+              MouseLeftButtonUp="WidgetMouseLeftButtonUp"
+              MouseMove="WidgetMouseMove">
+            <Border x:Name="LocalRoleBody" Height="64" MinWidth="168" Style="{StaticResource FlightPanel}"
+                    AutomationProperties.Name="{Binding RoleText}" AutomationProperties.LiveSetting="Polite">
+                <DockPanel>
+                    <Border x:Name="LocalRoleIcon" Style="{StaticResource InstrumentIcon}">
+                        <Path Style="{StaticResource RoleGlyph}" Width="28" Height="28" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <Grid x:Name="LocalRoleCaption">
+                        <Viewbox Margin="4,1,4,19" StretchDirection="DownOnly">
+                            <TextBlock Style="{StaticResource RoleTextStyle}" Text="{Binding RoleText}" FontSize="25" />
+                        </Viewbox>
+                        <TextBlock Margin="0,34,0,0" HorizontalAlignment="Center">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock" BasedOn="{StaticResource FlightLabel}">
+                                    <Setter Property="Text" Value="{DynamicResource HudYourRole}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding WasCaptured}" Value="True">
+                                            <Setter Property="Text" Value="{DynamicResource HudCaptured}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding IsPaused}" Value="True">
+                                            <Setter Property="Text" Value="{DynamicResource HudPaused}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+                </DockPanel>
+            </Border>
+            <Border x:Name="LocalRoleSelectionOutline" Visibility="Collapsed" IsHitTestVisible="False"
+                    BorderBrush="{StaticResource AccentBrush}" BorderThickness="2" CornerRadius="12" />
+        </Grid>
+
+        <!-- 4. Match the standings row for row. Retain the user's optional avatar-only layout. -->
+        <Grid x:Name="PlayersWidget" Tag="players" Background="Transparent"
+              MouseLeftButtonDown="WidgetMouseLeftButtonDown"
+              MouseLeftButtonUp="WidgetMouseLeftButtonUp"
+              MouseMove="WidgetMouseMove">
+            <Border x:Name="PlayersBody">
+                <Border.Style>
+                    <Style TargetType="Border" BasedOn="{StaticResource FlightPanel}">
+                        <Setter Property="Width" Value="224" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ShowPlayerNames}" Value="False">
+                                <Setter Property="Width" Value="60" />
+                                <Setter Property="Padding" Value="10,8" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <StackPanel>
+                    <Border Style="{StaticResource FlightHeader}"
+                            Visibility="{Binding ShowPlayerNames, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <DockPanel Margin="60,0,4,0">
+                            <TextBlock DockPanel.Dock="Right" Width="80" Text="{DynamicResource RoleLabel}"
+                                       Style="{StaticResource FlightLabel}" TextAlignment="Center" />
+                            <TextBlock Text="{DynamicResource PlayerColumn}" Style="{StaticResource FlightLabel}" />
+                        </DockPanel>
+                    </Border>
+                    <ItemsControl ItemsSource="{Binding Players}">
+                        <ItemsControl.Style>
+                            <Style TargetType="ItemsControl">
+                                <Setter Property="ItemTemplate">
+                                    <Setter.Value>
+                                        <DataTemplate>
+                                            <DockPanel Height="40" Margin="4,0,12,0">
+                                                <Grid Width="56">
+                                                    <Ellipse Width="30" Height="30" Visibility="{Binding HasAvatar, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                                        <Ellipse.Fill>
+                                                            <ImageBrush ImageSource="{Binding AvatarSource}" Stretch="UniformToFill" />
+                                                        </Ellipse.Fill>
+                                                    </Ellipse>
+                                                    <Path Width="22" Height="22" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                        <Path.Style>
+                                                            <Style TargetType="Path" BasedOn="{StaticResource RoleGlyph}">
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding HasAvatar}" Value="True">
+                                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Path.Style>
+                                                    </Path>
+                                                </Grid>
+                                                <TextBlock DockPanel.Dock="Right" Width="64" Margin="0,0,0,2" Style="{StaticResource RoleTextStyle}" TextAlignment="Center" />
+                                                <Viewbox Margin="0,0,2,0" StretchDirection="DownOnly" HorizontalAlignment="Left">
+                                                    <controls:PilotNamePresenter Height="40" MinWidth="86" MaxWidth="104">
+                                                        <TextBlock Text="{Binding DisplayName}" Style="{StaticResource FlightName}" />
+                                                    </controls:PilotNamePresenter>
+                                                </Viewbox>
+                                            </DockPanel>
+                                        </DataTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ShowPlayerNames}" Value="False">
+                                        <Setter Property="ItemTemplate">
+                                            <Setter.Value>
+                                                <DataTemplate>
+                                                    <Grid Height="44" Width="40">
+                                                        <Grid Width="36" Height="36" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                            <Ellipse Stroke="{Binding RoleAccent}" StrokeThickness="{StaticResource OverlayAccentStrokeThickness}" />
+                                                            <Ellipse Margin="3" Visibility="{Binding HasAvatar, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                                                <Ellipse.Fill>
+                                                                    <ImageBrush ImageSource="{Binding AvatarSource}" Stretch="UniformToFill" />
+                                                                </Ellipse.Fill>
+                                                            </Ellipse>
+                                                            <Path Width="18" Height="18">
+                                                                <Path.Style>
+                                                                    <Style TargetType="Path" BasedOn="{StaticResource RoleGlyph}">
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding HasAvatar}" Value="True">
+                                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </Path.Style>
+                                                            </Path>
+                                                        </Grid>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ItemsControl.Style>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+            <Border x:Name="PlayersSelectionOutline" Visibility="Collapsed" IsHitTestVisible="False"
+                    BorderBrush="{StaticResource AccentBrush}" BorderThickness="2" CornerRadius="12" />
+        </Grid>
+
+        <!-- 5. One authoritative final-result component with three states. -->
+        <Grid x:Name="FinalResultWidget" Tag="final-result" Background="Transparent"
+              UseLayoutRounding="False" SnapsToDevicePixels="False"
+              MouseLeftButtonDown="WidgetMouseLeftButtonDown"
+              MouseLeftButtonUp="WidgetMouseLeftButtonUp"
+              MouseMove="WidgetMouseMove">
+            <Border x:Name="FinalResultBody" Width="640" Style="{StaticResource FlightPlate}" Padding="0" BorderThickness="0" CornerRadius="18" ClipToBounds="True"
+                    UseLayoutRounding="False" TextElement.FontFamily="{StaticResource FlightText}" TextElement.Foreground="{DynamicResource FlightPrimary}">
+                <Grid>
+                    <controls:VictoryCelebrationLayer x:Name="VictoryEffects"
+                                                      Panel.ZIndex="0" Height="158" VerticalAlignment="Top"
+                                                      TrophySource="/FPVChaseAndTag;component/Assets/Hud/victory-trophy-laurels.png"
+                                                      RenderOptions.BitmapScalingMode="HighQuality"
+                                                      IsActive="{Binding IsVictory}"
+                                                      IsAnimationEnabled="{Binding AnimateVictory}"
+                                                      IsHitTestVisible="False" />
+                    <StackPanel Margin="24,19,24,22" Panel.ZIndex="2">
+                        <Grid Height="138" HorizontalAlignment="Stretch">
+                            <Grid Width="190" Height="138" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                  Visibility="{Binding IsDefeat, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                <Ellipse x:Name="DefeatHalo" Width="190" Height="138" IsHitTestVisible="False" Panel.ZIndex="0">
+                                    <Ellipse.Fill>
+                                        <RadialGradientBrush>
+                                            <GradientStop Color="#63FF384A" Offset="0" />
+                                            <GradientStop Color="#2CFF384A" Offset="0.33" />
+                                            <GradientStop Color="#00FF384A" Offset="1" />
+                                        </RadialGradientBrush>
+                                    </Ellipse.Fill>
+                                </Ellipse>
+                                <Image Source="/FPVChaseAndTag;component/Assets/Hud/defeat-skull.png"
+                                       Width="82" Height="82" Stretch="Uniform"
+                                       RenderOptions.BitmapScalingMode="HighQuality"
+                                       IsHitTestVisible="False" Panel.ZIndex="1" />
+                            </Grid>
+                            <Grid Width="66" Height="66" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                  Visibility="{Binding IsDraw, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                <Ellipse Stroke="{DynamicResource FlightSecondary}" StrokeThickness="4" Margin="5" />
+                                <Path Data="M22,28 H44 M22,38 H44" Stroke="{DynamicResource FlightPrimary}" StrokeThickness="4"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                            </Grid>
+                            <Grid Width="72" Height="72" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                  Visibility="{Binding IsIntermediateRound, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                <Ellipse Stroke="{DynamicResource FlightSecondary}" StrokeThickness="4" Margin="7" />
+                                <Path Data="{StaticResource StopwatchGeometry}" Stroke="{DynamicResource FlightSecondary}"
+                                      StrokeThickness="2.4" Stretch="Uniform" Margin="19" />
+                            </Grid>
+                        </Grid>
+                        <TextBlock Text="{Binding ResultTitle}" FontFamily="{StaticResource FlightText}" FontSize="32" FontWeight="Black" HorizontalAlignment="Center"
+                                   Height="40" LineHeight="40" LineStackingStrategy="BlockLineHeight">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Margin" Value="0,-2,0,14" />
+                                    <Setter Property="Foreground" Value="{DynamicResource FlightSecondary}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsVictory}" Value="True">
+                                            <Setter Property="Foreground" Value="{DynamicResource FlightGold}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding IsDefeat}" Value="True">
+                                            <Setter Property="Foreground" Value="{DynamicResource FlightLoss}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding IsDraw}" Value="True">
+                                            <Setter Property="Foreground" Value="{DynamicResource FlightPrimary}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding IsIntermediateRound}" Value="True">
+                                            <Setter Property="Margin" Value="0,-2,0,3" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <TextBlock Text="{Binding ResultRoundText}" Foreground="{DynamicResource FlightSecondary}"
+                                   Height="18" LineHeight="18" LineStackingStrategy="BlockLineHeight"
+                                   FontSize="13" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,0,0,9"
+                                   Visibility="{Binding IsIntermediateRound, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                        <ItemsControl ItemsSource="{Binding Results}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border CornerRadius="9" Margin="0,3" Padding="12,8" Height="50">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Background" Value="{DynamicResource FlightRow}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsWinner}" Value="True">
+                                                        <Setter Property="Background" Value="{DynamicResource FlightWinner}" />
+                                                    </DataTrigger>
+                                                    <MultiDataTrigger>
+                                                        <MultiDataTrigger.Conditions>
+                                                            <Condition Binding="{Binding IsWinner}" Value="True" />
+                                                            <Condition Binding="{Binding DataContext.IsVictory, RelativeSource={RelativeSource AncestorType=ItemsControl}}" Value="True" />
+                                                        </MultiDataTrigger.Conditions>
+                                                        <Setter Property="Background" Value="{DynamicResource FlightVictory}" />
+                                                    </MultiDataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition Width="34"/><ColumnDefinition Width="*"/><ColumnDefinition Width="100"/><ColumnDefinition Width="90"/></Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding RankText}" FontFamily="{StaticResource FlightText}" FontSize="17" FontWeight="Bold"
+                                                       Foreground="{DynamicResource FlightPrimary}" VerticalAlignment="Center" />
+                                            <Grid Grid.Column="1" Width="34" Height="34" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                                <Ellipse Fill="{DynamicResource FlightAvatar}" Margin="1" />
+                                                <Path Data="M6,20 Q6,14 12,14 Q18,14 18,20 M8,8 A4,4 0 1 1 16,8 A4,4 0 1 1 8,8"
+                                                      Stroke="{DynamicResource FlightSecondary}" StrokeThickness="1.6" Margin="5,4,5,6">
+                                                    <Path.Style>
+                                                        <Style TargetType="Path">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding HasAvatar}" Value="True">
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Path.Style>
+                                                </Path>
+                                                <Ellipse Margin="1"><Ellipse.Fill><ImageBrush ImageSource="{Binding AvatarSource}" Stretch="UniformToFill"/></Ellipse.Fill><Ellipse.Style><Style TargetType="Ellipse"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding HasAvatar}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></Ellipse.Style></Ellipse>
+                                            </Grid>
+                                            <StackPanel Grid.Column="2" Margin="9,0,12,0" VerticalAlignment="Center">
+                                                <Grid VerticalAlignment="Center" HorizontalAlignment="Left">
+                                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{Binding DisplayName}" FontSize="16" LineHeight="18" LineStackingStrategy="BlockLineHeight" VerticalAlignment="Center" TextTrimming="CharacterEllipsis">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="Foreground" Value="{DynamicResource FlightPrimary}" />
+                                                                <Setter Property="FontWeight" Value="SemiBold" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsLocal}" Value="True">
+                                                                        <Setter Property="FontWeight" Value="Bold" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                    <TextBlock Grid.Column="1" Margin="9,0,0,0" FontSize="14" FontStyle="Normal" FontWeight="SemiBold" LineHeight="18" LineStackingStrategy="BlockLineHeight"
+                                                               VerticalAlignment="Center" Foreground="{DynamicResource FlightSecondary}"
+                                                               Visibility="{Binding IsLocal, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                                        <Run Text="("/><Run Text="{DynamicResource You}"/><Run Text=")"/>
+                                                    </TextBlock>
+                                                </Grid>
+                                                <StackPanel Orientation="Horizontal" Visibility="{Binding DataContext.ShowResultBestAttempts, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                                    <TextBlock Text="{DynamicResource OverlayBestAttempt}" FontSize="12" Foreground="{DynamicResource FlightSecondary}"/><TextBlock Text=": " FontSize="12" Foreground="{DynamicResource FlightSecondary}"/><TextBlock Text="{Binding BestAttemptText}" FontSize="12" Foreground="{DynamicResource FlightSecondary}"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="3" Text="{Binding ReadyStatusText}" FontSize="14" FontWeight="Bold" TextAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,2"
+                                                       Visibility="{Binding DataContext.ShowResultReadiness, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Foreground" Value="{DynamicResource FlightSecondary}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsReady}" Value="True">
+                                                                <Setter Property="Foreground" Value="{DynamicResource FlightReady}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                            <Viewbox Grid.Column="4" Margin="0,2,2,0" StretchDirection="DownOnly" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                <ItemsControl ItemsSource="{Binding TimeText}" AutomationProperties.Name="{Binding TimeText}">
+                                                    <ItemsControl.ItemsPanel>
+                                                        <ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate>
+                                                    </ItemsControl.ItemsPanel>
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <TextBlock x:Name="Digit" Text="{Binding}" Width="11" TextAlignment="Center" FontFamily="{StaticResource FlightDigits}"
+                                                                       FontSize="21" FontWeight="Bold" Foreground="{DynamicResource FlightPrimary}"
+                                                                       Typography.NumeralAlignment="Tabular" Typography.NumeralStyle="Lining" />
+                                                            <DataTemplate.Triggers>
+                                                                <Trigger SourceName="Digit" Property="TextBlock.Text" Value=":">
+                                                                    <Setter TargetName="Digit" Property="RenderTransform">
+                                                                        <Setter.Value><TranslateTransform Y="-2" /></Setter.Value>
+                                                                    </Setter>
+                                                                </Trigger>
+                                                            </DataTemplate.Triggers>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </Viewbox>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <Border Height="1" Background="{StaticResource BorderBrush}" Margin="0,18,0,16" />
+                        <Grid Visibility="{Binding ShowFinalActions, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="11" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="11" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Button Height="52" IsEnabled="False" Style="{StaticResource QuietButtonStyle}" FontSize="16"
+                                    ToolTip="{DynamicResource ComingSoon}" ToolTipService.ShowOnDisabled="True">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <Viewbox Width="20" Height="20" Margin="0,0,9,0" VerticalAlignment="Center">
+                                        <Path Data="M4,3 L16,3 L16,18 L4,18 Z M7,1 L13,1 L13,5 L7,5 Z M7,9 L13,9 M7,13 L13,13"
+                                              Fill="Transparent" Stroke="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
+                                              StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                                    </Viewbox>
+                                    <TextBlock Text="{DynamicResource MatchDetails}" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                            <Button Grid.Column="2" Height="52" Command="{Binding RematchReadyCommand}">
+                                <Button.Style>
+                                    <Style TargetType="Button" BasedOn="{StaticResource QuietButtonStyle}">
+                                        <Setter Property="FontSize" Value="16" />
+                                        <Setter Property="Foreground" Value="{DynamicResource FlightPrimary}" />
+                                        <Setter Property="Background" Value="{DynamicResource FlightAction}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsLocalReadyForRematch}" Value="True">
+                                                <Setter Property="FontSize" Value="15" />
+                                                <Setter Property="Background" Value="{DynamicResource FlightReady}" />
+                                                <Setter Property="Foreground" Value="{DynamicResource FlightAvatar}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <TextBlock Text="&#xE72C;" FontFamily="{StaticResource SymbolFontFamily}" FontSize="20" Margin="0,0,9,0"
+                                               VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                                        <TextBlock.RenderTransform><RotateTransform /></TextBlock.RenderTransform>
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsLocalReadyForRematch}" Value="True">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding AnimateRematchIcon}" Value="True">
+                                                        <DataTrigger.EnterActions>
+                                                            <BeginStoryboard x:Name="RematchSpin">
+                                                                <Storyboard RepeatBehavior="Forever">
+                                                                    <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)"
+                                                                                     From="0" To="360" Duration="0:0:1.8" />
+                                                                </Storyboard>
+                                                            </BeginStoryboard>
+                                                        </DataTrigger.EnterActions>
+                                                        <DataTrigger.ExitActions>
+                                                            <RemoveStoryboard BeginStoryboardName="RematchSpin" />
+                                                        </DataTrigger.ExitActions>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                    <TextBlock Text="{Binding RematchButtonText}" VerticalAlignment="Center"
+                                               Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                </StackPanel>
+                            </Button>
+                            <Button Grid.Column="4" Height="52" Command="{Binding BackToLobbyCommand}" Padding="0"
+                                    Foreground="{DynamicResource FlightPrimary}" FontSize="16" FontWeight="SemiBold" Cursor="Hand"
+                                    FocusVisualStyle="{StaticResource ControlFocusVisualStyle}">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Grid x:Name="BackToLobbySurface" ClipToBounds="True"
+                                              SizeChanged="BackToLobbySurfaceSizeChanged">
+                                            <Rectangle x:Name="BackSurface" Fill="{DynamicResource FlightAction}" RadiusX="12" RadiusY="12" />
+                                            <ProgressBar Value="{Binding AutoReturnProgress, Mode=OneWay}" Maximum="1" BorderThickness="0"
+                                                         Background="Transparent" IsHitTestVisible="False" SnapsToDevicePixels="False"
+                                                         Visibility="{Binding IsAutoReturnActive, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                                <ProgressBar.Template>
+                                                    <ControlTemplate TargetType="ProgressBar">
+                                                        <Grid ClipToBounds="True">
+                                                            <Border x:Name="PART_Track" Background="Transparent" />
+                                                            <Border x:Name="PART_Indicator" Background="{StaticResource AutoReturnProgressBrush}"
+                                                                    HorizontalAlignment="Left" />
+                                                        </Grid>
+                                                    </ControlTemplate>
+                                                </ProgressBar.Template>
+                                            </ProgressBar>
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                <TextBlock Text="&#xE80F;" FontFamily="{StaticResource SymbolFontFamily}" FontSize="20" Margin="0,0,9,0" VerticalAlignment="Center" />
+                                                <TextBlock Text="{DynamicResource BackToLobby}" VerticalAlignment="Center" />
+                                            </StackPanel>
+                                        </Grid>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="BackSurface" Property="Fill" Value="{StaticResource SurfaceHoverBrush}" /></Trigger>
+                                            <Trigger Property="IsPressed" Value="True"><Setter Property="Opacity" Value="0.76" /></Trigger>
+                                            <Trigger Property="IsKeyboardFocused" Value="True"><Setter Property="Opacity" Value="0.82" /></Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                        </Grid>
+                        <Border Height="52" Background="{DynamicResource FlightAction}" CornerRadius="12"
+                                ClipToBounds="True" IsHitTestVisible="False"
+                                Visibility="{Binding ShowIntermediateAction, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <Grid SizeChanged="BackToLobbySurfaceSizeChanged">
+                                <ProgressBar Value="{Binding AutoReturnProgress, Mode=OneWay}" Maximum="1"
+                                             BorderThickness="0" Background="Transparent"
+                                             IsHitTestVisible="False" SnapsToDevicePixels="False">
+                                    <ProgressBar.Template>
+                                        <ControlTemplate TargetType="ProgressBar">
+                                            <Grid ClipToBounds="True">
+                                                <Border x:Name="PART_Track" Background="Transparent" />
+                                                <Border x:Name="PART_Indicator" Background="{StaticResource AutoReturnProgressBrush}"
+                                                        HorizontalAlignment="Left" />
+                                            </Grid>
+                                        </ControlTemplate>
+                                    </ProgressBar.Template>
+                                </ProgressBar>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <Path Data="{StaticResource StopwatchGeometry}" Stroke="{DynamicResource FlightPrimary}"
+                                          StrokeThickness="2" Stretch="Uniform" Width="20" Height="20" Margin="0,0,9,0" />
+                                    <TextBlock Text="{Binding ContinueText}" FontSize="{StaticResource ActionFontSize}"
+                                               FontWeight="SemiBold" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <Border x:Name="FinalResultSelectionOutline" Visibility="Collapsed" IsHitTestVisible="False"
+                    BorderBrush="{StaticResource AccentBrush}" BorderThickness="2" CornerRadius="18" />
+        </Grid>
+
+        <Grid x:Name="DirectionWidget" Tag="direction-indicator" Background="Transparent"
+              MouseLeftButtonDown="WidgetMouseLeftButtonDown"
+              MouseLeftButtonUp="WidgetMouseLeftButtonUp"
+              MouseMove="WidgetMouseMove">
+            <Border x:Name="DirectionBar" Width="420" Height="64"
+                    IsHitTestVisible="False" AutomationProperties.Name="{DynamicResource HudElementDirectionIndicator}">
+                <Canvas UseLayoutRounding="False" SnapsToDevicePixels="False">
+                    <Border x:Name="DirectionTrack" Width="420" CornerRadius="8" Background="{DynamicResource FlightBase}">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Height" Value="48" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ShowDirectionDistance, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+                                        <Setter Property="Height" Value="64" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                    </Border>
+                    <Path Stroke="{DynamicResource FlightTrack}" StrokeThickness="1" Data="M12,24 H204 M216,24 H408" />
+                    <Path Stroke="{DynamicResource FlightTrack}" StrokeThickness="1.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                          Data="M30,21 V27 M50,21 V27 M70,21 V27 M90,21 V27
+                                M130,21 V27 M150,21 V27 M170,21 V27 M190,21 V27
+                                M230,21 V27 M250,21 V27 M270,21 V27 M290,21 V27
+                                M330,21 V27 M350,21 V27 M370,21 V27 M390,21 V27" />
+                    <Path Stroke="{DynamicResource FlightSecondary}" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                          Data="M10,18 V30 M110,18 V30 M310,18 V30 M410,18 V30" />
+                    <ItemsControl Canvas.Left="10" ItemsSource="{Binding DirectionIndicators}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <Canvas Width="400" Height="64" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Canvas>
+                                    <Grid Canvas.Left="{Binding OffsetDip}" Height="48" Width="{Binding DiameterDip}"
+                                          Visibility="{Binding ShowMarker, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                        <Grid Height="{Binding DiameterDip}" VerticalAlignment="Center">
+                                            <Ellipse Margin="-0.9" Stroke="{StaticResource WindowBrush}" StrokeThickness="1.8">
+                                                <Ellipse.Style>
+                                                    <Style TargetType="Ellipse">
+                                                        <Setter Property="Fill" Value="{DynamicResource FlightEvader}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsHunter}" Value="True">
+                                                                <Setter Property="Fill" Value="{DynamicResource FlightHunter}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Ellipse.Style>
+                                            </Ellipse>
+                                        </Grid>
+                                        <Path Width="{Binding GlyphSizeDip}" Height="{Binding GlyphSizeDip}" VerticalAlignment="Center" HorizontalAlignment="Center"
+                                              Style="{StaticResource RoleGlyph}" Fill="{DynamicResource FlightBase}"
+                                              Visibility="{Binding IsSingle, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                        <TextBlock Text="{Binding ClusterText}" Foreground="{DynamicResource FlightBase}"
+                                                   FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Grid>
+                                    <Viewbox Canvas.Left="{Binding LabelLeft}" Canvas.Top="42" Width="{Binding LabelWidth}" Height="18"
+                                             StretchDirection="DownOnly"
+                                             Visibility="{Binding ShowLabel, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                        <TextBlock Text="{Binding DistanceText}" FontSize="15" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource FlightSecondary}"
+                                                   Typography.NumeralAlignment="Tabular"
+                                                   Visibility="{Binding ShowDirectionDistance, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                    </Viewbox>
+                                </Canvas>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <!-- Draw last so a contact crossing the center never hides the heading. -->
+                    <Ellipse Canvas.Left="205.2" Canvas.Top="19.2"
+                             Width="9.6" Height="9.6" Fill="{DynamicResource FlightHeadingHalo}" />
+                    <Ellipse x:Name="HeadingDot" Canvas.Left="206.7" Canvas.Top="20.7"
+                             Width="6.6" Height="6.6" Fill="{DynamicResource FlightHeading}" />
+                </Canvas>
+            </Border>
+            <Border x:Name="DirectionSelectionOutline" Visibility="Collapsed" IsHitTestVisible="False"
+                    BorderBrush="{StaticResource AccentBrush}" BorderThickness="2" CornerRadius="12" />
+        </Grid>
+
+        <Grid x:Name="StartCountdownWidget" Tag="start-countdown" Background="Transparent"
+              MouseLeftButtonDown="WidgetMouseLeftButtonDown"
+              MouseLeftButtonUp="WidgetMouseLeftButtonUp"
+              MouseMove="WidgetMouseMove">
+            <controls:StartingBeam x:Name="MatchStartCountdown" Width="264" Height="168"
+                                   Text="{Binding CountdownText}" FontFamily="{StaticResource FlightDigits}"
+                                   IsHighContrast="{DynamicResource FlightHighContrast}"
+                                   IsHitTestVisible="False" AutomationProperties.LiveSetting="Assertive"
+                                   AutomationProperties.Name="{Binding CountdownText}" />
+            <Border x:Name="StartCountdownSelectionOutline" Visibility="Collapsed" IsHitTestVisible="False"
+                    BorderBrush="{StaticResource AccentBrush}" BorderThickness="2" CornerRadius="12" />
+        </Grid>
+
+        <Line x:Name="VerticalSnapGuide" Visibility="Collapsed" IsHitTestVisible="False" Panel.ZIndex="2000"
+              Stroke="{StaticResource AccentBrush}" StrokeThickness="2" StrokeDashArray="2,1.5" Opacity="0.9"
+              UseLayoutRounding="False" SnapsToDevicePixels="False" />
+        <Line x:Name="HorizontalSnapGuide" Visibility="Collapsed" IsHitTestVisible="False" Panel.ZIndex="2000"
+              Stroke="{StaticResource AccentBrush}" StrokeThickness="2" StrokeDashArray="2,1.5" Opacity="0.9"
+              UseLayoutRounding="False" SnapsToDevicePixels="False" />
+    </Canvas>
+</Window>

@@ -1,0 +1,65 @@
+<UserControl x:Class="FPVChaseAndTag.App.Views.LatencyIndicatorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:automation="clr-namespace:System.Windows.Automation;assembly=PresentationCore"
+             Width="42" Height="40" Focusable="False"
+             ToolTip="{Binding LatencyAccessibilityText}"
+             automation:AutomationProperties.Name="{Binding LatencyAccessibilityText}">
+    <UserControl.Style>
+        <Style TargetType="UserControl">
+            <Setter Property="Foreground" Value="{DynamicResource LatencyUnknownBrush}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding LatencyQualityLevel}" Value="1">
+                    <Setter Property="Foreground" Value="{DynamicResource LatencyExcellentBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding LatencyQualityLevel}" Value="2">
+                    <Setter Property="Foreground" Value="{DynamicResource LatencyGoodBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding LatencyQualityLevel}" Value="3">
+                    <Setter Property="Foreground" Value="{DynamicResource LatencyFairBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding LatencyQualityLevel}" Value="4">
+                    <Setter Property="Foreground" Value="{DynamicResource LatencyPoorBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding LatencyQualityLevel}" Value="5">
+                    <Setter Property="Foreground" Value="{DynamicResource LatencyCriticalBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Style>
+    <UserControl.Resources>
+        <Style x:Key="LatencySignalBarStyle" TargetType="Rectangle">
+            <Setter Property="Fill" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+            <Setter Property="Opacity" Value="0.22" />
+            <Setter Property="RadiusX" Value="2" />
+            <Setter Property="RadiusY" Value="2" />
+            <Setter Property="VerticalAlignment" Value="Bottom" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
+                    <Setter Property="Opacity" Value="1" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+    <StackPanel VerticalAlignment="Center">
+        <StackPanel.RenderTransform>
+            <TranslateTransform Y="3" />
+        </StackPanel.RenderTransform>
+        <Grid Width="19" Height="16" HorizontalAlignment="Center" VerticalAlignment="Bottom">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition Width="2" />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition Width="2" />
+                <ColumnDefinition Width="5" />
+            </Grid.ColumnDefinitions>
+            <Rectangle Height="7" Tag="{Binding LatencyBar1Active}" Style="{StaticResource LatencySignalBarStyle}" />
+            <Rectangle Grid.Column="2" Height="11" Tag="{Binding LatencyBar2Active}" Style="{StaticResource LatencySignalBarStyle}" />
+            <Rectangle Grid.Column="4" Height="15" Tag="{Binding LatencyBar3Active}" Style="{StaticResource LatencySignalBarStyle}" />
+        </Grid>
+        <TextBlock Text="{Binding LatencyDisplayText}" FontSize="9" FontWeight="SemiBold"
+                   Foreground="{DynamicResource MutedBrush}" TextAlignment="Center"
+                   HorizontalAlignment="Stretch" VerticalAlignment="Top" Margin="0,3,0,0"
+                   TextTrimming="CharacterEllipsis" />
+    </StackPanel>
+</UserControl>

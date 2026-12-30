@@ -1,0 +1,19 @@
+{
+  "protocolVersion": 1,
+  "accessTokenBytes": 32,
+  "accessTokenBase64Url": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "maximumSignalBytes": 8192,
+  "maximumEnvelopeBytes": 12288,
+  "maximumSafeSequence": 9007199254740991,
+  "hostPeerId": "str:host-vector",
+  "clientPeerId": "str:client-vector",
+  "payloadBase64": "AAEC/v8=",
+  "outboundWire": "{\"version\":1,\"toPeerId\":\"str:client-vector\",\"sequence\":9007199254740991,\"payloadBase64\":\"AAEC/v8=\"}",
+  "inboundWire": "{\"type\":\"signal\",\"version\":1,\"fromPeerId\":\"str:host-vector\",\"sequence\":9007199254740991,\"payloadBase64\":\"AAEC/v8=\"}",
+  "invalidSequences": [
+    0,
+    9007199254740992
+  ],
+  "validUtf8PeerId": "str:🚁🚁🚁🚁🚁🚁🚁",
+  "invalidUtf8PeerId": "str:🚁🚁🚁🚁🚁🚁🚁🚁"
+}

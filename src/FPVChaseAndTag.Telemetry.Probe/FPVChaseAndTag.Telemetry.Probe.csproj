@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Description>Read-only local telemetry probe for approved Uncrashed tests.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../FPVChaseAndTag.Core/FPVChaseAndTag.Core.csproj" />
+    <ProjectReference Include="../FPVChaseAndTag.Telemetry/FPVChaseAndTag.Telemetry.csproj" />
+  </ItemGroup>
+</Project>

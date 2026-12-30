@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Telemetry contracts, validation and Uncrashed local IPC for FPV Chase &amp; Tag.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../FPVChaseAndTag.Core/FPVChaseAndTag.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="SimulatedTelemetryProvider.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,220 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dotnet:
+    name: Windows application tests
+    needs: installer-lifecycle
+    if: ${{ !cancelled() }}
+    runs-on: windows-latest
+    timeout-minutes: 120
+    env:
+      FPVCT_VCPKG_COMMIT: ${{ vars.PINNED_VCPKG_COMMIT }}
+      # Disposable package only. Never point pull request builds at a live service.
+      PUBLIC_SIGNALING_ENDPOINT: https://example.workers.dev
+    steps:
+      - name: Require the disposable installer lifecycle preflight
+        shell: pwsh
+        env:
+          INSTALLER_PREFLIGHT_RESULT: ${{ needs.installer-lifecycle.result }}
+        run: |
+          if ($env:INSTALLER_PREFLIGHT_RESULT -ne 'success') {
+              throw "Disposable installer lifecycle preflight did not pass: $env:INSTALLER_PREFLIGHT_RESULT"
+          }
+
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install .NET SDK
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
+        with:
+          global-json-file: global.json
+
+      - name: Verify the SDK runtime against reviewed notices
+        shell: pwsh
+        run: ./tools/assert-release-licenses.ps1 -VerifySdk
+
+      - name: Clean-checkout tests (native process fixture excluded)
+        shell: pwsh
+        run: ./tools/test.ps1 -SkipNativeProcessTests
+
+      - name: Verify tests did not rewrite tracked source
+        shell: pwsh
+        run: |
+          git diff --exit-code
+          if (-not [string]::IsNullOrWhiteSpace((git status --porcelain --untracked-files=no))) {
+            throw 'CI left tracked repository state dirty.'
+          }
+
+      - name: Enable long paths for the pinned native dependency checkout
+        shell: pwsh
+        run: git config --global core.longpaths true
+
+      - name: Fetch the pinned UE4SS test fixture outside the package
+        shell: pwsh
+        run: ./tools/fetch-package-dependencies.ps1
+
+      - name: Restore verified vcpkg binary packages
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: ~\AppData\Local\vcpkg\archives
+          key: windows-vcpkg-${{ vars.PINNED_VCPKG_COMMIT }}-${{ hashFiles('tools/build-gns-ice.ps1') }}
+
+      - name: Build the pinned native ICE runtime for package preflight
+        shell: pwsh
+        run: ./tools/build-gns-ice.ps1 -BootstrapSource -VcpkgCommit $env:FPVCT_VCPKG_COMMIT
+
+      - name: Build and verify the exact unpublished release package
+        shell: pwsh
+        run: |
+          [xml] $versionProps = Get-Content -LiteralPath 'build\Version.props' -Raw
+          $version = [string] $versionProps.Project.PropertyGroup.FPVCTApplicationVersion
+          if ($version -notmatch '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$') {
+              throw "Package preflight requires an exact stable version, observed: $version"
+          }
+
+          $headCommit = (git rev-parse --verify 'HEAD^{commit}').Trim().ToLowerInvariant()
+          if ($LASTEXITCODE -ne 0 -or $headCommit -notmatch '^[a-f0-9]{40}$') {
+              throw 'Package preflight could not resolve the exact source commit.'
+          }
+
+          $preflightTag = "v$version"
+          $createdDisposableTag = $false
+          git show-ref --verify --quiet "refs/tags/$preflightTag"
+          if ($LASTEXITCODE -eq 0) {
+              $tagCommit = (git rev-list -n 1 $preflightTag).Trim().ToLowerInvariant()
+              if ($LASTEXITCODE -ne 0 -or $tagCommit -ne $headCommit) {
+                  throw "Package preflight tag collision: $preflightTag does not target HEAD. Bump build/Version.props before publishing."
+              }
+          }
+          else {
+              git tag --no-sign $preflightTag $headCommit
+              if ($LASTEXITCODE -ne 0) {
+                  throw "Package preflight could not create its disposable local tag: $preflightTag"
+              }
+              $createdDisposableTag = $true
+          }
+
+          try {
+              $configuration = [ordered]@{
+                  schemaVersion = 1
+                  signalingEndpoint = $env:PUBLIC_SIGNALING_ENDPOINT
+                  githubRepository = '${{ github.repository }}'
+                  githubAppClientId = $null
+                  updateSignerSha256 = $null
+              }
+              [IO.File]::WriteAllText(
+                  (Join-Path $PWD 'config\PublicServices.local.json'),
+                  (($configuration | ConvertTo-Json) + [Environment]::NewLine),
+                  [Text.UTF8Encoding]::new($false))
+
+              $env:RELEASE_TAG = $preflightTag
+              ./tools/package-app.ps1
+              ./tools/assert-release-licenses.ps1 -VerifyPackage
+              ./tests/AppPackage.Tests.ps1
+          }
+          finally {
+              Remove-Item -LiteralPath Env:RELEASE_TAG -ErrorAction SilentlyContinue
+              Remove-Item -LiteralPath 'config\PublicServices.local.json' -Force -ErrorAction SilentlyContinue
+              if ($createdDisposableTag) {
+                  git tag --delete $preflightTag
+                  if ($LASTEXITCODE -ne 0) {
+                      throw "Package preflight could not remove its disposable local tag: $preflightTag"
+                  }
+              }
+          }
+
+      - name: Upload bounded SIMULATION-DEMO package preview evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: SIMULATION-DEMO-package-preflight-${{ github.run_id }}
+          path: artifacts/tests/app-package/rendered/*.png
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Verify package preflight did not rewrite tracked source
+        if: always()
+        shell: pwsh
+        run: |
+          git diff --exit-code
+          if (-not [string]::IsNullOrWhiteSpace((git status --porcelain --untracked-files=no))) {
+            throw 'Package preflight left tracked repository state dirty.'
+          }
+
+  installer-lifecycle:
+    name: Disposable installer lifecycle preflight
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned Inno Setup compiler
+        shell: pwsh
+        run: ./tools/install-pinned-inno.ps1
+
+      - name: Exercise a physical install, upgrade and uninstall fixture
+        shell: pwsh
+        run: ./tests/InstallerLifecyclePhysical.Tests.ps1
+
+      - name: Upload redacted physical lifecycle evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: installer-lifecycle-preflight-${{ github.run_id }}
+          path: |
+            artifacts/tests/installer-lifecycle-physical-*/evidence/installer-lifecycle.json
+            artifacts/tests/installer-lifecycle-physical-*/evidence/installer-lifecycle.redacted.log
+          if-no-files-found: warn
+          retention-days: 7
+
+  signaling:
+    name: Signaling checks (no deployment)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: deploy/cloudflare-signaling
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Install Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: "22.23.4"
+          cache: npm
+          cache-dependency-path: deploy/cloudflare-signaling/package-lock.json
+
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit
+
+      - name: Check dependencies and JavaScript test syntax
+        run: |
+          npm audit --audit-level=high
+          git ls-files -z -- '*.mjs' | xargs -0 -r -n 1 node --check
+
+      - name: Type-check, test and create a dry-run bundle
+        run: npm run check

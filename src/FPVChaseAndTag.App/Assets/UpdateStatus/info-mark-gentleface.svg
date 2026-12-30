@@ -1,0 +1,9 @@
+<!--
+  Gentleface "info" (line-round), version 0.3.0, MIT.
+  Source: https://gentleface.com/icons/info
+  Derived info-mark: the source icon's outer circular paths were removed;
+  the dot and stem paths below are otherwise unchanged.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+  <path d="M6.97 3.97C7.116 3.823 7.293 3.75 7.5 3.75C7.707 3.75 7.884 3.823 8.03 3.97C8.177 4.116 8.25 4.293 8.25 4.5C8.25 4.707 8.177 4.884 8.03 5.03C7.884 5.177 7.707 5.25 7.5 5.25C7.293 5.25 7.116 5.177 6.97 5.03C6.823 4.884 6.75 4.707 6.75 4.5C6.75 4.293 6.823 4.116 6.97 3.97ZM7.856 10.856C7.759 10.952 7.641 11 7.5 11C7.359 11 7.241 10.952 7.144 10.856C7.048 10.759 7 10.641 7 10.5L7 6.5C7 6.359 7.048 6.241 7.144 6.144C7.241 6.048 7.359 6 7.5 6C7.641 6 7.759 6.048 7.856 6.144C7.952 6.241 8 6.359 8 6.5L8 10.5C8 10.641 7.952 10.759 7.856 10.856Z"/>
+</svg>

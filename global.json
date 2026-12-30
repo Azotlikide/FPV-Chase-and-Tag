@@ -1,0 +1,12 @@
+{
+  "sdk": {
+    "version": "10.0.405",
+    "rollForward": "latestFeature",
+    "allowPrerelease": false,
+    "paths": [
+      ".dotnet",
+      "$host$"
+    ],
+    "errorMessage": "Use a supported .NET 10 SDK at or above 10.0.405. Run ./tools/bootstrap.ps1 -InstallLocalSdk or install the current .NET 10 SDK."
+  }
+}

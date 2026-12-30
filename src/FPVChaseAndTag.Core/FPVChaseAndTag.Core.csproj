@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Deterministic shared primitives for FPV Chase &amp; Tag.</Description>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,83 @@
+name: Dependency vulnerability audit
+
+on:
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dependency-vulnerability-audit-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dotnet:
+    name: NuGet vulnerabilities
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Install .NET SDK
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
+        with:
+          global-json-file: global.json
+
+      - name: Restore locked dependency graph with NuGet audit enabled
+        shell: pwsh
+        run: |
+          dotnet restore ./FPVChaseAndTag.slnx `
+            -p:RestoreLockedMode=true `
+            -p:NuGetAudit=true `
+            -p:NuGetAuditMode=all `
+            '-warnaserror:NU1900;NU1901;NU1902;NU1903;NU1904;NU1905'
+
+      - name: Fail on direct or transitive vulnerability entries
+        shell: pwsh
+        run: |
+          $report = dotnet package list --project ./FPVChaseAndTag.slnx `
+            --no-restore `
+            --vulnerable `
+            --include-transitive `
+            --format json --output-version 1
+          if ($LASTEXITCODE -ne 0) {
+            throw 'NuGet failed to produce the dependency vulnerability report.'
+          }
+          ./tools/assert-nuget-audit.ps1 -Report ($report -join "`n")
+
+  npm:
+    name: npm vulnerabilities (signaling and Lua tooling)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Install Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '22.23.4'
+          cache: npm
+          cache-dependency-path: |
+            deploy/cloudflare-signaling/package-lock.json
+            tools/lua-syntax-check/package-lock.json
+
+      - name: Audit the locked signaling graph
+        working-directory: deploy/cloudflare-signaling
+        run: |
+          npm ci --ignore-scripts --no-audit
+          npm audit --audit-level=high
+
+      - name: Audit the locked Lua parser graph
+        if: ${{ !cancelled() }}
+        working-directory: tools/lua-syntax-check
+        run: |
+          npm ci --ignore-scripts --no-audit
+          npm audit --audit-level=high

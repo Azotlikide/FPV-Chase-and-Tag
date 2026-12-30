@@ -1,0 +1,37 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "fpv-chase-and-tag-signaling",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-20",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {
+    "enabled": false
+  },
+  "secrets": {
+    "required": [
+      "FPVCT_SIGNALING_CREATION_KEY"
+    ]
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "ROOM_DIRECTORY",
+        "class_name": "RoomDirectory"
+      },
+      {
+        "name": "SIGNALING_ROOMS",
+        "class_name": "SignalingRoom"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "RoomDirectory",
+        "SignalingRoom"
+      ]
+    }
+  ]
+}

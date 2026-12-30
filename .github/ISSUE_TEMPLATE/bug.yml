@@ -1,0 +1,83 @@
+name: Bug report
+description: Report a problem in the companion, packaging or documentation.
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check [Support](https://github.com/Azotlikide/FPV-Chase-and-Tag/blob/main/SUPPORT.md) and search existing issues first.
+        For vulnerabilities or leaked credentials, stop here and follow the [security policy](https://github.com/Azotlikide/FPV-Chase-and-Tag/blob/main/SECURITY.md).
+
+        Keep the title, text and images free of invitations, credentials, IP addresses, Steam identifiers, names, avatars, personal paths and trajectories. Leave out raw reports, diagnostic exports and crash dumps.
+  - type: input
+    id: version
+    attributes:
+      label: Affected version
+      description: Enter the exact app version, source revision or documentation page.
+      placeholder: Version shown in Settings → Application updates
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Lobby and invitations
+        - Connection or signaling
+        - Match rules or scoring
+        - HUD or HUD Editor
+        - Telemetry or drone profile
+        - Settings, audio or diagnostics
+        - Packaging or updates
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Where did you observe the problem?
+      options:
+        - Desktop app
+        - Private solo telemetry test
+        - Companion connection between PCs
+        - Build or test tools
+        - Documentation
+        - Other or unknown
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps before the problem
+      description: Describe what you did and how often it happened. Do not repeat an unsafe action or start a multiplayer game to reproduce it.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Include the short error code if available. Redact any screenshot before attaching it.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: For app problems, include Windows version and display scale. For connections, add host or guest role and participant count. For regressions, name the last working version if known.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I removed private information from the title, text and attachments.
+          required: true
+        - label: I left out raw reports, diagnostic exports and crash dumps.
+          required: true

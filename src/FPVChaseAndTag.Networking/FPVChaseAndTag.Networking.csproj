@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <Description>Authenticated host-authoritative networking for FPV Chase &amp; Tag.</Description>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <FPVCTGnsSha256 Condition="'$(FPVCTGnsSha256)' == ''">9C7E712C295DD125B74329C382656058F5CF82E1F5E3DE55135E10BC5951FACD</FPVCTGnsSha256>
+    <FPVCTAbseilSha256 Condition="'$(FPVCTAbseilSha256)' == ''">320301CC48D3C9457B87FF7D8C089CFCD2F1E2EA628FCE0CC3218F726F029661</FPVCTAbseilSha256>
+    <FPVCTCryptoSha256 Condition="'$(FPVCTCryptoSha256)' == ''">8F1D899CF392A5AAD413E22859C8A61758BFEAE116EEB0411E446368708F6D7C</FPVCTCryptoSha256>
+    <FPVCTProtobufSha256 Condition="'$(FPVCTProtobufSha256)' == ''">9672285980F0910819918CC919EA317C752AD7E76D49E4D96648BA1F87F83969</FPVCTProtobufSha256>
+    <FPVCTGnsNativeIce Condition="'$(FPVCTGnsNativeIce)' == ''">false</FPVCTGnsNativeIce>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="FPVCT.GnsSha256" Value="$(FPVCTGnsSha256)" />
+    <AssemblyMetadata Include="FPVCT.AbseilSha256" Value="$(FPVCTAbseilSha256)" />
+    <AssemblyMetadata Include="FPVCT.CryptoSha256" Value="$(FPVCTCryptoSha256)" />
+    <AssemblyMetadata Include="FPVCT.ProtobufSha256" Value="$(FPVCTProtobufSha256)" />
+    <AssemblyMetadata Include="FPVCT.GnsNativeIce" Value="$(FPVCTGnsNativeIce)" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../FPVChaseAndTag.Core/FPVChaseAndTag.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="GameNetworkingSockets.Net" Version="[0.3.1]" />
+    <PackageReference Include="GameNetworkingSockets.Net.Certificates" Version="[0.3.1]" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Testing/**/*.cs" />
+    <Compile Remove="Transport/LoopbackTestTransport.cs" />
+  </ItemGroup>
+  <Target Name="ValidateGnsSha256" BeforeTargets="CoreCompile">
+    <Error Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('$(FPVCTGnsSha256)', '^[A-Fa-f0-9]{64}$')) != 'True'"
+           Text="FPVCTGnsSha256 must be an exact 64-character SHA-256 value." />
+    <Error Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('$(FPVCTAbseilSha256)', '^[A-Fa-f0-9]{64}$')) != 'True'"
+           Text="FPVCTAbseilSha256 must be an exact 64-character SHA-256 value." />
+    <Error Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('$(FPVCTCryptoSha256)', '^[A-Fa-f0-9]{64}$')) != 'True'"
+           Text="FPVCTCryptoSha256 must be an exact 64-character SHA-256 value." />
+    <Error Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('$(FPVCTProtobufSha256)', '^[A-Fa-f0-9]{64}$')) != 'True'"
+           Text="FPVCTProtobufSha256 must be an exact 64-character SHA-256 value." />
+    <Error Condition="'$(FPVCTGnsNativeIce)' != 'true' and '$(FPVCTGnsNativeIce)' != 'false'"
+           Text="FPVCTGnsNativeIce must be exactly true or false." />
+  </Target>
+</Project>

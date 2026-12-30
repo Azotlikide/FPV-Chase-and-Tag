@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>FPVChaseAndTag.Telemetry.Testing</AssemblyName>
+    <RootNamespace>FPVChaseAndTag.Telemetry.Testing</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <Description>SIMULATION / DEMO telemetry fixtures excluded from the primary application package.</Description>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/FPVChaseAndTag.Telemetry/FPVChaseAndTag.Telemetry.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../src/FPVChaseAndTag.Telemetry/SimulatedTelemetryProvider.cs"
+             Link="SimulatedTelemetryProvider.cs" />
+  </ItemGroup>
+</Project>

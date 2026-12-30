@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "assemblies": [
+    {
+      "name": "FPVChaseAndTag.Core",
+      "minimumLinePercent": 85,
+      "minimumBranchPercent": 70
+    },
+    {
+      "name": "FPVChaseAndTag.Telemetry",
+      "minimumLinePercent": 75,
+      "minimumBranchPercent": 60
+    },
+    {
+      "name": "FPVChaseAndTag.Networking",
+      "minimumLinePercent": 40,
+      "minimumBranchPercent": 35
+    },
+    {
+      "name": "FPVChaseAndTag.Integration",
+      "minimumLinePercent": 42,
+      "minimumBranchPercent": 30
+    },
+    {
+      "name": "FPVChaseAndTag.Signaling",
+      "minimumLinePercent": 45,
+      "minimumBranchPercent": 40
+    },
+    {
+      "name": "FPVChaseAndTag.Updates",
+      "minimumLinePercent": 75,
+      "minimumBranchPercent": 60
+    }
+  ],
+  "classes": [
+    {
+      "assembly": "FPVChaseAndTag.Telemetry",
+      "name": "FPVChaseAndTag.Telemetry.TelemetryFrameCodec",
+      "minimumLinePercent": 85,
+      "minimumBranchPercent": 75
+    },
+    {
+      "assembly": "FPVChaseAndTag.Networking",
+      "name": "FPVChaseAndTag.Networking.Protocol.ProtocolCodec",
+      "minimumLinePercent": 70,
+      "minimumBranchPercent": 60
+    },
+    {
+      "assembly": "FPVChaseAndTag.Networking",
+      "name": "FPVChaseAndTag.Networking.Security.AssistedInvitation",
+      "minimumLinePercent": 80,
+      "minimumBranchPercent": 65
+    },
+    {
+      "assembly": "FPVChaseAndTag.Networking",
+      "name": "FPVChaseAndTag.Networking.Transport.BoundedInbox<T>",
+      "minimumLinePercent": 95,
+      "minimumBranchPercent": 90
+    },
+    {
+      "assembly": "FPVChaseAndTag.Integration",
+      "name": "FPVChaseAndTag.Integration.PrivateMatchInvitationCode",
+      "minimumLinePercent": 80,
+      "minimumBranchPercent": 70
+    },
+    {
+      "assembly": "FPVChaseAndTag.Signaling",
+      "name": "FPVChaseAndTag.Signaling.SignalingRoomRegistry",
+      "minimumLinePercent": 80,
+      "minimumBranchPercent": 70
+    }
+  ]
+}

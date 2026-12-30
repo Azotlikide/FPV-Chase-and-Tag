@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Description>Self-hostable bounded rendezvous signaling for FPV Chase &amp; Tag.</Description>
+  </PropertyGroup>
+</Project>

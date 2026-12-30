@@ -1,0 +1,13 @@
+<Project>
+  <Target Name="RequireSecurityProfile" AfterTargets="CoreCompile" Condition="'$(MSBuildProjectExtension)' == '.csproj'">
+    <ItemGroup>
+      <_Configs Include="@(CscCommandLineArgs)" Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('%(CscCommandLineArgs.Identity)', '(?i)^[/\-]analyzerconfig:.*[\\/]analysislevelsecurity_10_all(_warnaserror)?\.globalconfig&quot;?$'))" />
+      <_Net Include="@(CscCommandLineArgs)" Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('%(CscCommandLineArgs.Identity)', '(?i)^[/\-]analyzer:.*[\\/]Microsoft\.CodeAnalysis\.NetAnalyzers\.dll&quot;?$'))" />
+      <_Cs Include="@(CscCommandLineArgs)" Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('%(CscCommandLineArgs.Identity)', '(?i)^[/\-]analyzer:.*[\\/]Microsoft\.CodeAnalysis\.CSharp\.NetAnalyzers\.dll&quot;?$'))" />
+      <_Skipped Include="@(CscCommandLineArgs)" Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('%(CscCommandLineArgs.Identity)', '(?i)^[/\-]skipanalyzers\+?$'))" />
+    </ItemGroup>
+    <Error Condition="'$(SkipCompilerExecution)' == 'true' Or '$(_SkipAnalyzers)' == 'true' Or '@(_Skipped)' != ''" Text="Compiler or analyzer execution disabled." />
+    <Error Condition="'@(_Configs)' == '' Or '@(_Net)' == '' Or '@(_Cs)' == ''" Text="Missing SDK security configuration or analyzer inputs on $(MSBuildProjectName)." />
+    <Message Importance="high" Text="Verified SDK security inputs for $(MSBuildProjectName) ($(TargetFramework))" />
+  </Target>
+</Project>

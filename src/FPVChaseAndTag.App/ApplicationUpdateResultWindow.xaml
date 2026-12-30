@@ -1,0 +1,81 @@
+<Window x:Class="FPVChaseAndTag.App.ApplicationUpdateResultWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:automation="clr-namespace:System.Windows.Automation;assembly=PresentationCore"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="{DynamicResource ApplicationUpdates}" Width="368" Height="176"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" WindowStyle="None"
+        AllowsTransparency="True" Background="Transparent" Icon="Assets/AppMarkWhite.ico"
+        SnapsToDevicePixels="True" UseLayoutRounding="True" ShowInTaskbar="False">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="32" CornerRadius="10" GlassFrameThickness="0"
+                            ResizeBorderThickness="0" UseAeroCaptionButtons="False" />
+    </shell:WindowChrome.WindowChrome>
+
+    <Grid Background="Transparent">
+        <Rectangle Fill="{StaticResource WindowBrush}" Stroke="{StaticResource BorderBrush}"
+                   StrokeThickness="1" RadiusX="10" RadiusY="10" Margin="0.5"
+                   SnapsToDevicePixels="False" />
+        <Grid>
+            <Border Height="32" Background="Transparent" VerticalAlignment="Top"
+                    MouseLeftButtonDown="TitleBarMouseLeftButtonDown" />
+
+            <Grid Margin="20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" MinHeight="80" />
+                    <RowDefinition Height="12" />
+                    <RowDefinition Height="44" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="64" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition x:Name="ResultTextColumn" Width="248" />
+                </Grid.ColumnDefinitions>
+
+                <Border x:Name="ResultIconSurface" Width="64" Height="64" CornerRadius="32"
+                        Background="{StaticResource SuccessBrush}"
+                        HorizontalAlignment="Left" VerticalAlignment="Top"
+                        automation:AutomationProperties.Name="{Binding Text, ElementName=ResultTitleText}">
+                    <Grid>
+                        <Path x:Name="SuccessIcon" Data="{StaticResource UpdateSuccessCheckGeometry}"
+                              Width="46" Height="35" Stretch="Fill"
+                              Stroke="{StaticResource OnAccentBrush}" StrokeThickness="9"
+                              StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                              HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <Path x:Name="InformationIcon" Data="{StaticResource UpdateInformationMarkGeometry}"
+                              Width="8" Height="38" Stretch="Fill"
+                              Fill="{StaticResource OnAccentBrush}"
+                              HorizontalAlignment="Center" VerticalAlignment="Center"
+                              Visibility="Collapsed" />
+                        <Path x:Name="FailureIcon" Data="{StaticResource UpdateFailureCrossGeometry}"
+                              Width="36" Height="36" Stretch="Fill"
+                              Stroke="{StaticResource OnAccentBrush}" StrokeThickness="11"
+                              StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                              HorizontalAlignment="Center" VerticalAlignment="Center"
+                              Visibility="Collapsed" />
+                    </Grid>
+                </Border>
+
+                <StackPanel x:Name="ResultTextStack" Grid.Column="2" Width="248" VerticalAlignment="Center">
+                    <TextBlock x:Name="ResultTitleText"
+                               FontFamily="{StaticResource DisplayFontFamily}"
+                               FontSize="24" FontWeight="Bold" TextWrapping="Wrap" />
+                    <TextBlock x:Name="ResultMessageText" Style="{StaticResource CaptionStyle}"
+                               FontSize="14" LineHeight="20" TextWrapping="Wrap" Margin="0,4,0,0"
+                               automation:AutomationProperties.LiveSetting="Polite" />
+                </StackPanel>
+
+                <Button Grid.Row="2" Grid.Column="2"
+                        Content="{DynamicResource Close}"
+                        Style="{StaticResource QuietButtonStyle}"
+                        Width="120" Height="44" HorizontalAlignment="Right" IsDefault="True"
+                        Click="CloseWindow" />
+            </Grid>
+
+            <Button Content="&#xE8BB;" Style="{StaticResource CloseCaptionButtonStyle}"
+                    automation:AutomationProperties.Name="{DynamicResource Close}"
+                    HorizontalAlignment="Right" VerticalAlignment="Top" Click="CloseWindow"
+                    Panel.ZIndex="1" shell:WindowChrome.IsHitTestVisibleInChrome="True" />
+        </Grid>
+    </Grid>
+</Window>

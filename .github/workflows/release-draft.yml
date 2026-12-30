@@ -1,0 +1,680 @@
+name: Publish a release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing vMAJOR.MINOR.PATCH tag matching build/Version.props
+        required: true
+        type: string
+      summary:
+        description: Short plain-text summary for the release body (8 to 96 characters)
+        required: true
+        type: string
+      kind:
+        description: Publish an unsigned portable release or build a signed installer draft
+        required: true
+        default: portable-release
+        type: choice
+        options:
+          - portable-release
+          - signed-installer-draft
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  release-gate:
+    name: Verify publication approval
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      release-sha: ${{ steps.resolve-release-sha.outputs.release-sha }}
+    steps:
+      - name: Reject malformed dispatch inputs before resolving the tag
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+          RELEASE_KIND: ${{ inputs.kind }}
+          RELEASE_SUMMARY: ${{ inputs.summary }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$RELEASE_TAG" =~ ^v(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})$ ]]; then
+            echo "The release tag must be an exact stable vMAJOR.MINOR.PATCH tag."
+            exit 1
+          fi
+          if [[ "$RELEASE_KIND" != portable-release && "$RELEASE_KIND" != signed-installer-draft ]]; then
+            echo "Unknown release kind."
+            exit 1
+          fi
+          if [[ ${#RELEASE_SUMMARY} -lt 8 || ${#RELEASE_SUMMARY} -gt 96 || "$RELEASE_SUMMARY" =~ [[:cntrl:]] ]]; then
+            echo "A short, single-line release summary is required."
+            exit 1
+          fi
+
+      - name: Check out the requested tag without credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Require the release tag to be reviewed on main
+        id: resolve-release-sha
+        shell: bash
+        run: |
+          set -eu
+          if ! git show-ref --verify --quiet refs/remotes/origin/main; then
+            echo "The full checkout did not include origin/main."
+            exit 1
+          fi
+          TAG_COMMIT=$(git rev-parse --verify 'HEAD^{commit}')
+          if ! git merge-base --is-ancestor "$TAG_COMMIT" refs/remotes/origin/main; then
+            echo "The release tag must point to a commit contained in main."
+            exit 1
+          fi
+          echo "release-sha=$TAG_COMMIT" >> "$GITHUB_OUTPUT"
+
+      - name: Require successful pre-tag validation for the exact source commit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EXPECTED_RELEASE_SHA: ${{ steps.resolve-release-sha.outputs.release-sha }}
+        run: |
+          set -euo pipefail
+
+          require_successful_push_run() {
+            workflow_file=$1
+            workflow_label=$2
+            response=$(gh api --method GET \
+              "repos/${{ github.repository }}/actions/workflows/$workflow_file/runs" \
+              -f branch=main \
+              -f event=push \
+              -f status=success \
+              -f head_sha="$EXPECTED_RELEASE_SHA" \
+              -f per_page=100)
+            matching_runs=$(printf '%s' "$response" | jq \
+              --arg sha "$EXPECTED_RELEASE_SHA" \
+              '[.workflow_runs[] | select(.head_sha == $sha and .event == "push" and .conclusion == "success")] | length')
+            if [ "$matching_runs" -lt 1 ]; then
+              echo "No successful $workflow_label push run exists for exact release commit $EXPECTED_RELEASE_SHA."
+              exit 1
+            fi
+          }
+
+          require_successful_push_run 'ci.yml' 'CI package preflight'
+          require_successful_push_run 'quality.yml' 'source-quality validation'
+          require_successful_push_run 'ui-compatibility.yml' 'hosted Windows UI compatibility'
+
+      - name: Require explicit immutable release configuration
+        env:
+          PUBLIC_RELEASE_ASSETS_APPROVED: ${{ vars.PUBLIC_RELEASE_ASSETS_APPROVED }}
+          PUBLIC_SIGNALING_ENDPOINT: ${{ vars.PUBLIC_SIGNALING_ENDPOINT }}
+          PUBLIC_GITHUB_APP_CLIENT_ID: ${{ vars.PUBLIC_GITHUB_APP_CLIENT_ID }}
+          PINNED_VCPKG_COMMIT: ${{ vars.PINNED_VCPKG_COMMIT }}
+          RELEASE_TAG: ${{ inputs.tag }}
+          REPOSITORY_PRIVATE: ${{ github.event.repository.private }}
+        run: |
+          set -eu
+          if [ "$PUBLIC_RELEASE_ASSETS_APPROVED" != "true" ]; then
+            echo "Public release is blocked. Review docs/legal/asset-provenance.md, then set PUBLIC_RELEASE_ASSETS_APPROVED=true after approving the complete bundled asset inventory."
+            exit 1
+          fi
+          VERSION=$(sed -n 's:.*<FPVCTApplicationVersion>\([^<]*\)</FPVCTApplicationVersion>.*:\1:p' build/Version.props)
+          TAG_VERSION=${RELEASE_TAG#v}
+          if [ "${TAG_VERSION%%.*}" -ge 1 ] && [ "$REPOSITORY_PRIVATE" = "true" ]; then
+            echo "Version 1.0.0 and later require a public repository so updates work without a GitHub account."
+            exit 1
+          fi
+          if [ -z "$VERSION" ] || [ "$TAG_VERSION" != "$VERSION" ]; then
+            echo "The requested tag does not exactly match build/Version.props."
+            exit 1
+          fi
+          if ! printf '%s' "$PUBLIC_SIGNALING_ENDPOINT" | grep -Eq '^https://[A-Za-z0-9.-]+\.workers\.dev/?$'; then
+            echo "PUBLIC_SIGNALING_ENDPOINT must be the reviewed HTTPS workers.dev origin."
+            exit 1
+          fi
+          if [ "$REPOSITORY_PRIVATE" = "true" ] && ! printf '%s' "$PUBLIC_GITHUB_APP_CLIENT_ID" | grep -Eq '^[A-Za-z0-9.-]{5,128}$'; then
+            echo "Private releases require the reviewed GitHub App client ID for owner sign-in."
+            exit 1
+          fi
+          if ! printf '%s' "$PINNED_VCPKG_COMMIT" | grep -Eq '^[A-Fa-f0-9]{40}$'; then
+            echo "PINNED_VCPKG_COMMIT must be a reviewed immutable 40-character Git commit."
+            exit 1
+          fi
+
+  build:
+    name: Build verified release assets
+    needs: release-gate
+    runs-on: windows-latest
+    timeout-minutes: 120
+    environment: public-release
+    outputs:
+      notes-sha256: ${{ steps.release-notes.outputs.sha256 }}
+    permissions:
+      contents: read
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+      RELEASE_KIND: ${{ inputs.kind }}
+      PUBLIC_SIGNALING_ENDPOINT: ${{ vars.PUBLIC_SIGNALING_ENDPOINT }}
+      PUBLIC_GITHUB_APP_CLIENT_ID: ${{ vars.PUBLIC_GITHUB_APP_CLIENT_ID }}
+      FPVCT_VCPKG_COMMIT: ${{ vars.PINNED_VCPKG_COMMIT }}
+    steps:
+      - name: Check out the requested tag without credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ needs.release-gate.outputs.release-sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify the immutable source commit
+        shell: pwsh
+        env:
+          EXPECTED_RELEASE_SHA: ${{ needs.release-gate.outputs.release-sha }}
+        run: |
+          $actual = (git rev-parse --verify 'HEAD^{commit}').Trim()
+          if ($actual -ne $env:EXPECTED_RELEASE_SHA) {
+            throw "Release checkout mismatch: expected $($env:EXPECTED_RELEASE_SHA), observed $actual."
+          }
+
+      - name: Enable long paths for the pinned native dependency checkout
+        shell: pwsh
+        run: git config --global core.longpaths true
+
+      - name: Install .NET SDK
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
+        with:
+          global-json-file: global.json
+
+      - name: Verify the SDK runtime against reviewed notices
+        shell: pwsh
+        run: ./tools/assert-release-licenses.ps1 -VerifySdk
+
+      - name: Install Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: "22.23.4"
+          cache: npm
+          cache-dependency-path: deploy/cloudflare-signaling/package-lock.json
+
+      - name: Audit tracked publication content
+        shell: pwsh
+        run: ./tools/audit-publication.ps1 -Scope Tracked -Quiet
+
+      - name: Fetch the pinned UE4SS test fixture outside the package
+        shell: pwsh
+        run: ./tools/fetch-package-dependencies.ps1
+
+      - name: Restore verified vcpkg binary packages
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: ~\AppData\Local\vcpkg\archives
+          key: windows-vcpkg-${{ vars.PINNED_VCPKG_COMMIT }}-${{ hashFiles('tools/build-gns-ice.ps1') }}
+
+      - name: Build the pinned native ICE runtime
+        shell: pwsh
+        run: ./tools/build-gns-ice.ps1 -BootstrapSource -VcpkgCommit $env:FPVCT_VCPKG_COMMIT
+
+      - name: Run deterministic tests
+        shell: pwsh
+        run: ./tools/test.ps1 -IncludePrivateLanTest
+
+      - name: Check Cloudflare signaling without deploying
+        working-directory: deploy/cloudflare-signaling
+        run: npm ci && npm run check
+
+      - name: Import the protected code-signing certificate and create public configuration
+        if: ${{ inputs.kind == 'signed-installer-draft' }}
+        shell: pwsh
+        env:
+          SIGNING_PFX_BASE64: ${{ secrets.WINDOWS_SIGNING_PFX_BASE64 }}
+          SIGNING_PFX_PASSWORD: ${{ secrets.WINDOWS_SIGNING_PFX_PASSWORD }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:SIGNING_PFX_BASE64) -or
+              [string]::IsNullOrWhiteSpace($env:SIGNING_PFX_PASSWORD)) {
+              throw 'The protected public-release environment is missing its Windows signing certificate secrets.'
+          }
+          try {
+              $bytes = [Convert]::FromBase64String($env:SIGNING_PFX_BASE64)
+          }
+          catch {
+              throw 'WINDOWS_SIGNING_PFX_BASE64 is not valid Base64.'
+          }
+          if ($bytes.Length -le 0 -or $bytes.Length -gt 1MB) {
+              throw 'The signing certificate archive has an invalid bounded size.'
+          }
+          $pfxPath = Join-Path $env:RUNNER_TEMP 'fpvct-signing-certificate.pfx'
+          [IO.File]::WriteAllBytes($pfxPath, $bytes)
+          [Security.Cryptography.CryptographicOperations]::ZeroMemory($bytes)
+          $password = ConvertTo-SecureString $env:SIGNING_PFX_PASSWORD -AsPlainText -Force
+          $importedCertificates = @(Import-PfxCertificate -FilePath $pfxPath -CertStoreLocation Cert:\CurrentUser\My -Password $password -Exportable:$false)
+          "FPVCT_SIGNING_PFX_PATH=$pfxPath" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "FPVCT_IMPORTED_CERTIFICATES=$($importedCertificates.Thumbprint -join ',')" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          $privateCertificates = @($importedCertificates | Where-Object { $_.HasPrivateKey })
+          if ($privateCertificates.Count -ne 1) {
+              throw 'The signing archive must import exactly one certificate with a private key.'
+          }
+          $certificate = $privateCertificates[0]
+          $notNow = [DateTime]::UtcNow
+          if ($certificate.NotBefore.ToUniversalTime() -gt $notNow -or $certificate.NotAfter.ToUniversalTime() -le $notNow) {
+              throw 'The signing certificate is not currently valid.'
+          }
+          $codeSigningEku = '1.3.6.1.5.5.7.3.3'
+          $ekuExtensions = @($certificate.Extensions | Where-Object { $_ -is [System.Security.Cryptography.X509Certificates.X509EnhancedKeyUsageExtension] })
+          if ($ekuExtensions.Count -eq 0 -or -not ($ekuExtensions.EnhancedKeyUsages.Value -contains $codeSigningEku)) {
+              throw 'The signing certificate is not explicitly valid for code signing.'
+          }
+          $signerSha256 = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($certificate.RawData))
+          $configuration = [ordered]@{
+              schemaVersion = 1
+              signalingEndpoint = $env:PUBLIC_SIGNALING_ENDPOINT
+              githubRepository = '${{ github.repository }}'
+              githubAppClientId = $env:PUBLIC_GITHUB_APP_CLIENT_ID
+              updateSignerSha256 = $signerSha256
+          }
+          [IO.File]::WriteAllText(
+              (Join-Path $PWD 'config\PublicServices.local.json'),
+              (($configuration | ConvertTo-Json) + [Environment]::NewLine),
+              [Text.UTF8Encoding]::new($false))
+          "FPVCT_SIGNING_CERT_THUMBPRINT=$($certificate.Thumbprint)" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "FPVCT_UPDATE_SIGNER_SHA256=$signerSha256" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Create public configuration for the unsigned portable release
+        if: ${{ inputs.kind == 'portable-release' }}
+        shell: pwsh
+        run: |
+          $configuration = [ordered]@{
+              schemaVersion = 1
+              signalingEndpoint = $env:PUBLIC_SIGNALING_ENDPOINT
+              githubRepository = '${{ github.repository }}'
+              githubAppClientId = $env:PUBLIC_GITHUB_APP_CLIENT_ID
+              updateSignerSha256 = $null
+          }
+          [IO.File]::WriteAllText(
+              (Join-Path $PWD 'config\PublicServices.local.json'),
+              (($configuration | ConvertTo-Json) + [Environment]::NewLine),
+              [Text.UTF8Encoding]::new($false))
+
+      - name: Build the portable Windows package
+        shell: pwsh
+        run: ./tools/package-app.ps1
+
+      - name: Verify public release asset licenses
+        shell: pwsh
+        run: ./tools/assert-release-licenses.ps1 -VerifyPackage
+
+      - name: Verify the packaged application
+        shell: pwsh
+        run: ./tests/AppPackage.Tests.ps1
+
+      - name: Upload bounded SIMULATION-DEMO package preview evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: SIMULATION-DEMO-release-package-previews
+          path: artifacts/tests/app-package/rendered/*.png
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Generate the pinned SPDX release SBOM
+        shell: pwsh
+        run: ./tools/generate-release-sbom.ps1
+
+      - name: Install the pinned Inno Setup compiler for lifecycle validation
+        shell: pwsh
+        run: ./tools/install-pinned-inno.ps1
+
+      - name: Build and exercise an unpublished installer on the disposable runner
+        shell: pwsh
+        run: |
+          $packages = @(Get-ChildItem -LiteralPath dist -Filter 'FPVChaseAndTag-*-win-x64.zip' -File)
+          if ($packages.Count -ne 1) {
+            throw "Expected exactly one portable package for installer validation, found $($packages.Count)."
+          }
+          $root = 'artifacts/tests/installer-lifecycle-build'
+          $output = Join-Path $root 'output'
+          ./tools/build-installer.ps1 `
+            -PackagePath $packages[0].FullName `
+            -InnoCompilerPath 'artifacts/tools/InnoSetup-6.7.4/ISCC.exe' `
+            -OutputDirectory $output `
+            -WorkingDirectory (Join-Path $root 'working')
+          ./tools/test-installer-lifecycle.ps1 `
+            -InstallerPath (Join-Path $output 'FPVChaseAndTag-Setup.exe') `
+            -PackagePath $packages[0].FullName `
+            -OutputDirectory 'artifacts/tests/installer-lifecycle-evidence'
+
+      - name: Upload redacted installer lifecycle evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: installer-lifecycle-evidence
+          path: |
+            artifacts/tests/installer-lifecycle-evidence/installer-lifecycle.json
+            artifacts/tests/installer-lifecycle-evidence/installer-lifecycle.redacted.log
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Build the signed per-user installer
+        if: ${{ inputs.kind == 'signed-installer-draft' }}
+        shell: pwsh
+        run: ./tools/build-installer.ps1 -RequireSigned
+
+      - name: Prepare the exact versioned payload and verify the draft signer
+        shell: pwsh
+        run: |
+          $version = $env:RELEASE_TAG.Substring(1)
+          $packages = @(Get-ChildItem -LiteralPath dist -Filter 'FPVChaseAndTag-*-win-x64.zip' -File)
+          if ($packages.Count -ne 1 -or $packages[0].Name -cne "FPVChaseAndTag-$version-win-x64.zip") {
+              throw 'Expected exactly one Windows package matching the release tag.'
+          }
+          $sboms = @(Get-ChildItem -LiteralPath dist -Filter 'FPVChaseAndTag-*.spdx.json' -File)
+          if ($sboms.Count -ne 1 -or $sboms[0].Name -cne "FPVChaseAndTag-$version.spdx.json") {
+              throw 'Expected exactly one SPDX SBOM matching the release tag.'
+          }
+          $assets = @($packages[0], $sboms[0])
+          if ($env:RELEASE_KIND -eq 'signed-installer-draft') {
+              $installer = Get-Item -LiteralPath 'dist\FPVChaseAndTag-Setup.exe'
+              $signature = Get-AuthenticodeSignature -LiteralPath $installer.FullName
+              if ($signature.Status -ne [Management.Automation.SignatureStatus]::Valid -or $null -eq $signature.SignerCertificate) {
+                  throw 'The release installer does not have a valid Authenticode signature.'
+              }
+              $actualSigner = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($signature.SignerCertificate.RawData))
+              if ($actualSigner -ne $env:FPVCT_UPDATE_SIGNER_SHA256) {
+                  throw 'The release installer signer does not match the application update pin.'
+              }
+              $assets += $installer
+          }
+          $releaseRoot = Join-Path $PWD 'artifacts\release-output'
+          New-Item -ItemType Directory -Path $releaseRoot | Out-Null
+          foreach ($asset in $assets) {
+              Copy-Item -LiteralPath $asset.FullName -Destination (Join-Path $releaseRoot $asset.Name)
+          }
+          $lines = @($assets | ForEach-Object {
+              $hash = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+              "$hash  $($_.Name)"
+          })
+          [IO.File]::WriteAllText((Join-Path $releaseRoot 'SHA256SUMS.txt'), ($lines -join "`n") + "`n", [Text.UTF8Encoding]::new($false))
+
+      - name: Generate the structured release notes from the approved checkout
+        id: release-notes
+        shell: pwsh
+        env:
+          RELEASE_SUMMARY: ${{ inputs.summary }}
+          REPOSITORY_PRIVATE: ${{ github.event.repository.private }}
+        run: |
+          $parameters = @{
+            Tag = $env:RELEASE_TAG
+            Summary = $env:RELEASE_SUMMARY
+            Repository = $env:GITHUB_REPOSITORY
+            VcpkgCommit = $env:FPVCT_VCPKG_COMMIT
+            IncludePrivateBridge = $env:REPOSITORY_PRIVATE -eq 'true'
+            SignedInstallerDraft = $env:RELEASE_KIND -eq 'signed-installer-draft'
+            AssetDirectory = 'artifacts/release-output'
+            OutputPath = 'artifacts/release-notes.md'
+          }
+          $notes = ./tools/create-release-notes.ps1 @parameters
+          if ($notes.Title -cne $env:RELEASE_TAG) {
+            throw 'Release title must equal the exact tag.'
+          }
+          $digest = (Get-FileHash -LiteralPath $notes.OutputPath -Algorithm SHA256).Hash.ToLowerInvariant()
+          "sha256=$digest" >> $env:GITHUB_OUTPUT
+
+      - name: Upload the release body separately from the assets
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: release-notes
+          path: artifacts/release-notes.md
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Upload verified assets for the publisher job
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: release-assets
+          path: artifacts/release-output/*
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Remove signing material from the runner
+        if: always()
+        shell: pwsh
+        run: |
+          foreach ($thumbprint in @($env:FPVCT_IMPORTED_CERTIFICATES -split ',' | Where-Object { $_ -match '^[A-Fa-f0-9]{40,64}$' })) {
+              Remove-Item -LiteralPath "Cert:\CurrentUser\My\$thumbprint" -Force -ErrorAction SilentlyContinue
+          }
+          if (-not [string]::IsNullOrWhiteSpace($env:FPVCT_SIGNING_PFX_PATH) -and (Test-Path -LiteralPath $env:FPVCT_SIGNING_PFX_PATH)) {
+              Remove-Item -LiteralPath $env:FPVCT_SIGNING_PFX_PATH -Force
+          }
+          $fallbackPfx = Join-Path $env:RUNNER_TEMP 'fpvct-signing-certificate.pfx'
+          if (Test-Path -LiteralPath $fallbackPfx) {
+              Remove-Item -LiteralPath $fallbackPfx -Force
+          }
+          Remove-Item -LiteralPath 'config\PublicServices.local.json' -Force -ErrorAction SilentlyContinue
+
+  attest:
+    name: Attest verified release provenance
+    needs: build
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      artifact-metadata: write
+      attestations: write
+      contents: read
+      id-token: write
+    steps:
+      - name: Download only the verified build outputs
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: release-assets
+          path: release-assets
+
+      - name: Verify checksums without executing repository code
+        working-directory: release-assets
+        run: sha256sum --check SHA256SUMS.txt
+
+      - name: Attest release build provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: release-assets/SHA256SUMS.txt
+
+  publish:
+    name: Publish the verified release payload
+    needs:
+      - release-gate
+      - build
+      - attest
+    if: >-
+      ${{
+        always() &&
+        !cancelled() &&
+        needs.release-gate.result == 'success' &&
+        needs.build.result == 'success' &&
+        (
+          (github.event.repository.private == false && needs.attest.result == 'success') ||
+          (github.event.repository.private == true && needs.attest.result == 'skipped')
+        )
+      }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: public-release
+    permissions:
+      contents: write
+    steps:
+      - name: Explain private-repository provenance scope
+        if: ${{ github.event.repository.private == true }}
+        run: |
+          echo "::notice title=Artifact attestation unavailable::GitHub artifact attestations are unavailable for user-owned private repositories. Publication remains gated by the immutable source SHA and verified SHA-256 checksums."
+
+      - name: Download only the verified build outputs
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: release-assets
+          path: release-assets
+
+      - name: Download the release body without checking out source
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: release-notes
+          path: notes
+
+      - name: Verify the release body and exact asset set
+        shell: pwsh
+        env:
+          EXPECTED_NOTES_SHA256: ${{ needs.build.outputs.notes-sha256 }}
+          RELEASE_TAG: ${{ inputs.tag }}
+          RELEASE_KIND: ${{ inputs.kind }}
+        run: |
+          $body = Get-Item -LiteralPath 'notes/release-notes.md'
+          if ($body.Length -le 0 -or $body.Length -gt 64KB -or
+              (Get-FileHash -LiteralPath $body.FullName -Algorithm SHA256).Hash -ne $env:EXPECTED_NOTES_SHA256) {
+            throw 'The release notes do not match the approved build.'
+          }
+          $version = $env:RELEASE_TAG.Substring(1)
+          $expected = @("FPVChaseAndTag-$version-win-x64.zip", "FPVChaseAndTag-$version.spdx.json")
+          if ($env:RELEASE_KIND -eq 'signed-installer-draft') {
+            $expected += 'FPVChaseAndTag-Setup.exe'
+          }
+          $assets = @(Get-ChildItem -LiteralPath release-assets -Force)
+          $entries = @(Get-Content -LiteralPath 'release-assets/SHA256SUMS.txt')
+          if ($assets.Count -ne ($expected.Count + 1) -or $entries.Count -ne $expected.Count) {
+            throw 'Unexpected release asset or checksum count.'
+          }
+          foreach ($name in $expected) {
+            $pattern = '\A[0-9a-f]{64}  ' + [regex]::Escape($name) + '\z'
+            if ($name -cnotin $assets.Name -or @($entries -cmatch $pattern).Count -ne 1) {
+              throw 'Expected exactly one verified digest for every versioned release asset.'
+            }
+          }
+          Copy-Item -LiteralPath $body.FullName -Destination release-notes.md
+
+      - name: Verify checksums without executing repository code
+        working-directory: release-assets
+        run: sha256sum --check SHA256SUMS.txt
+
+      - name: Verify the immutable tag still targets the approved commit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ inputs.tag }}
+          EXPECTED_RELEASE_SHA: ${{ needs.release-gate.outputs.release-sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          ref_object=$(gh api "repos/${{ github.repository }}/git/ref/tags/$RELEASE_TAG")
+          object_type=$(printf '%s' "$ref_object" | jq -r '.object.type')
+          object_sha=$(printf '%s' "$ref_object" | jq -r '.object.sha')
+          if [ "$object_type" = "tag" ]; then
+            tag_object=$(gh api "repos/${{ github.repository }}/git/tags/$object_sha")
+            object_type=$(printf '%s' "$tag_object" | jq -r '.object.type')
+            object_sha=$(printf '%s' "$tag_object" | jq -r '.object.sha')
+          fi
+          if [ "$object_type" != "commit" ] || [ "$object_sha" != "$EXPECTED_RELEASE_SHA" ]; then
+            echo "The release tag moved or no longer targets the approved commit."
+            exit 1
+          fi
+
+      - name: Publish the unsigned portable release
+        if: ${{ inputs.kind == 'portable-release' }}
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          $portableZip = @(Get-ChildItem release-assets -Filter 'FPVChaseAndTag-*-win-x64.zip')
+          $sbom = @(Get-ChildItem release-assets -Filter 'FPVChaseAndTag-*.spdx.json')
+          if ($portableZip.Count -ne 1 -or $sbom.Count -ne 1) {
+            throw 'The release must contain exactly one portable ZIP and one SBOM.'
+          }
+          $assets = @(
+            $portableZip[0].FullName
+            $sbom[0].FullName
+            (Resolve-Path 'release-assets/SHA256SUMS.txt').Path
+          )
+          gh release create $env:RELEASE_TAG @assets `
+            --repo '${{ github.repository }}' `
+            --verify-tag `
+            --notes-file release-notes.md `
+            --latest `
+            --title $env:RELEASE_TAG
+
+      - name: Create the unpublished signed-installer draft
+        if: ${{ inputs.kind == 'signed-installer-draft' }}
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          $installer = @(Get-ChildItem release-assets -Filter 'FPVChaseAndTag-Setup.exe')
+          $portableZip = @(Get-ChildItem release-assets -Filter 'FPVChaseAndTag-*-win-x64.zip')
+          $sbom = @(Get-ChildItem release-assets -Filter 'FPVChaseAndTag-*.spdx.json')
+          if ($installer.Count -ne 1 -or $portableZip.Count -ne 1 -or $sbom.Count -ne 1) {
+            throw 'The installer draft must contain exactly one installer, portable ZIP and SBOM.'
+          }
+          $assets = @(
+            $installer[0].FullName
+            $portableZip[0].FullName
+            $sbom[0].FullName
+            (Resolve-Path 'release-assets/SHA256SUMS.txt').Path
+          )
+          gh release create $env:RELEASE_TAG @assets `
+            --repo '${{ github.repository }}' `
+            --draft `
+            --verify-tag `
+            --notes-file release-notes.md `
+            --title $env:RELEASE_TAG
+
+  verify-release:
+    name: Verify GitHub release attestation
+    needs: publish
+    if: ${{ !cancelled() && needs.publish.result == 'success' && inputs.kind == 'portable-release' }}
+    runs-on: windows-2025
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      attestations: read
+    steps:
+      - name: Download only the verified build outputs
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: release-assets
+          path: release-assets
+      - name: Verify the immutable release and each original build asset
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+          GH_NO_UPDATE_NOTIFIER: '1'
+          GH_PROMPT_DISABLED: '1'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $version = (gh --version)[0]
+          if ($version -notmatch '^gh version (\d+\.\d+\.\d+) ' -or [version]$Matches[1] -lt [version]'2.93.0') {
+              throw 'Use a patched GitHub CLI before verifying release attestations.'
+          }
+          $tag = $env:RELEASE_TAG
+          if ($tag -cnotmatch '^v[0-9]+\.[0-9]+\.[0-9]+$') { throw 'Unexpected release tag.' }
+          $repository = $env:GITHUB_REPOSITORY
+          $number = $tag.Substring(1)
+          $names = @("FPVChaseAndTag-$number-win-x64.zip", "FPVChaseAndTag-$number.spdx.json", 'SHA256SUMS.txt')
+          for ($attempt = 1; $attempt -le 6; $attempt++) {
+              try {
+                  gh release verify $tag --repo $repository
+                  break
+              } catch {
+                  if ($attempt -eq 6) { throw }
+                  Start-Sleep -Seconds 10
+              }
+          }
+          foreach ($name in $names) {
+              $file = Join-Path 'release-assets' $name
+              gh release verify-asset $tag $file --repo $repository
+              Write-Host "PASS release attestation for $name"
+          }

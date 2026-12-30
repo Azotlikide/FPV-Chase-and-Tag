@@ -1,0 +1,29 @@
+{$FPVCT_SIGNALING_DOMAIN} {
+    encode zstd gzip
+    reverse_proxy signaling:8080 {
+        header_up X-FPVCT-Proxy-Key {file./run/secrets/fpvct_reverse_proxy_key}
+        health_uri /readyz
+        health_interval 30s
+        health_timeout 5s
+    }
+    header {
+        -Server
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "no-referrer"
+    }
+    log {
+        output stdout
+        format filter {
+            wrap json
+            fields {
+                request>headers>Authorization delete
+                request>headers>X-FPVCT-Creation-Key delete
+                request>headers>X-FPVCT-Proxy-Key delete
+                request>uri delete
+                request>remote_ip delete
+                request>client_ip delete
+            }
+        }
+    }
+}

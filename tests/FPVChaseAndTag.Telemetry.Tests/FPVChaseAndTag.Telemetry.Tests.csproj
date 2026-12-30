@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/FPVChaseAndTag.Core/FPVChaseAndTag.Core.csproj" />
+    <ProjectReference Include="../../src/FPVChaseAndTag.Telemetry/FPVChaseAndTag.Telemetry.csproj" />
+  </ItemGroup>
+</Project>

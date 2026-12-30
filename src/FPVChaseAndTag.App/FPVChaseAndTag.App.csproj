@@ -1,0 +1,64 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../build/Version.props" />
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>FPVChaseAndTag</AssemblyName>
+    <RootNamespace>FPVChaseAndTag.App</RootNamespace>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <Description>Desktop companion and overlay for FPV Chase &amp; Tag.</Description>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationIcon>Assets/AppMarkWhite.ico</ApplicationIcon>
+    <Version>$(FPVCTApplicationVersion)</Version>
+    <FileVersion>$(FPVCTFileVersion)</FileVersion>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(FPVCTUpdateSignerSha256)' != ''">
+    <!-- The update signer is a trust anchor, so it is compiled into the
+         application rather than read from a user-writable JSON file. -->
+    <AssemblyMetadata Include="FPVCTUpdateSignerSha256" Value="$(FPVCTUpdateSignerSha256)" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <!-- Preview rendering is compiled only by the dedicated test harness. -->
+    <Compile Remove="Services/UiPreviewRenderer.cs" />
+    <ProjectReference Include="../FPVChaseAndTag.Core/FPVChaseAndTag.Core.csproj" />
+    <ProjectReference Include="../FPVChaseAndTag.Installation/FPVChaseAndTag.Installation.csproj" />
+    <ProjectReference Include="../FPVChaseAndTag.Integration/FPVChaseAndTag.Integration.csproj" />
+    <ProjectReference Include="../FPVChaseAndTag.Networking/FPVChaseAndTag.Networking.csproj" />
+    <ProjectReference Include="../FPVChaseAndTag.Persistence/FPVChaseAndTag.Persistence.csproj" />
+    <ProjectReference Include="../FPVChaseAndTag.Telemetry/FPVChaseAndTag.Telemetry.csproj" />
+    <ProjectReference Include="../FPVChaseAndTag.Updates/FPVChaseAndTag.Updates.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets/AppMarkWhite.png" />
+    <Resource Include="Assets/AppMarkWhite.ico" />
+    <Resource Include="Assets/Random1Dice.svg" />
+    <Resource Include="Assets/UpdateStatus/info-mark-gentleface.svg" />
+    <Resource Include="Assets/Hud/victory-trophy-laurels.png" />
+    <Resource Include="Assets/Hud/defeat-skull.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Assets/Audio/*.wav" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Assets/Audio/Results/*.wav" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Configuration)' == 'Debug' And Exists('../../config/PublicServices.local.json')">
+    <!-- Public, non-secret endpoints are copied only into local Debug builds so
+         the developer build exercises the same private-room path as a package. -->
+    <Content Include="../../config/PublicServices.local.json"
+             Link="PublicServices.json"
+             CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="../../tools/install-telemetry-mod.ps1" Link="InstallerPayload/tools/install-telemetry-mod.ps1" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../tools/uninstall-telemetry-mod.ps1" Link="InstallerPayload/tools/uninstall-telemetry-mod.ps1" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../mods/FPVChaseAndTagTelemetry/scripts/main.lua" Link="InstallerPayload/mods/FPVChaseAndTagTelemetry/scripts/main.lua" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../third_party/UE4SS-LICENSE.txt" Link="UE4SS-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../third_party/GENTLEFACE-LICENSE.txt" Link="GENTLEFACE-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

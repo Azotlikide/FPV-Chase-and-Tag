@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Description>Two-process authenticated networking demonstration for FPV Chase &amp; Tag.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../FPVChaseAndTag.Core/FPVChaseAndTag.Core.csproj" />
+    <ProjectReference Include="../FPVChaseAndTag.Networking/FPVChaseAndTag.Networking.csproj" />
+  </ItemGroup>
+</Project>

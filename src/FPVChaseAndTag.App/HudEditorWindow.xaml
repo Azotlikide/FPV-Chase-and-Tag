@@ -1,0 +1,482 @@
+<Window x:Class="FPVChaseAndTag.App.HudEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:automation="clr-namespace:System.Windows.Automation;assembly=PresentationCore"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="{DynamicResource HudEditorTitle}"
+        Width="360" Height="720" MinWidth="320" MinHeight="600"
+        WindowStartupLocation="Manual" WindowStyle="None" ResizeMode="CanResize"
+        Background="{StaticResource WindowBrush}" Icon="Assets/AppMarkWhite.ico"
+        ShowInTaskbar="True" Topmost="True" SnapsToDevicePixels="True" UseLayoutRounding="True">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="44" CornerRadius="10" GlassFrameThickness="0"
+                            ResizeBorderThickness="7" UseAeroCaptionButtons="False" />
+    </shell:WindowChrome.WindowChrome>
+    <Window.Resources>
+        <Style x:Key="HudCompactButtonStyle" TargetType="Button" BasedOn="{StaticResource QuietButtonStyle}">
+            <Setter Property="MinHeight" Value="36" />
+            <Setter Property="MinWidth" Value="58" />
+            <Setter Property="Height" Value="36" />
+            <Setter Property="Padding" Value="10,0" />
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+        <Style x:Key="HudPrimaryCompactButtonStyle" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+            <Setter Property="MinHeight" Value="36" />
+            <Setter Property="MinWidth" Value="58" />
+            <Setter Property="Height" Value="36" />
+            <Setter Property="Padding" Value="10,0" />
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+        <Style x:Key="HudElementGlyph" TargetType="Path">
+            <Setter Property="Width" Value="17" />
+            <Setter Property="Height" Value="17" />
+            <Setter Property="Stretch" Value="Uniform" />
+            <Setter Property="Stroke" Value="{StaticResource MutedBrush}" />
+            <Setter Property="StrokeThickness" Value="1.6" />
+            <Setter Property="StrokeLineJoin" Value="Round" />
+            <Setter Property="Data" Value="M1,16 V9 H5 V16 Z M8,16 V1 H12 V16 Z M15,16 V5 H19 V16 Z" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Id}" Value="personal-timer">
+                    <Setter Property="Data" Value="{StaticResource StopwatchGeometry}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Id}" Value="local-role">
+                    <Setter Property="Data" Value="{StaticResource EvaderWingGeometry}" />
+                    <Setter Property="StrokeThickness" Value="0" />
+                    <Setter Property="Fill" Value="{Binding Stroke, RelativeSource={RelativeSource Self}}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Id}" Value="players">
+                    <Setter Property="Data" Value="M5,5 A4,4 0 1 0 13,5 A4,4 0 1 0 5,5 M1,18 Q1,12 9,12 Q17,12 17,18" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Id}" Value="direction-indicator">
+                    <Setter Property="Data" Value="M9,0 L17,18 L9,14 L1,18 Z" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Id}" Value="final-result">
+                    <Setter Property="Data" Value="M4,1 H16 Q16,12 10,12 Q4,12 4,1 Z M4,3 H1 Q1,9 6,9 M16,3 H19 Q19,9 14,9 M10,12 V17 M5,17 H15" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Id}" Value="start-countdown">
+                    <Setter Property="Data" Value="M1,1 L8,9 L1,17 M11,1 L18,9 L11,17" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                    <Setter Property="Stroke" Value="#88CEFF" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="HudElementSurfaceStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource ActionSurfaceBrush}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Margin" Value="0,0,0,6" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                    <Setter Property="Background" Value="{StaticResource SelectedSurfaceBrush}" />
+                    <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="HudElementSelectButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource ControlFocusVisualStyle}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ElementSelectSurface" Background="{TemplateBinding Background}" CornerRadius="7">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="Center" Margin="{TemplateBinding Padding}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ElementSelectSurface" Property="Background" Value="{StaticResource SurfaceHoverBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="ElementSelectSurface" Property="Background" Value="{StaticResource SelectedSurfaceBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ElementSelectSurface" Property="Opacity" Value="0.72" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="HudEyeButtonStyle" TargetType="Button" BasedOn="{StaticResource HudEditorIconButtonStyle}">
+            <Setter Property="Width" Value="32" />
+            <Setter Property="Height" Value="28" />
+            <Setter Property="MinWidth" Value="32" />
+            <Setter Property="MinHeight" Value="28" />
+            <Setter Property="Background" Value="{StaticResource SurfaceRaisedBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource InteractiveBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Content" Value="&#xED1A;" />
+            <Setter Property="ToolTip" Value="{DynamicResource OverlayToggleWidget}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="EyeSurface" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="7">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="EyeSurface" Property="Background" Value="{StaticResource SurfaceHoverBrush}" />
+                                <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="EyeSurface" Property="Opacity" Value="0.72" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="EyeSurface" Property="Background" Value="{StaticResource SelectedSurfaceBrush}" />
+                                <Setter TargetName="EyeSurface" Property="BorderBrush" Value="{StaticResource FocusBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsVisible}" Value="True">
+                    <Setter Property="Content" Value="&#xE890;" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="HudSegmentedListItemStyle" TargetType="ListBoxItem">
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="5,7" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource ControlFocusVisualStyle}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="SegmentSurface" Background="{TemplateBinding Background}"
+                                BorderBrush="Transparent" BorderThickness="1"
+                                CornerRadius="7" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="SegmentSurface" Property="Background" Value="{StaticResource SurfaceHoverBrush}" />
+                                <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="SegmentSurface" Property="Background" Value="{StaticResource AccentBrush}" />
+                                <Setter Property="Foreground" Value="{StaticResource OnAccentBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="SegmentSurface" Property="BorderBrush" Value="{StaticResource FocusBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="HudSegmentedListStyle" TargetType="ListBox">
+            <Setter Property="Background" Value="{StaticResource ActionSurfaceBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="2" />
+            <Setter Property="ItemTemplate">
+                <Setter.Value>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Label}" TextWrapping="Wrap" TextAlignment="Center" />
+                    </DataTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="ItemContainerStyle" Value="{StaticResource HudSegmentedListItemStyle}" />
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+            <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Disabled" />
+            <Setter Property="ItemsPanel">
+                <Setter.Value>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Rows="1" />
+                    </ItemsPanelTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBox">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="9"
+                                Padding="{TemplateBinding Padding}">
+                            <ScrollViewer Focusable="False" HorizontalScrollBarVisibility="Disabled"
+                                          VerticalScrollBarVisibility="Disabled">
+                                <ItemsPresenter />
+                            </ScrollViewer>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid x:Name="ScaleRoot" Background="{StaticResource WindowBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="44" />
+            <RowDefinition Height="45" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0"
+                CornerRadius="10,10,0,0" Background="{StaticResource WindowBrush}"
+                MouseLeftButtonDown="TitleBarMouseLeftButtonDown">
+            <Grid>
+                <TextBlock Text="{DynamicResource HudEditorTitle}" Margin="14,0,84,0"
+                           FontFamily="{StaticResource DisplayFontFamily}" FontWeight="SemiBold" FontSize="15"
+                           VerticalAlignment="Center" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0"
+                            shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Button Content="&#xE921;" Style="{StaticResource CaptionButtonStyle}" Click="MinimizeWindow"
+                            automation:AutomationProperties.Name="{DynamicResource Minimize}" />
+                    <Button x:Name="HudEditorCloseCaptionButton" Content="&#xE8BB;" Style="{StaticResource CloseCaptionButtonStyle}" Click="CloseWindow"
+                            automation:AutomationProperties.Name="{DynamicResource Close}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="10,3,10,3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Button Content="{DynamicResource HudSceneGame}" Command="{Binding SelectGameCommand}"
+                    Tag="{Binding IsGameSelected}" Style="{StaticResource HudEditorTabButtonStyle}" />
+            <Button Grid.Column="1" Content="{DynamicResource HudSceneResult}" Command="{Binding SelectResultCommand}"
+                    Tag="{Binding IsResultSelected}" Style="{StaticResource HudEditorTabButtonStyle}" />
+            <Button Grid.Column="2" Content="{DynamicResource HudSceneTransitions}" Command="{Binding SelectTransitionsCommand}"
+                    Tag="{Binding IsTransitionsSelected}" Style="{StaticResource HudEditorTabButtonStyle}" />
+        </Grid>
+
+        <Grid Grid.Row="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <StackPanel Margin="12,6,12,0">
+                <TextBlock Text="{DynamicResource HudElementsHeader}" Margin="2,0,0,7"
+                           FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}" />
+                <TextBlock Text="{DynamicResource HudPreviewDataNotice}" Style="{StaticResource CaptionStyle}"
+                           TextWrapping="Wrap" Margin="2,0,2,10" />
+                <ItemsControl ItemsSource="{Binding Elements}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource HudElementSurfaceStyle}">
+                                <Grid Height="36">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="42" />
+                                    </Grid.ColumnDefinitions>
+                                    <Button Command="{Binding SelectCommand}" Style="{StaticResource HudElementSelectButtonStyle}"
+                                            automation:AutomationProperties.Name="{Binding DisplayName}">
+                                        <DockPanel>
+                                            <Path Style="{StaticResource HudElementGlyph}" Margin="0,0,12,0" />
+                                            <TextBlock Text="{Binding DisplayName}" FontSize="13" FontWeight="SemiBold"
+                                                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                        </DockPanel>
+                                    </Button>
+                                    <Button Grid.Column="1" Command="{Binding ToggleVisibilityCommand}"
+                                            Style="{StaticResource HudEyeButtonStyle}"
+                                            automation:AutomationProperties.Name="{Binding VisibilityAutomationName}" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <Border Background="{StaticResource SurfaceRaisedBrush}" BorderBrush="{StaticResource VictoryBrush}" BorderThickness="1"
+                        CornerRadius="8" Padding="8,4" Margin="0,2,0,10" HorizontalAlignment="Left"
+                        Visibility="{Binding HasOverlapWarning, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <TextBlock Text="{Binding OverlapCompactText}" Foreground="{StaticResource VictoryBrush}"
+                               ToolTip="{Binding OverlapWarningText}" FontSize="12" FontWeight="SemiBold" />
+                </Border>
+            </StackPanel>
+
+            <ScrollViewer x:Name="InspectorScrollViewer" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="12,0,6,6">
+
+                <TextBlock Text="{Binding SelectedElementName}" Margin="2,3,0,3"
+                           FontFamily="{StaticResource DisplayFontFamily}" FontSize="18" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding SelectedElementDescription}" Margin="2,0,4,9"
+                           Style="{StaticResource CaptionStyle}" TextWrapping="Wrap" />
+
+                <Expander x:Name="DisplayExpander" Header="{DynamicResource HudDisplaySection}" IsExpanded="True"
+                          Style="{StaticResource HudEditorExpanderStyle}">
+                    <StackPanel>
+                        <ToggleButton Content="{DynamicResource HudVisible}" IsChecked="{Binding IsSelectedVisible}"
+                                      Style="{StaticResource SettingsToggleStyle}" MinHeight="36" />
+                        <Grid Margin="0,10,0,0">
+                            <Grid.RowDefinitions><RowDefinition Height="24" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="48" /></Grid.ColumnDefinitions>
+                            <TextBlock x:Name="ScaleLabel" Text="{DynamicResource HudScale}" Style="{StaticResource FieldLabelStyle}" />
+                            <Border Grid.Column="1" Width="48" Height="24" Background="{StaticResource ActionSurfaceBrush}"
+                                    BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="6">
+                                <TextBlock Text="{Binding ScaleText}" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <Slider Grid.Row="1" Grid.ColumnSpan="2" Margin="0,4,0,0" Minimum="50" Maximum="150"
+                                    TickFrequency="1" SmallChange="1" LargeChange="5" IsSnapToTickEnabled="True" Value="{Binding ScalePercent}"
+                                    Style="{StaticResource HudEditorSliderStyle}" PreviewMouseLeftButtonUp="SliderInteractionCompleted"
+                                    automation:AutomationProperties.LabeledBy="{Binding ElementName=ScaleLabel}" />
+                        </Grid>
+                        <Grid Margin="0,12,0,0">
+                            <Grid.RowDefinitions><RowDefinition Height="24" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="48" /></Grid.ColumnDefinitions>
+                            <TextBlock x:Name="OpacityLabel" Text="{DynamicResource HudOpacity}" Style="{StaticResource FieldLabelStyle}" />
+                            <Border Grid.Column="1" Width="48" Height="24" Background="{StaticResource ActionSurfaceBrush}"
+                                    BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="6">
+                                <TextBlock Text="{Binding OpacityText}" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <Slider Grid.Row="1" Grid.ColumnSpan="2" Margin="0,4,0,0" Minimum="30" Maximum="100"
+                                    TickFrequency="1" SmallChange="1" LargeChange="5" IsSnapToTickEnabled="True" Value="{Binding OpacityPercent}"
+                                    Style="{StaticResource HudEditorSliderStyle}" PreviewMouseLeftButtonUp="SliderInteractionCompleted"
+                                    automation:AutomationProperties.LabeledBy="{Binding ElementName=OpacityLabel}" />
+                        </Grid>
+                        <Button Content="{DynamicResource HudResetElement}" Click="ResetElement" Margin="0,12,0,0"
+                                Style="{StaticResource HudCompactButtonStyle}" HorizontalAlignment="Stretch" />
+                    </StackPanel>
+                </Expander>
+
+                <Expander x:Name="ContentExpander" Header="{DynamicResource HudContentSection}" IsExpanded="True"
+                          Style="{StaticResource HudEditorExpanderStyle}">
+                    <StackPanel>
+                        <StackPanel Visibility="{Binding HasLeaderboardOptions, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <ToggleButton Content="{DynamicResource OverlayShowRank}" IsChecked="{Binding ShowLeaderboardRank}" Style="{StaticResource SettingsToggleStyle}" MinHeight="34" />
+                            <ToggleButton Content="{DynamicResource OverlayShowName}" IsChecked="{Binding ShowLeaderboardName}" Style="{StaticResource SettingsToggleStyle}" MinHeight="34" />
+                            <ToggleButton Content="{DynamicResource OverlayShowTotal}" IsChecked="{Binding ShowLeaderboardTotal}" Style="{StaticResource SettingsToggleStyle}" MinHeight="34" />
+                            <ToggleButton Content="{DynamicResource OverlayShowGap}" IsChecked="{Binding ShowLeaderboardGap}" Style="{StaticResource SettingsToggleStyle}" MinHeight="34" />
+                            <TextBlock x:Name="GapReferenceLabel" Text="{DynamicResource HudGapReference}"
+                                       Style="{StaticResource FieldLabelStyle}" Margin="0,5,0,6" />
+                            <ListBox ItemsSource="{Binding GapReferences}" SelectedValuePath="Value"
+                                     SelectedValue="{Binding SelectedGapReference}" IsEnabled="{Binding ShowLeaderboardGap}"
+                                     Style="{StaticResource HudSegmentedListStyle}" Margin="0,0,0,7"
+                                     automation:AutomationProperties.LabeledBy="{Binding ElementName=GapReferenceLabel}" />
+                            <ToggleButton Content="{DynamicResource OverlayShowTenths}" IsChecked="{Binding ShowLeaderboardTenths}" Style="{StaticResource SettingsToggleStyle}" MinHeight="34" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding HasTimerOptions, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <TextBlock x:Name="TimerModeLabel" Text="{DynamicResource HudTimerMode}" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,6" />
+                            <ListBox ItemsSource="{Binding TimerModes}" SelectedValuePath="Value"
+                                     SelectedValue="{Binding SelectedTimerMode}" Style="{StaticResource HudSegmentedListStyle}" Margin="0,0,0,7"
+                                     automation:AutomationProperties.LabeledBy="{Binding ElementName=TimerModeLabel}" />
+                            <ToggleButton Content="{DynamicResource OverlayShowTenths}" IsChecked="{Binding ShowTimerTenths}" Style="{StaticResource SettingsToggleStyle}" MinHeight="34" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding HasPlayerOptions, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <TextBlock x:Name="PlayerListModeLabel" Text="{DynamicResource HudPlayerListMode}" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,6" />
+                            <ListBox ItemsSource="{Binding PlayerModes}" SelectedValuePath="Value"
+                                     SelectedValue="{Binding SelectedPlayerMode}" Style="{StaticResource HudSegmentedListStyle}"
+                                     automation:AutomationProperties.LabeledBy="{Binding ElementName=PlayerListModeLabel}" />
+                        </StackPanel>
+                        <ToggleButton Content="{DynamicResource OverlayShowBestAttempt}" IsChecked="{Binding ShowBestAttempt}"
+                                      Style="{StaticResource SettingsToggleStyle}" MinHeight="34"
+                                      Visibility="{Binding HasResultOptions, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                        <StackPanel Visibility="{Binding HasRoleOptions, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <TextBlock x:Name="RoleDisplayLabel" Text="{DynamicResource HudRoleDisplay}" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,6" />
+                            <ListBox ItemsSource="{Binding RoleModes}" SelectedValuePath="Value"
+                                     SelectedValue="{Binding SelectedRoleMode}" Style="{StaticResource HudSegmentedListStyle}"
+                                     automation:AutomationProperties.LabeledBy="{Binding ElementName=RoleDisplayLabel}" />
+                        </StackPanel>
+                        <ToggleButton Content="{DynamicResource HudDirectionDistance}" IsChecked="{Binding ShowDirectionDistance}"
+                                      Style="{StaticResource SettingsToggleStyle}" MinHeight="34"
+                                      Visibility="{Binding HasDirectionOptions, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                        <TextBlock Text="{DynamicResource HudNoContentOptions}" Style="{StaticResource CaptionStyle}" TextWrapping="Wrap"
+                                   Visibility="{Binding HasNoContentOptions, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                    </StackPanel>
+                </Expander>
+
+                <Expander x:Name="ResetExpander" Header="{DynamicResource HudResetSection}" IsExpanded="False"
+                          Style="{StaticResource HudEditorExpanderStyle}">
+                    <Grid>
+                        <StackPanel>
+                            <StackPanel.Style>
+                                <Style TargetType="StackPanel">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsResetConfirmationVisible}" Value="True">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </StackPanel.Style>
+                            <Button Content="{DynamicResource HudResetScene}" Click="ResetScene" Style="{StaticResource HudCompactButtonStyle}" />
+                            <Button Content="{DynamicResource HudResetAll}" Click="ResetAll" Style="{StaticResource HudCompactButtonStyle}" Margin="0,8,0,0" />
+                        </StackPanel>
+                        <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource DangerBorderBrush}"
+                                BorderThickness="1" CornerRadius="8" Padding="10"
+                                Visibility="{Binding IsResetConfirmationVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource HudResetAllTitle}" FontWeight="SemiBold" />
+                                <TextBlock Text="{DynamicResource HudResetAllMessage}" Style="{StaticResource CaptionStyle}"
+                                           TextWrapping="Wrap" Margin="0,5,0,10" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="8" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                    <Button Content="{DynamicResource HudCancel}" Click="CancelResetConfirmation" Style="{StaticResource HudCompactButtonStyle}" />
+                                    <Button Grid.Column="2" Content="{DynamicResource HudResetConfirm}" Click="ConfirmResetAll"
+                                            Style="{StaticResource HudCompactButtonStyle}" Foreground="{StaticResource DangerBrush}" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Expander>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <Border x:Name="HudEditorFooter" Grid.Row="3" Background="{StaticResource WindowBrush}"
+                BorderThickness="0" CornerRadius="0,0,10,10" Padding="8">
+            <StackPanel>
+                <TextBlock Text="{Binding StatusMessage}" FontSize="12" automation:AutomationProperties.LiveSetting="Polite"
+                           TextWrapping="Wrap" Margin="2,0,2,6"
+                           Visibility="{Binding HasStatusMessage, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{StaticResource SuccessBrush}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding HasSaveError}" Value="True">
+                                        <Setter Property="Foreground" Value="#FF9CA7" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                <Grid x:Name="HudEditorFooterActions">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="36" /><ColumnDefinition Width="6" /><ColumnDefinition Width="36" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="*" /><ColumnDefinition Width="6" />
+                        <ColumnDefinition Width="*" /><ColumnDefinition Width="6" /><ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Button Content="&#xE7A7;" Command="{Binding UndoCommand}" Style="{StaticResource HudEditorIconButtonStyle}"
+                            ToolTip="{DynamicResource HudUndo}" automation:AutomationProperties.Name="{DynamicResource HudUndo}" />
+                    <Button Grid.Column="2" Content="&#xE7A6;" Command="{Binding RedoCommand}" Style="{StaticResource HudEditorIconButtonStyle}"
+                            ToolTip="{DynamicResource HudRedo}" automation:AutomationProperties.Name="{DynamicResource HudRedo}" />
+                    <Button Grid.Column="4" Content="{DynamicResource HudCancel}" Click="CancelEditing"
+                            Style="{StaticResource HudCompactButtonStyle}" HorizontalAlignment="Stretch" />
+                    <Button Grid.Column="6" Content="{DynamicResource HudApply}" Click="ApplyEditing"
+                            Style="{StaticResource HudCompactButtonStyle}" HorizontalAlignment="Stretch" />
+                    <Button Grid.Column="8" Content="{DynamicResource HudDone}" Click="DoneEditing"
+                            Style="{StaticResource HudPrimaryCompactButtonStyle}" HorizontalAlignment="Stretch" />
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <Rectangle x:Name="HudEditorOuterFrame" Grid.RowSpan="4" Fill="Transparent"
+                   Stroke="{StaticResource BorderBrush}" StrokeThickness="1"
+                   RadiusX="10" RadiusY="10" Margin="0.5" Panel.ZIndex="20"
+                   IsHitTestVisible="False" SnapsToDevicePixels="False" />
+    </Grid>
+</Window>

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <AssemblyName>FPVChaseAndTag.Networking.Testing</AssemblyName>
+    <RootNamespace>FPVChaseAndTag.Networking.Testing</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <Description>SIMULATION / DEMO networking fixtures excluded from the primary application package.</Description>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/FPVChaseAndTag.Networking/FPVChaseAndTag.Networking.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="FixedWindowRateLimiter.cs" />
+    <Compile Include="../../src/FPVChaseAndTag.Networking/Testing/**/*.cs"
+             Link="Testing/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="../../src/FPVChaseAndTag.Networking/Transport/LoopbackTestTransport.cs"
+             Link="Transport/LoopbackTestTransport.cs" />
+  </ItemGroup>
+</Project>
