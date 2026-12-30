@@ -4,12 +4,24 @@ This unofficial community project offers best-effort support for the companion. 
 
 ## First launch
 
-The public repository currently provides [source and build instructions](CONTRIBUTING.md#build-from-source). No Windows release is available yet. The steps below apply once the project publishes a portable ZIP.
+The Windows app is not available yet. When it ships, use the Windows ZIP in Releases. GitHub’s **Source code** archives contain only the source files.
 
-1. Open [GitHub Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases) and choose a published Windows release. Download its `FPVChaseAndTag-<version>-win-x64.zip` and `SHA256SUMS.txt`. GitHub's source archives do not contain the built app.
-2. Open PowerShell in the download folder. Run `Get-FileHash -Algorithm SHA256 -LiteralPath '.\FPVChaseAndTag-X.Y.Z-win-x64.zip'`, replacing `X.Y.Z` with the version you downloaded. Compare the full hash with the line for that exact filename in `SHA256SUMS.txt`. Stop if the values differ or you cannot verify the source.
-3. The ZIP is unsigned. Windows may display a SmartScreen warning. A matching checksum verifies the download against the release files but gives no independent proof of publisher identity. For a trusted download, open the ZIP's **Properties**, select **Unblock** if offered and choose **Apply**. Keep Windows protections enabled.
-4. Extract the entire archive into a writable folder. Open **FPV Chase & Tag** and run `FPVChaseAndTag.exe`. Keep the helper, libraries, manifest and subfolders together. The Windows x64 app includes its .NET runtime.
+1. Download the **Windows x64 ZIP** from [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases).
+2. Right-click the ZIP and choose **Extract All**.
+3. Open the extracted **FPV Chase & Tag** folder and double-click `FPVChaseAndTag.exe`.
+
+Keep the extracted files together. The app includes .NET. This portable build is unsigned, so Windows may show a SmartScreen warning. If you’re unsure where the file came from, stop before opening it.
+
+<details>
+<summary>Optional download checks</summary>
+
+To check the ZIP before opening it, download `SHA256SUMS.txt` from the same release. In PowerShell, open the download folder and run `Get-FileHash -Algorithm SHA256 -LiteralPath '.\FPVChaseAndTag-X.Y.Z-win-x64.zip'` using the actual ZIP filename. Compare the full hash with the entry for that file. If the values differ, do not run the app. A match verifies the file against the published checksum but cannot identify its publisher.
+
+For a verified ZIP you trust, Windows may offer **Unblock** under **Properties**. This is optional. Keep Windows protections enabled.
+
+</details>
+
+## Telemetry setup
 
 Review [what the app shares](PRIVACY.md) before creating or joining a room. The [lobby and HUD guide](docs/ui.md) explains the controls. The telemetry module is limited to approved private solo testing on an audited build. Keep it out of multiplayer and public sessions.
 

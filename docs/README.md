@@ -12,7 +12,7 @@ The public repository currently offers [source code and build instructions](../C
 
 | I want to… | Start here |
 | --- | --- |
-| Download and verify the portable ZIP | [First launch](../SUPPORT.md#first-launch) |
+| Download and run the Windows app | [First launch](../SUPPORT.md#first-launch) |
 | Choose what other pilots can see | [Profile sharing and local data](../PRIVACY.md) |
 | Check compatibility or remove the module | [Manage telemetry](ui.md#manage-telemetry) |
 | Understand invitations, readiness and results | [Lobby and HUD guide](ui.md) |

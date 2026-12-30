@@ -12,9 +12,9 @@
 
 FPV Chase & Tag adds chase-and-tag roles, scoring, and a HUD to Uncrashed sessions with friends on Windows.
 
-[Build from source](CONTRIBUTING.md#build-from-source) · [HUD guide](docs/ui.md#edit-the-hud) · [Documentation](docs/README.md) · [What's changed](CHANGELOG.md) · [Get help](SUPPORT.md)
+[Get started](#get-started) · [HUD guide](docs/ui.md#edit-the-hud) · [Documentation](docs/README.md) · [What's changed](CHANGELOG.md) · [Get help](SUPPORT.md)
 
-> **Source preview.** No public Windows package has been released yet. The source archive contains code and build instructions. Check [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases) for future downloads.
+> **Source preview.** The Windows ZIP is not available yet. Developers can [build from source](CONTRIBUTING.md#build-from-source).
 
 ## What you get
 
@@ -30,17 +30,20 @@ The Hunter tries to catch the Evader before time runs out. The participant hosti
 
 ## Get started
 
-To build the current source, follow the [Windows build guide](CONTRIBUTING.md#build-from-source). Once a portable release is available, follow these steps.
+Once the Windows release is available, follow these steps.
 
-1. Open [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases) and read **Before downloading**. Once you agree to the applicable terms, download the Windows x64 ZIP and `SHA256SUMS.txt` from that release.
-2. In PowerShell, run `Get-FileHash -Algorithm SHA256 .\FPVChaseAndTag-X.Y.Z-win-x64.zip`, replacing `X.Y.Z` with the downloaded version. Compare the full hash with the ZIP entry in the checksum file. Stop if they differ.
-3. Extract the complete ZIP to a writable folder. Keep all files together and run `FPVChaseAndTag.exe` inside **FPV Chase & Tag**. The portable build is unsigned, so Windows may show a SmartScreen warning.
-4. With Uncrashed closed, open **Telemetry** to check the detected installation. If the game build or an existing mod conflicts, stop and consult [support](SUPPORT.md).
-5. For an approved solo test, review the installation prompt. In this source version, installation or full repair may download [UE4SS 3.0.1](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v3.0.1) from GitHub after consent. The app checks the exact size and SHA-256 before installation. Launch a solo flight and check the telemetry status.
+1. Download the **Windows x64 ZIP** from [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases).
+2. Right-click the ZIP and choose **Extract All**.
+3. Open the extracted **FPV Chase & Tag** folder and double-click `FPVChaseAndTag.exe`.
 
-See [application updates](docs/application-updates.md) for recovery.
+The app includes .NET. The ZIP is unsigned, so Windows may show a SmartScreen warning. [First launch help](SUPPORT.md#first-launch)
 
-**Earlier beta builds.** These use a [separate update channel](docs/private-updates.md). Installations from v0.7.0 through v0.7.9 require one manual installation of the complete v0.7.11 ZIP before using the updater.
+<details>
+<summary>Updates for earlier beta versions</summary>
+
+Earlier beta builds use a [separate update channel](docs/private-updates.md). Installations from v0.7.0 through v0.7.9 require one manual installation of the complete v0.7.11 ZIP before using the updater. See [application updates](docs/application-updates.md) for recovery.
+
+</details>
 
 ## How peers connect
 

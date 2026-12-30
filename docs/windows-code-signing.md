@@ -1,6 +1,6 @@
 # Windows distribution and code signing
 
-The portable build is unsigned. These verification instructions apply after a public Windows release is available. Verify the download using the [first launch instructions](../SUPPORT.md#first-launch). A checksum can detect a changed download. Authenticode identifies a signer, and SmartScreen evaluates reputation separately. The [project license](../LICENSE) governs redistribution independently of Windows publisher trust.
+The portable build is unsigned. Once a public Windows release is available, the [first launch guide](../SUPPORT.md#first-launch) includes optional download checks. A checksum can detect a changed download. Authenticode identifies a signer, and SmartScreen evaluates reputation separately. The [project license](../LICENSE) governs redistribution independently of Windows publisher trust.
 
 ## Verify a portable download with GitHub
 

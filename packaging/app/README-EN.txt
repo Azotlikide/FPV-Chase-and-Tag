@@ -3,12 +3,12 @@ FPV Chase & Tag for Windows x64
 
 Start the companion
 -------------------
-Open FPVChaseAndTag.exe in the extracted FPV Chase & Tag folder. Keep all
-files together. If you need another copy, use the official GitHub release
-and compare the ZIP's SHA-256 hash with its entry in SHA256SUMS.txt.
+Double-click FPVChaseAndTag.exe in the extracted FPV Chase & Tag folder.
+Keep the files together. The app includes .NET.
 
 This portable build is unsigned. Windows may display a SmartScreen warning.
-If the source or checksum is uncertain, stop before running the application.
+Use only the official GitHub release. If you are unsure where the file
+came from, stop before opening it.
 
 Check telemetry
 ---------------
