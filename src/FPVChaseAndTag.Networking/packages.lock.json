@@ -4,15 +4,15 @@
     "net10.0-windows7.0": {
       "GameNetworkingSockets.Net": {
         "type": "Direct",
-        "requested": "[0.3.1, 0.3.1]",
-        "resolved": "0.3.1",
-        "contentHash": "1QAcsLAYRY71YxyxIT8kBdyUSwewQwnZRKYklE3MZKoownMBRPLVuOx24SodnjZf9JNHm8/8USAbRMi/4ivXbw=="
+        "requested": "[0.3.3, 0.3.3]",
+        "resolved": "0.3.3",
+        "contentHash": "1B/oqb/ql9GhbEhSjSDSAH9ihDfTizaOucwiMCui9n3OawEagBBEfOhWCyeUVh451bN7kfOC3kPayNi6oCXubA=="
       },
       "GameNetworkingSockets.Net.Certificates": {
         "type": "Direct",
-        "requested": "[0.3.1, 0.3.1]",
-        "resolved": "0.3.1",
-        "contentHash": "9n8KpnPCvC+LQ7cMVVrt8+ovnG8Rgt2tBJfawx0DvczGxDtjIAAnyUC/96Q7Vnnqp1U2IELwQCBjodgif7idvg==",
+        "requested": "[0.3.3, 0.3.3]",
+        "resolved": "0.3.3",
+        "contentHash": "6CXboT79k3diyoSHbjokGpNy922YAoxE2KTYGLqIELhEIQTeSnzPwinbjcNq6jG5vFRbm9jszS/aW3Jjy8RgXg==",
         "dependencies": {
           "NSec.Cryptography": "26.4.0"
         }
@@ -37,9 +37,9 @@
     "net10.0-windows7.0/win-x64": {
       "GameNetworkingSockets.Net": {
         "type": "Direct",
-        "requested": "[0.3.1, 0.3.1]",
-        "resolved": "0.3.1",
-        "contentHash": "1QAcsLAYRY71YxyxIT8kBdyUSwewQwnZRKYklE3MZKoownMBRPLVuOx24SodnjZf9JNHm8/8USAbRMi/4ivXbw=="
+        "requested": "[0.3.3, 0.3.3]",
+        "resolved": "0.3.3",
+        "contentHash": "1B/oqb/ql9GhbEhSjSDSAH9ihDfTizaOucwiMCui9n3OawEagBBEfOhWCyeUVh451bN7kfOC3kPayNi6oCXubA=="
       },
       "libsodium": {
         "type": "Transitive",

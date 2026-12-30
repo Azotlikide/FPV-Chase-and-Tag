@@ -21,8 +21,8 @@
     <ProjectReference Include="../FPVChaseAndTag.Core/FPVChaseAndTag.Core.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="GameNetworkingSockets.Net" Version="[0.3.1]" />
-    <PackageReference Include="GameNetworkingSockets.Net.Certificates" Version="[0.3.1]" />
+    <PackageReference Include="GameNetworkingSockets.Net" Version="[0.3.3]" />
+    <PackageReference Include="GameNetworkingSockets.Net.Certificates" Version="[0.3.3]" />
   </ItemGroup>
   <ItemGroup>
     <Compile Remove="Testing/**/*.cs" />
