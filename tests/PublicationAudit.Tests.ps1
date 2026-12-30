@@ -131,6 +131,8 @@ try {
     Assert-AuditFailsWith -Scenario 'DPAPI credential file' -Code 'SECRET_FILE'
     Remove-Item -LiteralPath (Join-Path $testRoot 'OrganizerCredential.dpapi') -Force
 
+    Copy-Item -LiteralPath (Join-Path $root 'AGENTS.md') -Destination $testRoot
+    Assert-AuditPasses -Scenario 'Reviewed public AI build guide'
     Set-Content -LiteralPath (Join-Path $testRoot 'AGENTS.md') -Value 'private coordination notes' -Encoding utf8NoBOM
     Assert-AuditFailsWith -Scenario 'Internal project file' -Code 'INTERNAL_FILE'
     Remove-Item -LiteralPath (Join-Path $testRoot 'AGENTS.md') -Force

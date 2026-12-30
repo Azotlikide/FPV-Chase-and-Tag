@@ -13,7 +13,7 @@
 The 224-DIP named panel has a 32-DIP header and 40-DIP rows. The first
 56 DIP of each row hold a 30-DIP portrait or 22-DIP fallback symbol.
 A 64-DIP column holds the 16-DIP role label. Names start at 17 DIP
-and scale down to fit. The local name uses extra weight. Long names
+and scale down to fit. All pilots use the same semibold face. Long names
 end in an ellipsis when they exceed the presenter width.
 Eight rows and the header occupy 352 DIP.
 

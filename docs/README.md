@@ -8,7 +8,7 @@ Start with the task you want to complete. The [project overview](../README.md) i
 
 ## For players
 
-The public repository currently offers [source code and build instructions](../CONTRIBUTING.md#build-from-source). The download guide applies once the first Windows package is published.
+Find packaged builds in [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases). For a source checkout, see [build instructions](../CONTRIBUTING.md#build-from-source) or the [AI build guide](ai/README.md).
 
 | I want to… | Start here |
 | --- | --- |

@@ -1147,6 +1147,38 @@ function Get-HudEditorFooterEvidence {
     }
 }
 
+function Assert-FlightNameAlignment {
+    [CmdletBinding()]
+    param([Parameter(Mandatory)] [string] $RenderRoot)
+
+    # The 1600 x 900 reference has a 16 DIP inset, a 32 DIP header and 40 DIP rows.
+    $bitmap = [System.Drawing.Bitmap]::new((Join-Path $RenderRoot 'overlay-hud-running.png'))
+    try {
+        if ($bitmap.Width -ne 1600 -or $bitmap.Height -ne 900) { throw 'Unexpected flight reference dimensions.' }
+        foreach ($left in 76, 1420) {
+            foreach ($row in 0, 1) {
+                $top = 48 + 40 * $row
+                $first = $top + 40
+                $last = -1
+                for ($y = $top + 6; $y -lt $top + 34; $y++) {
+                    for ($x = $left; $x -lt $left + 88; $x++) {
+                        $pixel = $bitmap.GetPixel($x, $y)
+                        if ($pixel.R -ge 150 -and $pixel.G -ge 150 -and $pixel.B -ge 150) {
+                            $first = [Math]::Min($first, $y)
+                            $last = $y
+                            break
+                        }
+                    }
+                }
+                if ($last -lt $first -or [Math]::Abs(($first + $last) / 2.0 - ($top + 19.5)) -gt 1) {
+                    throw "Pilot name missing or off center at column $left, row $row."
+                }
+            }
+        }
+    }
+    finally { $bitmap.Dispose() }
+}
+
 function Assert-HudEditorVisualMatrix {
     [CmdletBinding()]
     param(

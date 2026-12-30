@@ -2,7 +2,7 @@
 
 ## Install or update the portable app
 
-No public Windows package is available yet. The following instructions apply once a release is published. In the meantime, see [building from source](../CONTRIBUTING.md#build-from-source).
+For a GitHub source archive, follow the [source build instructions](../CONTRIBUTING.md#build-from-source).
 
 For a fresh copy, download the Windows x64 ZIP from the [official releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases). Choose **Extract All** in a new folder and double-click `FPVChaseAndTag.exe`. Keep the files together. See [first launch help](../SUPPORT.md#first-launch) if needed.
 

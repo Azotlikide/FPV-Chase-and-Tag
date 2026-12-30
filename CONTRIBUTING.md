@@ -6,6 +6,8 @@ Read the [code of conduct](CODE_OF_CONDUCT.md), [privacy notice](PRIVACY.md) and
 
 ## Build from source
 
+Working with an AI assistant? Start with [AGENTS.md](AGENTS.md) and the [build walkthrough](docs/ai/README.md).
+
 Use Windows x64, Git, PowerShell 7.4 or later and a supported .NET 10 SDK compatible with [global.json](global.json). From the repository root, run each command separately and stop on failure.
 
 ```powershell
@@ -43,7 +45,7 @@ finally {
 
 ## Keep the boundaries intact
 
-- Use English for code identifiers, interface text and documentation. Respect the boundaries between Core, Telemetry, Networking, Integration, Persistence, Installation, Updates, App and Signaling.
+- Use English for code identifiers, interface text and technical documentation. Keep localized player guides in [docs/i18n](docs/i18n/). Respect the boundaries between Core, Telemetry, Networking, Integration, Persistence, Installation, Updates, App and Signaling.
 - Add deterministic tests for behavior changes. Use injectable monotonic clocks and map timestamps into the host's time base before comparing them.
 - The participant host decides captures and scores. Signaling carries only rendezvous data. Bound all inputs, queues, downloads and archives. Reject stale, oversized, non-finite and incoherent data.
 - Keep synthetic scenarios in isolated test harnesses permanently labeled `SIMULATION / DEMO` and outside the primary package. Use fictional data in tests and review images.

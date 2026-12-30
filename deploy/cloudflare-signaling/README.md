@@ -2,7 +2,9 @@
 
 This deployment is the primary milestone-5 rendezvous service. It uses a `workers.dev` HTTPS/WSS address, one SQLite-backed Durable Object per temporary room, a bounded directory object, and the WebSocket Hibernation API. It is protocol-compatible with `FPVChaseAndTag.Signaling`; the portable app does not need a different transport.
 
-Deployment status: the original authenticated service and public-WSS test completed on 20 October 2026. On 30 October 2026, version `29b093a1-34c1-4777-929f-42eb4c457397` deployed bounded public room creation; six production requests succeeded and the seventh returned the expected rate limit. This proves HTTPS creation and throttling, not WebSocket, GNS, two-network Internet/NAT, telemetry, or gameplay behavior for the new client.
+On 31 December 2026 the updated service passed the HTTPS health and readiness checks. Two test clients on one PC verified WSS signaling, reconnection, orderly closure and room expiry. See the [validation record](../../docs/validation.md) for the scope and the initial closure failure. Direct game traffic and two-PC play require separate tests.
+
+The original authenticated service and public-WSS test completed on 20 October 2026. On 30 October version `29b093a1-34c1-4777-929f-42eb4c457397` deployed bounded public room creation. Six production requests succeeded and the seventh returned the expected rate limit.
 
 ## Security
 
@@ -53,7 +55,7 @@ used. Room responses containing the temporary peer credentials are marked
 for their room lifetime and authenticate a single active socket plus a later
 resume with replay state preserved.
 
-The credential-free creation policy is not deployment evidence by itself. Record the exact deployed Worker check in `docs/test-results.md` before describing it as validated.
+Keep the exact deployment evidence private. Summarize only the observed checks and their limits in the [validation record](../../docs/validation.md).
 
 The first deployment can succeed before Cloudflare has issued the certificate for a new account subdomain. In that case, the final bounded verification intentionally fails: wait for certificate activation, then rerun `-Deploy` or `tests/CloudflareDeployedSignaling.Tests.ps1`. Never use HTTP or disable TLS validation as a workaround.
 

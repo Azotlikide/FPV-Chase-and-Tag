@@ -19,7 +19,7 @@ This is not a claim that two builds made by different compiler images are byte-i
 
 ## Validation and maintenance
 
-### Source preview dependency decisions
+### Dependency decisions for the first release
 
 On 30 December 2026 the project kept the .NET 10 container pair and deferred the Node 26 type definitions while the Worker CI uses Node 22. The Actions refresh includes the cache revision checked in both package workflows. The Worker update changes development dependencies only.
 

@@ -1,0 +1,112 @@
+# UNCRASHED-FPV-Chase-and-Tag
+
+<p align="center">
+  <a href="../../README.md">English</a> · <a href="README.fr.md">Français</a> · <strong>Deutsch</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.it.md">Italiano</a> · <a href="README.ko.md">한국어</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.es.md">Español</a> · <a href="README.ru.md">Русский</a> · <a href="README.uk.md">Українська</a>
+</p>
+
+<p align="center">
+  <img src="../assets/hero.svg" alt="FPV Chase &amp; Tag" width="100%">
+</p>
+
+<p align="center">
+  <img alt="Windows x64" src="https://img.shields.io/badge/platform-Windows%20x64-0078D4?logo=windows11&logoColor=white">
+  <img alt=".NET 10" src="https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white">
+  <a href="../../LICENSE"><img alt="GPL-3.0 license" src="https://img.shields.io/badge/license-GPL--3.0-2EA44F"></a>
+</p>
+
+<p align="center"><strong>Einer jagt, die anderen fliegen gegen die Uhr. Für 2–8 Piloten in Uncrashed mit anpassbarem HUD.</strong></p>
+
+<p align="center"><a href="https://github.com/Azotlikide/FPV-Chase-and-Tag/releases">Windows-Versionen</a> · <a href="../tour.md">HUD und Ergebnisse</a> · <a href="../roadmap.md">Roadmap</a> · <a href="../../SUPPORT.md">Hilfe</a></p>
+
+## So läuft eine Verfolgung ab
+
+Du fliegst die blaue Drohne. Jede Sekunde außerhalb der Reichweite zählt. Der rote Jäger kann die Kurve schneiden und dich innerhalb des Fangradius erwischen. Eine Kollision ist nicht nötig.
+
+![Classic · 01 A jagt B. 02 A fängt B. B behält die bisherige Zeit. 03 B jagt jetzt A und die Uhr von A läuft.](../assets/classic.svg)
+
+**01** A jagt B. **02** A fängt B. B behält die bisherige Zeit. **03** B jagt jetzt A und die Uhr von A läuft.
+
+- **Classic** · Beide tauschen die Rollen. Die längste gesamte Fluchtzeit gewinnt.
+- **Infection** · Gefangene werden zu Jägern. Es zählt die gesamte Überlebenszeit aller Runden.
+- **Easy Hunter** · Der Gastgeber kann bei langer Verfolgung oder Punkterückstand des Jägers den Fangradius vergrößern.
+
+## Erste Schritte
+
+1. Suche unter [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases) → **Assets** die Windows-x64-Datei mit der Endung **win-x64.zip**.
+2. Klicke mit der rechten Maustaste auf die ZIP-Datei und wähle **Alle extrahieren**.
+3. Öffne den entpackten Ordner **FPV Chase & Tag** und starte `FPVChaseAndTag.exe` per Doppelklick.
+
+.NET ist enthalten. Das portable ZIP-Archiv ist nicht signiert. [Hilfe](../../SUPPORT.md#first-launch)
+
+<details>
+<summary>Windows blockiert das Archiv?</summary>
+
+Nur bei einer geprüften ZIP-Datei aus vertrauenswürdiger Quelle vor dem Entpacken rechtsklicken und **Eigenschaften → Allgemein → Zulassen → Übernehmen** wählen. Fehlt das Kästchen, überspringe den Schritt. Lass den Windows-Schutz aktiv.
+
+</details>
+
+## Kompatibilität
+
+- Windows x64 und die Steam-Version von Uncrashed. Die App ist auf Englisch.
+- Telemetrie nur für genehmigte Solotests mit Build [26145167](../decisions/0013-game-build-compatibility-gate.md). Schließe das Spiel vor der Einrichtung.
+- Gemeinsame Lobbys sind noch nicht bestätigt. Verwende das Modul weder im Mehrspielerbetrieb noch in öffentlichen Sitzungen.
+
+## Häufige Fragen
+
+<details>
+<summary><strong>Warum fehlt die EXE?</strong></summary>
+
+**Code → Download ZIP** enthält den Quellcode. Das Windows-Paket findest du bei den Versionsdateien. [↗](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases)
+
+</details>
+
+<details>
+<summary><strong>Ändert der Start die Spieldateien?</strong></summary>
+
+Nein. Erst die getrennte Telemetrieeinrichtung kann mit deiner Zustimmung UE4SS 3.0.1 laden und prüfen. [↗](../ui.md#manage-telemetry)
+
+</details>
+
+<details>
+<summary><strong>Brauche ich ein Konto? Was sehen andere?</strong></summary>
+
+Kein zusätzliches Konto. Neue Profile teilen Steam-Namen und Avatar. Deaktiviere das unter **Settings → Diagnostics & privacy**, um als Pilot zu erscheinen. Direkte Verbindungen können deine IP-Adresse offenlegen. [↗](../../PRIVACY.md)
+
+</details>
+
+<details>
+<summary><strong>Kann jemand meine Einladung benutzen?</strong></summary>
+
+Ja. Teile jeden Code privat mit einer vertrauten Person. Bei Weitergabe erstelle einen neuen Raum mit neuen Einladungen. [↗](../../SECURITY.md#if-a-secret-was-exposed)
+
+</details>
+
+<details>
+<summary><strong>Warum funktioniert ein gültiger Code nicht?</strong></summary>
+
+Manche Netze blockieren die authentifizierte, verschlüsselte Direktverbindung. Es gibt kein Ausweichrelais. Lass die Firewall aktiv und prüfe den Fehlercode. [↗](../../SUPPORT.md#troubleshooting)
+
+</details>
+
+<details>
+<summary><strong>Wie entferne ich alles?</strong></summary>
+
+Schließe Uncrashed, entferne das installierte Modul über **Telemetry → Uninstall**, beende die App und lösche ihren Ordner. [↗](../../SUPPORT.md#uninstall)
+
+</details>
+
+## Verbindung zwischen Piloten
+
+Cloudflare vermittelt den Kontakt. Die Piloten tauschen Spieldaten direkt aus. Der Gastgeber entscheidet über Fänge, Rollen und Punkte. Flugbahnen und Punkte gehen nicht an Cloudflare. [↗](../networking.md)
+
+![Cloudflare · Verbindung zwischen Piloten](../assets/connection-guide.svg)
+
+## Entwicklung
+
+[Selbst kompilieren](../../CONTRIBUTING.md#build-from-source) · [Mit KI bauen](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [Dokumentation](../README.md) · [Prüfergebnisse](../validation.md#open-limitations-before-v1) · [Changelog](../../CHANGELOG.md)
+
+## Lizenz
+
+Unabhängiges, inoffizielles Community-Projekt. Laut Projektleitung ist die kostenlose Verteilung für privates Spielen unter Freunden erlaubt. Keine Monetarisierung. Ohne Gewähr im gesetzlich zulässigen Umfang. Fremdkomponenten behalten ihre Lizenzen.
+
+[GPL-3.0-only](../../LICENSE) · [Third-party notices](../../THIRD_PARTY_NOTICES.md) · [ADR 0008](../decisions/0008-real-two-player-integration-boundary.md#distribution-and-play)

@@ -5,7 +5,7 @@ using System.Windows.Media;
 
 namespace FPVChaseAndTag.App.Controls;
 
-/// <summary>Center the visible name in each flight row, allowing for descenders and the heavier local face.</summary>
+/// <summary>Center visible pilot names in the flight rows, including descenders.</summary>
 public sealed class PilotNamePresenter : Decorator
 {
     protected override Size ArrangeOverride(Size arrangeSize)

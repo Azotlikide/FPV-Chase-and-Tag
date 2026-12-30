@@ -29,7 +29,9 @@ This public source tree has no published Windows binary yet. Its first commit st
 
 On public commit [5b33b9d](https://github.com/Azotlikide/FPV-Chase-and-Tag/commit/5b33b9da5b991cc6953e4f1566699e87d81612b8), [CodeQL](https://github.com/Azotlikide/FPV-Chase-and-Tag/actions/runs/52676670664) completed C#, JavaScript/TypeScript and GitHub Actions analysis. [Windows CI](https://github.com/Azotlikide/FPV-Chase-and-Tag/actions/runs/52676670722), [source quality](https://github.com/Azotlikide/FPV-Chase-and-Tag/actions/runs/52676670790) and [UI compatibility](https://github.com/Azotlikide/FPV-Chase-and-Tag/actions/runs/52676670662) also passed. Recheck each later candidate on its own commit.
 
-On 30 December the existing service answered the protocol 1 health check. The separate readiness route returned HTTP 404, so configuration, storage and capacity remain unverified. No room was created. No service was deployed. See [room service operations](signaling-operations.md).
+On 30 December the old service answered the protocol 1 health check but returned HTTP 404 for readiness. On 31 December (local time), the updated service passed both HTTPS probes, including storage, server configuration and available room capacity. See [room service operations](signaling-operations.md).
+
+**SIMULATION / DEMO** · Two test clients on one PC used the deployed service. The first revision exchanged signals but reported abnormal WebSocket closures. After adding explicit close acknowledgments, the final run created one 45-second room (HTTP 201), verified both directions over WSS, reconnected a client, observed three normal closures (1000), and confirmed expiry and readiness. No game, drone telemetry, second PC, direct gameplay transport or shared Uncrashed lobby was involved.
 
 The clean-checkout command `tools/test.ps1 -SkipNativeProcessTests` excludes the generated native networking, GNS security and private-LAN-interface fixtures. Separate isolated runs are needed to cover those paths. The CI package uses an example signaling origin and no private update client. It never deploys a service.
 

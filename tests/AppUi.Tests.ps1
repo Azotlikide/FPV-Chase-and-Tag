@@ -888,6 +888,11 @@ Assert-True ($evaderWingSvg -match 'viewBox="0 0 256 256"' -and
 Assert-True ($themeXaml -match '<Color x:Key="AccentColor">#087FF5</Color>' -and
              $themeXaml -match '<Color x:Key="EvaderColor">#087FF5</Color>' -and
              $overlayViewModel -match 'RoleAccent\s*=>\s*IsHunter\s*\?\s*"#FF5263"\s*:\s*"#087FF5"') 'Evader accents must use the same #087FF5 product blue as the rest of FPV Chase & Tag.'
+$flightNameStyle = [regex]::Match($overlayXaml, '(?s)<Style x:Key="FlightName".*?</Style>').Value
+Assert-True ($flightNameStyle -match 'Property="FontWeight" Value="SemiBold"' -and
+             $flightNameStyle -notmatch 'IsLocal|ExtraBold' -and
+             $leaderboardWidgetXaml.Contains('Style="{StaticResource FlightName}"') -and
+             $playersWidgetXaml.Contains('Style="{StaticResource FlightName}"')) 'Use one semibold name style in both flight lists.'
 Assert-True ($overlayAccentBorderThickness -eq '2' -and
              $overlayAccentStrokeThickness -eq $overlayAccentBorderThickness -and
              $leaderboardWidgetXaml -match 'Margin="8,4".+BorderThickness="\{StaticResource OverlayAccentBorderThickness\}"' -and

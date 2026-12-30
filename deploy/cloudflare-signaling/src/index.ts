@@ -491,9 +491,12 @@ export class SignalingRoom extends DurableObject<Env> {
     await this.ctx.storage.put(sequenceKey, signal.sequence);
   }
 
-  override webSocketClose(_socket: WebSocket, _code: number, _reason: string): void {
-    // Compatibility dates after 2026-04-07 automatically acknowledge Close
-    // frames. In particular, code 1006 is observational and must not be sent.
+  override webSocketClose(socket: WebSocket, code: number, _reason: string): void {
+    // Acknowledge orderly disconnects even when the runtime has already
+    // replied. Never echo a peer's reason or transmit reserved status codes.
+    if (code === 1000 || code === 1001) {
+      closeSocketBestEffort(socket, code, "");
+    }
   }
 
   override webSocketError(socket: WebSocket): void {

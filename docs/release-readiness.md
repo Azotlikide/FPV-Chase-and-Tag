@@ -35,11 +35,11 @@ The check sends one GET to `/healthz` and one to `/readyz` with redirects disabl
 - Recheck the tag target, checksums and generated notes before publishing. An installer draft adds `FPVChaseAndTag-Setup.exe` for review. Public distribution of a signed installer requires independent verification of the exact signer and the installed result.
 - After publication, compare the hosted assets and digests to the verified local files. Record the tag commit, date, byte count, hash and actual observations in the [public summary](validation.md) with detailed evidence retained privately. Never infer an end-user update from a download or a helper test.
 
-## Moving the source preview to 1.0.0
+## Preparing version 1.0.0
 
 Keep the current candidate until the [open items](roadmap.md#before-the-first-windows-release) are resolved. In one reviewed change, pair `1.0.0` and `1.0.0.0` in the [version file](../build/Version.props), promote the relevant [Unreleased entries](../CHANGELOG.md) to a dated section with validation status, and add a matching candidate entry in [validation](validation.md). Keep the unsigned ZIP notice and the component terms. Check the [room service](signaling-operations.md) and the final source commit before tagging.
 
-Once the anonymous download works, replace the source preview notice with a single **Download for Windows** link to the [latest release](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases/latest). Keep the three steps. Remove stale availability text in the repository description, README, support guide, documentation index, Windows signing guide and both update guides. Preserve the dated history.
+Verify the shared [Releases link](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases) from English and every [translated README](i18n/). Confirm that the latest release offers exactly one portable Windows x64 ZIP under Assets and that the download works anonymously. Retain the three steps, check the repository description, support guide, documentation index, Windows signing guide and update guides for stale wording, and preserve dated history.
 
 ## Before a public V1
 

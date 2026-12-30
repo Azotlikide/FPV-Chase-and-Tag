@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "source": "docs/assets/hero.svg",
-  "sourceSha256": "E32BB652D4732CA9F5E50E3A290E88BDDFD0F7B5B01FE5731BB02463091812B2",
+  "sourceSha256": "D7D82CB99091CE6056FF31D45F93AF938453B2AECC4F08488C4376D66AAA545A",
   "output": "docs/assets/social-preview.png",
-  "outputSha256": "DC608EB3A3F670FD42429885FDB0AEA9AABC017DD0720AF66CA3036D9B463D4A",
+  "outputSha256": "84D238F6417AF09B43372C181045DEACD676F99D5DE1838BD7AD309DC53AB606",
   "width": 1280,
   "height": 640,
   "method": "Sharp 0.35.5. Composite a 1280x400 hero at (0,120) over a 1280x640 centered cover of the same SVG with blur 26, brightness 0.42 and matte #03070c.",
-  "contentChanges": "Removed the decorative background dots from the source. Player markers, role icons and text remain unchanged."
+  "contentChanges": "The banner background now reaches all four square corners. Original drone, text, lobby and role symbols preserved."
 }
