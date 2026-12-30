@@ -27,6 +27,23 @@ Review [what the app shares](PRIVACY.md) before creating or joining a room. The 
 
 The portable build excludes UE4SS from the ZIP. After your approval, a fresh telemetry installation or full repair can download **UE4SS 3.0.1** from GitHub (about 5.3 MiB). Close Uncrashed first. The app reuses a verified local copy when available and checks the archive before changing game files.
 
+## Uninstall
+
+1. If you installed telemetry, close Uncrashed first. In the companion, choose **Telemetry → Uninstall** and review the prompt. If removal stops because ownership is unclear, keep the app and game files in place and [report the problem](#report-a-problem). Leave other mods alone.
+2. Wait for any update to finish. Quit all copies of the companion, including its tray icon if present. Move any personal files you want to keep out of the extracted **FPV Chase & Tag** folder, then remove that folder.
+
+<details>
+<summary>Optional cleanup of settings, reports and exports</summary>
+
+After successful removal, review only the data you no longer need.
+
+- Settings and cached images under `%LOCALAPPDATA%\FPVChaseAndTag` include `settings.json`, `overlay-layout.json` and `DroneProfiles`. Keep the `Install` folder and any configuration you still use.
+- Look for saved reports in `Documents\FPV Chase & Tag\Reports` and temporary journals in `%TEMP%\FPVChaseAndTag\Diagnostics`. Review exported copies separately.
+
+See [what stays on your PC](PRIVACY.md#what-stays-on-your-pc).
+
+</details>
+
 ## Troubleshooting
 
 | Symptom | What to check |

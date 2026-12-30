@@ -120,5 +120,88 @@ foreach ($document in @($adr, $readiness)) {
     }
 }
 
-Write-Host 'CodeQL policy tests passed: public/private gates, explicit skip evidence, pinned action parity, aggregate wiring and canonical English documentation are present.'
+$release = Get-Content -LiteralPath (Join-Path $root '.github/workflows/release-draft.yml') -Raw
+$gate = [regex]::Match($release, '(?ms)^  release-gate:\r?\n.*?(?=^  build:)').Value
+$check = [regex]::Match($gate, '(?ms)^      - name: Require all three CodeQL analyses .*?(?=^      - name:)').Value
+foreach ($required in @(
+    'if: ${{ github.event.repository.private != true }}',
+    'EXPECTED_RELEASE_SHA: ${{ steps.resolve-release-sha.outputs.release-sha }}',
+    '$PSNativeCommandUseErrorActionPreference = $true',
+    'gh api --method GET "$actions/workflows/codeql.yml/runs"',
+    '-f branch=main -f event=push -f "head_sha=$env:EXPECTED_RELEASE_SHA" -f per_page=1',
+    'gh api --method GET "$actions/runs/$runId/jobs"',
+    '-f filter=latest -f per_page=100',
+    '$env:GH_TOKEN = $null',
+    './tools/assert-release-codeql.ps1 -ExpectedSha $env:EXPECTED_RELEASE_SHA -Run $run -JobList $jobList'
+)) {
+    if (-not $check.Contains($required, [StringComparison]::Ordinal)) {
+        throw "The public release gate is missing its CodeQL check: $required"
+    }
+}
+
+# Exercise the same validator used in the release job without credentials or a live API.
+$validator = Join-Path $root 'tools/assert-release-codeql.ps1'
+$sha = 'a' * 40
+$run = @{
+    id = 12345678901L
+    head_sha = $sha
+    head_branch = 'main'
+    event = 'push'
+    status = 'completed'
+    conclusion = 'success'
+}
+$jobs = foreach ($language in 'csharp', 'javascript-typescript', 'actions') {
+    @{
+        name = "Analyze $language"
+        run_id = $run.id
+        head_sha = $sha
+        status = 'completed'
+        conclusion = 'success'
+        steps = @(
+            @{ name = 'Initialize CodeQL'; status = 'completed'; conclusion = 'success' }
+            @{ name = 'Build C# projects'; status = 'completed'; conclusion = $(if ($language -eq 'csharp') { 'success' } else { 'skipped' }) }
+            @{ name = 'Analyze'; status = 'completed'; conclusion = 'success' }
+        )
+    }
+}
+$jobs += @{ name = 'SKIP - CodeQL unavailable without GHAS'; status = 'completed'; conclusion = 'skipped' }
+$listing = @{ total_count = $jobs.Count; jobs = $jobs }
+$fixture = @{ Run = $run; JobList = $listing } | ConvertTo-Json -Depth 8
+$evidence = $fixture | ConvertFrom-Json
+& $validator -ExpectedSha $sha -Run $evidence.Run -JobList $evidence.JobList 6>$null
+
+$invalid = @{
+    'different release commit' = { $evidence.Run.head_sha = 'b' * 40 }
+    'pull request' = { $evidence.Run.event = 'pull_request' }
+    'other branch' = { $evidence.Run.head_branch = 'other' }
+    'failed workflow' = { $evidence.Run.conclusion = 'failure' }
+    'incomplete page' = { $evidence.JobList.total_count++ }
+    'only skip explanation' = {
+        $evidence.JobList.jobs = @($evidence.JobList.jobs[3])
+        $evidence.JobList.jobs[0].conclusion = 'success'
+        $evidence.JobList.total_count = 1
+    }
+    'duplicate job' = { $evidence.JobList.jobs[3] = $evidence.JobList.jobs[0] }
+    'different workflow run' = { $evidence.JobList.jobs[1].run_id++ }
+    'different job commit' = { $evidence.JobList.jobs[2].head_sha = 'c' * 40 }
+    'skipped C#' = { $evidence.JobList.jobs[0].conclusion = 'skipped' }
+    'failed JavaScript' = { $evidence.JobList.jobs[1].conclusion = 'failure' }
+    'missing Actions' = { $evidence.JobList.jobs[2].name = 'Other' }
+    'skipped C# build' = { $evidence.JobList.jobs[0].steps[1].conclusion = 'skipped' }
+    'skipped initialization' = { $evidence.JobList.jobs[1].steps[0].conclusion = 'skipped' }
+    'skipped analysis' = { $evidence.JobList.jobs[2].steps[2].conclusion = 'skipped' }
+}
+foreach ($case in $invalid.GetEnumerator()) {
+    $evidence = $fixture | ConvertFrom-Json
+    & $case.Value
+    try {
+        & $validator -ExpectedSha $sha -Run $evidence.Run -JobList $evidence.JobList
+    }
+    catch {
+        if ($_.Exception.Message -notmatch '^(CodeQL|The CodeQL|Expected exactly one CodeQL)') { throw }
+        continue
+    }
+    throw "The release gate accepted invalid CodeQL evidence: $($case.Key)."
+}
+Write-Host "PASS CodeQL policy, including all three release analyses and $($invalid.Count) rejected evidence cases."
 $global:LASTEXITCODE = 0

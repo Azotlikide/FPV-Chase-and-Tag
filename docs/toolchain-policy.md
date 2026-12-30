@@ -19,6 +19,14 @@ This is not a claim that two builds made by different compiler images are byte-i
 
 ## Validation and maintenance
 
+### Source preview dependency decisions
+
+On 30 December 2026 the project kept the .NET 10 container pair and deferred the Node 26 type definitions while the Worker CI uses Node 22. The Actions refresh includes the cache revision checked in both package workflows. The Worker update changes development dependencies only.
+
+Keep GameNetworkingSockets.Net and its Certificates companion at 0.3.1 for this candidate. NuGet lists MIT for both packages in 0.3.1 and 0.3.3, but their source commits differ. The proposed [0.3.3 update](https://github.com/Azotlikide/FPV-Chase-and-Tag/pull/7) omitted the network harness lock and reviewed package inventory. A coordinated upgrade must account for both locks, the native build, callback layout, version reporting, notices and [package hashes](legal/release-inventory.json). Leave automated security updates enabled.
+
+### Automated checks
+
 | Workflow | Trigger and purpose |
 | --- | --- |
 | CI | Pushes to `main` or `master`, pull requests and manual runs. The Windows package preflight uses a disposable local tag. The signaling job checks the locked project without deploying it. |

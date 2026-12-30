@@ -48,6 +48,7 @@ internal sealed record LocalSettings(
     internal const int MaximumSettingsBytes = 64 * 1024;
     internal const int MaximumJsonDepth = 16;
     private static LocalSettingsLoadNotice? s_pendingLoadNotice;
+    private static LocalSettings RecoveryDefaults => new(ShareSteamProfileWithPeers: false);
     private static readonly JsonSerializerOptions SerializerOptions = new()
     {
         WriteIndented = true,
@@ -75,12 +76,13 @@ internal sealed record LocalSettings(
             quarantineInvalid: true);
         if (persisted.Status == BoundedJsonFileStatus.Missing)
         {
-            return new(new LocalSettings());
+            // A later settings read can follow quarantine during the same startup.
+            return new(BoundedJsonFile.IsNewPath(path) ? new LocalSettings() : RecoveryDefaults);
         }
         if (persisted.Status == BoundedJsonFileStatus.Invalid)
         {
             return new(
-                new LocalSettings(),
+                RecoveryDefaults,
                 new LocalSettingsLoadNotice(
                     $"settings-{persisted.Reason ?? "invalid"}",
                     persisted.QuarantinePath));
@@ -88,7 +90,7 @@ internal sealed record LocalSettings(
         if (persisted.Status == BoundedJsonFileStatus.Unreadable || persisted.Utf8Json is null)
         {
             return new(
-                new LocalSettings(),
+                RecoveryDefaults,
                 new LocalSettingsLoadNotice("settings-unreadable", null));
         }
 
@@ -98,6 +100,7 @@ internal sealed record LocalSettings(
             using var document = JsonDocument.Parse(json, new JsonDocumentOptions
             {
                 MaxDepth = MaximumJsonDepth,
+                AllowDuplicateProperties = false,
             });
             if (document.RootElement.ValueKind != JsonValueKind.Object)
             {
@@ -105,19 +108,13 @@ internal sealed record LocalSettings(
             }
             var settings = JsonSerializer.Deserialize<LocalSettings>(json, SerializerOptions)
                 ?? throw new JsonException("The settings document was empty.");
-            var hasCurrentSteamProfileSharingDefault =
-                document.RootElement.TryGetProperty(nameof(SteamProfileSharingDefaultVersion), out var sharingDefaultVersion) &&
-                sharingDefaultVersion.TryGetInt32(out var persistedSharingDefaultVersion) &&
-                persistedSharingDefaultVersion >= CurrentSteamProfileSharingDefaultVersion;
-            if (!hasCurrentSteamProfileSharingDefault)
+            // The old version marker cannot distinguish a default from an explicit refusal.
+            if (!document.RootElement.TryGetProperty(nameof(ShareSteamProfileWithPeers), out _))
             {
-                settings = settings with
-                {
-                    ShareSteamProfileWithPeers = true,
-                    SteamProfileSharingDefaultVersion = CurrentSteamProfileSharingDefaultVersion,
-                };
+                settings = settings with { ShareSteamProfileWithPeers = false };
             }
             if (document.RootElement.TryGetProperty("RoleSoundVolumePercent", out var legacyVolume) &&
+                legacyVolume.ValueKind == JsonValueKind.Number &&
                 legacyVolume.TryGetInt32(out var legacyValue))
             {
                 if (!document.RootElement.TryGetProperty(nameof(EvaderRoleSoundVolumePercent), out _))
@@ -134,7 +131,7 @@ internal sealed record LocalSettings(
         catch (JsonException)
         {
             return new(
-                new LocalSettings(),
+                RecoveryDefaults,
                 new LocalSettingsLoadNotice(
                     "settings-json-invalid",
                     BoundedJsonFile.Quarantine(path)));

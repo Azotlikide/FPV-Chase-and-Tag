@@ -13,6 +13,9 @@ The public repository currently offers [source code and build instructions](../C
 | I want to… | Start here |
 | --- | --- |
 | Download and run the Windows app | [First launch](../SUPPORT.md#first-launch) |
+| See the HUD, rules and victory screen | [Visual tour](tour.md) |
+| Check current support and future plans | [Compatibility](../README.md#compatibility) and [roadmap](roadmap.md) |
+| Remove the companion and telemetry | [Uninstall](../SUPPORT.md#uninstall) |
 | Choose what other pilots can see | [Profile sharing and local data](../PRIVACY.md) |
 | Check compatibility or remove the module | [Manage telemetry](ui.md#manage-telemetry) |
 | Understand invitations, readiness and results | [Lobby and HUD guide](ui.md) |

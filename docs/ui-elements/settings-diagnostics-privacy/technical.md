@@ -21,7 +21,7 @@ Saved runs use a 150-DIP-high ListBox with 6-DIP padding. Each row has `2,5` mar
 
 | Preference | Default | Notes |
 |---|---:|---|
-| Share Steam profile with peers | True | Migrated using preference-default version 1 |
+| Share Steam profile with peers | True for new profiles | Keep existing choices regardless of version. Use false when a saved preference is missing, invalid or unreadable, including after quarantine. |
 | Record detailed diagnostics | False | Enables bounded capture only |
 | Save run reports | True | Controls future local archive writes |
 
@@ -47,7 +47,7 @@ Preferences use bounded normalized `LocalSettings`. Capture/export I/O, cancella
 
 ## Verification checklist
 
-- Test all preference combinations and the sharing-default migration.
+- Test new profiles, older choices with and without the version marker, missing preferences, quarantine and a later explicit opt-in.
 - Export 1–4 sessions, cancel in each phase, exceed count/size bounds, and deny destination writes.
 - Verify progress never leaves 0–100 and actions return to correct enablement.
 - List no reports, one report, many bounded reports, malformed/oversized/path-traversal entries.

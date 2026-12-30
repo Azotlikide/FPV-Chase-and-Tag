@@ -88,24 +88,62 @@ partial class Program
         Equal(string.Empty, settings.DismissedApplicationUpdateVersion);
     }
 
-    static void LegacySteamSharingDefaultMigratesOnce()
+    static void SteamSharingPreservesSavedChoices()
     {
         using var scope = new TemporaryDirectory();
         var path = Path.Combine(scope.Path, "settings.json");
-        File.WriteAllText(path, """
-            {
-              "ShareSteamProfileWithPeers": false
-            }
-            """);
+        Equal(true, LocalSettings.LoadFromPath(path).ShareSteamProfileWithPeers);
+        Equal(true, LocalSettings.LoadFromPath(Path.Combine(scope.Path, "fresh", "settings.json")).ShareSteamProfileWithPeers);
+        foreach (var (json, expected) in new[]
+        {
+            ("""{"ShareSteamProfileWithPeers":false}""", false),
+            ("""{"ShareSteamProfileWithPeers":true}""", true),
+            ("""{"ShareSteamProfileWithPeers":false,"SteamProfileSharingDefaultVersion":0}""", false),
+            ("""{"ShareSteamProfileWithPeers":false,"RoleSoundVolumePercent":"bad"}""", false),
+            ("""{"ShareSteamProfileWithPeers":false,"SteamProfileSharingDefaultVersion":1}""", false),
+            ("""{"SteamProfileSharingDefaultVersion":1}""", false),
+            ("{}", false),
+        })
+        {
+            File.WriteAllText(path, json);
+            var result = LocalSettings.LoadFromPathWithStatus(path);
+            Equal(null, result.Notice);
+            Equal(expected, result.Settings.ShareSteamProfileWithPeers);
+            Equal(LocalSettings.CurrentSteamProfileSharingDefaultVersion, result.Settings.SteamProfileSharingDefaultVersion);
+            LocalSettings.SaveToPath(path, result.Settings with { MasterVolumePercent = 37 });
+            Equal(expected, LocalSettings.LoadFromPath(path).ShareSteamProfileWithPeers);
+        }
+    }
 
-        var migrated = LocalSettings.LoadFromPath(path);
-        Equal(true, migrated.ShareSteamProfileWithPeers);
-        Equal(LocalSettings.CurrentSteamProfileSharingDefaultVersion, migrated.SteamProfileSharingDefaultVersion);
+    static void SteamSharingRecoversPrivately()
+    {
+        using var scope = new TemporaryDirectory();
+        var path = Path.Combine(scope.Path, "settings.json");
+        foreach (var json in new[]
+        {
+            """{"ShareSteamProfileWithPeers":false,"ShareSteamProfileWithPeers":true}""",
+            """{"ShareSteamProfileWithPeers":"false"}""",
+            """{"ShareSteamProfileWithPeers":false,"SteamProfileSharingDefaultVersion":null}""",
+            "{",
+        })
+        {
+            File.WriteAllText(path, json);
+            var recovery = LocalSettings.LoadFromPathWithStatus(path);
+            Equal(false, recovery.Settings.ShareSteamProfileWithPeers);
+            Equal("settings-json-invalid", recovery.Notice?.Reason);
+            Equal(true, File.Exists(recovery.Notice?.QuarantinePath));
+            Equal(false, LocalSettings.LoadFromPath(path).ShareSteamProfileWithPeers);
+            Equal(true, LocalSettings.LoadFromPath(Path.Combine(scope.Path, "other.json")).ShareSteamProfileWithPeers);
+        }
 
-        LocalSettings.SaveToPath(path, migrated with { ShareSteamProfileWithPeers = false });
-        var explicitOptOut = LocalSettings.LoadFromPath(path);
-        Equal(false, explicitOptOut.ShareSteamProfileWithPeers);
-        Equal(LocalSettings.CurrentSteamProfileSharingDefaultVersion, explicitOptOut.SteamProfileSharingDefaultVersion);
+        LocalSettings.SaveToPath(path, new LocalSettings(ShareSteamProfileWithPeers: true));
+        using (File.Open(path, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            var locked = LocalSettings.LoadFromPathWithStatus(path);
+            Equal("settings-unreadable", locked.Notice?.Reason);
+            Equal(false, locked.Settings.ShareSteamProfileWithPeers);
+        }
+        Equal(true, LocalSettings.LoadFromPath(path).ShareSteamProfileWithPeers);
     }
 
     static void LocalSettingsRejectHostileValues()
@@ -174,7 +212,7 @@ partial class Program
         var oversizedPath = Path.Combine(scope.Path, "oversized-settings.json");
         File.WriteAllBytes(oversizedPath, new byte[LocalSettings.MaximumSettingsBytes + 1]);
         var oversized = LocalSettings.LoadFromPathWithStatus(oversizedPath);
-        Equal(new LocalSettings(), oversized.Settings);
+        Equal(new LocalSettings(ShareSteamProfileWithPeers: false), oversized.Settings);
         Equal("settings-size-invalid", oversized.Notice?.Reason);
         Equal(false, File.Exists(oversizedPath));
         Equal(true, oversized.Notice?.QuarantinePath is { } oversizedQuarantine && File.Exists(oversizedQuarantine));

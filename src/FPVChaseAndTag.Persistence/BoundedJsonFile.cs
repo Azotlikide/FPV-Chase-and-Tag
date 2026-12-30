@@ -89,6 +89,29 @@ public static class BoundedJsonFile
         }
     }
 
+    public static bool IsNewPath(string path)
+    {
+        var fullPath = Path.GetFullPath(path);
+        var directory = Path.GetDirectoryName(fullPath);
+        if (directory is null || Path.Exists(fullPath))
+        {
+            return false;
+        }
+        try
+        {
+            var pattern = $"{Path.GetFileNameWithoutExtension(fullPath)}.corrupt-*{Path.GetExtension(fullPath)}";
+            return !Directory.EnumerateFiles(directory, pattern, SearchOption.TopDirectoryOnly).Any();
+        }
+        catch (DirectoryNotFoundException)
+        {
+            return true;
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            return false;
+        }
+    }
+
     public static string? Quarantine(string path)
     {
         try

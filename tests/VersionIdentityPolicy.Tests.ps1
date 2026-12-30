@@ -16,8 +16,29 @@ $releaseNotesGenerator = Get-Content -LiteralPath (Join-Path $root 'tools\create
 $readme = Get-Content -LiteralPath (Join-Path $root 'README.md') -Raw
 $privateUpdates = Get-Content -LiteralPath (Join-Path $root 'docs\private-updates.md') -Raw
 
-if ($applicationVersion -ne '0.9.21' -or $fileVersion -ne '0.9.21.0') {
-    throw "The v0.9.21 candidate must use the exact 0.9.21 / 0.9.21.0 identity."
+function Test-ReleaseIdentity([string] $Version, [string] $WindowsVersion) {
+    $component = '(?:0|[1-9][0-9]{0,2})'
+    return $Version -cmatch "\A$component\.$component\.$component\z" -and
+        [string]::Equals($WindowsVersion, "$Version.0", [StringComparison]::Ordinal)
+}
+
+if (-not (Test-ReleaseIdentity $applicationVersion $fileVersion)) {
+    throw 'Version.props must pair a stable MAJOR.MINOR.PATCH (components 0-999 without leading zeros) with MAJOR.MINOR.PATCH.0.'
+}
+foreach ($valid in '0.0.0', '1.0.0', '12.34.56', '999.999.999') {
+    if (-not (Test-ReleaseIdentity $valid "$valid.0")) {
+        throw "Valid release identity rejected for $valid."
+    }
+}
+foreach ($invalid in 'v1.0.0', '01.0.0', '1.00.0', '1.0.00', '1.0', '1.0.0.0', '1.0.0-beta', '1.0.1000', "1.0.0`n") {
+    if (Test-ReleaseIdentity $invalid "$invalid.0") {
+        throw 'Invalid release identity accepted.'
+    }
+}
+foreach ($mismatch in '1.0.0', '1.0.0.1', '1.0.1.0', '0.9.9.0') {
+    if (Test-ReleaseIdentity '1.0.0' $mismatch) {
+        throw "Mismatched Windows file version accepted for 1.0.0: $mismatch."
+    }
 }
 
 foreach ($required in @(
@@ -68,8 +89,8 @@ if (-not $publishCommands[0].Value.Contains('--latest') -or $publishCommands[0].
 if (-not $releaseNotesGenerator.Contains(
         'Installations from v0.7.0 through v0.7.9 require one manual installation of v0.7.11',
         [StringComparison]::Ordinal) -or
-    -not $readme.Contains(
-        'Installations from v0.7.0 through v0.7.9 require one manual installation of the complete v0.7.11 ZIP',
+    -not $privateUpdates.Contains(
+        'manual download of the complete v0.7.11 ZIP',
         [StringComparison]::Ordinal) -or
     -not $privateUpdates.Contains(
         'Versions v0.7.0 through v0.7.9 cannot safely complete this bridge update',
@@ -99,5 +120,5 @@ foreach ($staleInstruction in @(
     }
 }
 
-Write-Host 'PASS version identity policy: v0.9.21 uses the exact stable identity, both titles equal the tag and the v0.7.11 manual bridge is preserved.'
+Write-Host "PASS version identity policy: $applicationVersion matches $fileVersion, both titles equal the tag and the private bridge is documented."
 $global:LASTEXITCODE = 0

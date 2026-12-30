@@ -20,7 +20,7 @@ foreach ($required in @(
     'fetch-depth: 0',
     'persist-credentials: false',
     './tools/fetch-package-dependencies.ps1',
-    'actions/cache@5a3ec84eff668545956fd18022155c47e93e2684',
+    'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9',
     './tools/build-gns-ice.ps1 -BootstrapSource -VcpkgCommit $env:FPVCT_VCPKG_COMMIT',
     'Build and verify the exact unpublished release package',
     'Package preflight tag collision:',
