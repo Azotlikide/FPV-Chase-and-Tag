@@ -23,6 +23,8 @@ This is not a claim that two builds made by different compiler images are byte-i
 
 On 30 December 2026 the project kept the .NET 10 container pair and deferred the Node 26 type definitions while the Worker CI uses Node 22. The Actions refresh includes the cache revision checked in both package workflows. The Worker update changes development dependencies only.
 
+Miniflare 5.20261217.1 requests a nested `ws` 8.23.1 affected by [GHSA-rx28-c24h-x234](https://github.com/advisories/GHSA-rx28-c24h-x234) and [GHSA-w7p6-25gg-jppr](https://github.com/advisories/GHSA-w7p6-25gg-jppr). The [Worker manifest](../deploy/cloudflare-signaling/package.json) makes Miniflare share the reviewed direct dependency, 8.23.4. Remove this override when the upstream pin is patched. Verify the resulting tree with `npm ci --ignore-scripts`, `npm ls ws --all`, the audit and signaling checks. The deployed Worker uses Cloudflare's WebSocket API.
+
 Keep GameNetworkingSockets.Net and its Certificates companion at 0.3.1 for this candidate. NuGet lists MIT for both packages in 0.3.1 and 0.3.3, but their source commits differ. The proposed [0.3.3 update](https://github.com/Azotlikide/FPV-Chase-and-Tag/pull/7) omitted the network harness lock and reviewed package inventory. A coordinated upgrade must account for both locks, the native build, callback layout, version reporting, notices and [package hashes](legal/release-inventory.json). Leave automated security updates enabled.
 
 ### Automated checks
