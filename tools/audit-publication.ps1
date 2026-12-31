@@ -130,7 +130,6 @@ function Add-Finding {
 }
 
 $internalExactPaths = @(
-    'AGENTS.md',
     'CONTEXTE_COMPLET_DU_PROJET.md',
     'PROMPT_CODEX_UNCRASHED_FPV_CHASE_AND_TAG_FR.md',
     'PROMPT_CODEX_UNCRASHED_FPV_CHASE_AND_TAG_FR.txt',
@@ -219,6 +218,16 @@ foreach ($relativePath in $files) {
     catch {
         Add-Finding -Code 'UNREADABLE_FILE' -Path $normalizedPath -Message 'The candidate could not be decoded for secret scanning.'
         continue
+    }
+
+    # Only the reviewed public build instructions may use this name.
+    # Check the same content as the secret scan, including staged blobs.
+    if ($fileName -ieq 'AGENTS.md') {
+        $guideBytes = [Text.Encoding]::UTF8.GetBytes($content.Replace("`r`n", "`n"))
+        $digest = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($guideBytes))
+        if ($normalizedPath -cne 'AGENTS.md' -or $digest -cne '4C883A0A04D5913566F398532EED4ABC4C9A1293DE5F18B72150662EFB68B98D') {
+            Add-Finding -Code 'INTERNAL_FILE' -Path $normalizedPath -Message 'Only the reviewed public contributor guide may be published.'
+        }
     }
 
     $checks = @(

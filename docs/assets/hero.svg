@@ -32,7 +32,7 @@
     </style>
   <filter id="evader-pill-icon-color" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feFlood flood-color="#1288f7" result="roleColor"/><feComposite in="roleColor" in2="SourceAlpha" operator="in"/></filter><filter id="hunter-pill-icon-color" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feFlood flood-color="#ff506c" result="roleColor"/><feComposite in="roleColor" in2="SourceAlpha" operator="in"/></filter></defs>
 
-  <rect width="1600" height="500" rx="34" fill="url(#bg)"/>
+  <rect width="1600" height="500" fill="url(#bg)"/>
   <circle cx="1240" cy="185" r="320" fill="url(#blueGlow)"/>
   <circle cx="1510" cy="430" r="280" fill="url(#redGlow)"/>
   <path d="M0 408 C310 340 520 520 835 437 C1110 365 1310 390 1600 310 L1600 500 L0 500Z" fill="#0c1119" opacity=".62"/>

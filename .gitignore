@@ -61,7 +61,6 @@ FPVChaseAndTag-client-*.json
 Thumbs.db
 
 # Private project history and local working documents are deliberately not public.
-/AGENTS.md
 /CONTEXTE_COMPLET_DU_PROJET.md
 /PROMPT_CODEX_UNCRASHED_FPV_CHASE_AND_TAG_FR.md
 /PROMPT_CODEX_UNCRASHED_FPV_CHASE_AND_TAG_FR.txt

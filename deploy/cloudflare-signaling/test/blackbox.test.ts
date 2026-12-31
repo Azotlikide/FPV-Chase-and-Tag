@@ -112,7 +112,8 @@ describe("Cloudflare signaling black-box compatibility", () => {
     const first = nextMessage(client);
     host.send(signal(clientIdentity, 7));
     await first;
-    await Promise.all([close(host), close(client)]);
+    const codes = await Promise.all([close(host), close(client)]);
+    expect(codes).toEqual([1000, 1000]);
 
     host = await connect(room, hostIdentity);
     client = await connect(room, clientIdentity);
@@ -274,18 +275,18 @@ function waitForMessage(
   });
 }
 
-function close(socket: WebSocket): Promise<void> {
+function close(socket: WebSocket): Promise<number> {
   if (socket.readyState === WebSocket.CLOSED) {
-    return Promise.resolve();
+    return Promise.resolve(1006);
   }
   return new Promise((resolve) => {
     const timeout = setTimeout(() => {
       socket.terminate();
-      resolve();
+      resolve(1006);
     }, 2_000);
-    socket.once("close", () => {
+    socket.once("close", (code) => {
       clearTimeout(timeout);
-      resolve();
+      resolve(code);
     });
     socket.close(1000, "done");
   });

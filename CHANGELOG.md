@@ -6,10 +6,14 @@ All notable product changes are recorded here. Releases use `vMAJOR.MINOR.PATCH`
 
 ### Changed
 
+- Follow a chase from the first turn to the tag in the illustrated guide, available in eleven languages. Source builds now have a dedicated guide for AI assistants.
+
 - Use the visual tour to compare Classic and Infection, read the HUD and find the rematch controls. The player guide now covers Windows compatibility and uninstalling the companion.
 - Keep manual download checks in the help section. The portable app still starts from a single extracted ZIP.
 
 ### Fixed
+
+- Align names, times and roles in the flight HUD. All pilots now use the same name weight, with a colored outline on your leaderboard row.
 
 - Preserve a saved Steam profile sharing choice when upgrading from older settings. If existing settings are incomplete or unreadable, sharing stays off. New profiles still start with sharing on.
 

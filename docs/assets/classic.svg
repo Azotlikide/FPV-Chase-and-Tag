@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1260 290" width="1260" height="290" role="img" aria-labelledby="title desc" font-family="Segoe UI, Arial, sans-serif">
+<title id="title">Classic · A → B → A</title>
+<desc id="desc">The red Hunter A pursues the blue Evader B. A reaches the capture radius. A escapes in blue and B now gives chase in red.</desc>
+<defs>
+  <g id="quad"><path d="M 6.166590541 -11.467648406 A 12.365922372 12.365922372 0 1 1 11.467648406 -6.166590541 L 15.992353495 -11.198332535 A 6.062913653 6.062913653 0 1 0 11.198332535 -15.992353495 Z" transform="rotate(0)"/>
+
+<path d="M 6.166590541 -11.467648406 A 12.365922372 12.365922372 0 1 1 11.467648406 -6.166590541 L 15.992353495 -11.198332535 A 6.062913653 6.062913653 0 1 0 11.198332535 -15.992353495 Z" transform="rotate(90)"/>
+
+<path d="M 6.166590541 -11.467648406 A 12.365922372 12.365922372 0 1 1 11.467648406 -6.166590541 L 15.992353495 -11.198332535 A 6.062913653 6.062913653 0 1 0 11.198332535 -15.992353495 Z" transform="rotate(180)"/>
+
+<path d="M 6.166590541 -11.467648406 A 12.365922372 12.365922372 0 1 1 11.467648406 -6.166590541 L 15.992353495 -11.198332535 A 6.062913653 6.062913653 0 1 0 11.198332535 -15.992353495 Z" transform="rotate(270)"/>
+
+<path d="M 0 -8.027897253 L 3.162928761 -8.027897253 C 4.112199496 -8.027897253 9.009911421 -11.645422296 10.788398594 -13.423909469 A 1.863587612 1.01611604 45 0 1 13.423909469 -10.788398594 C 11.645422296 -9.009911421 8.027897253 -4.112199496 8.027897253 -3.162928761 L 8.027897253 0 L 8.027897253 3.162928761 C 8.027897253 4.112199496 11.645422296 9.009911421 13.423909469 10.788398594 A 1.863587612 1.01611604 135 0 1 10.788398594 13.423909469 C 9.009911421 11.645422296 4.112199496 8.027897253 3.162928761 8.027897253 L 0 8.027897253 L -3.162928761 8.027897253 C -4.112199496 8.027897253 -9.009911421 11.645422296 -10.788398594 13.423909469 A 1.863587612 1.01611604 225 0 1 -13.423909469 10.788398594 C -11.645422296 9.009911421 -8.027897253 4.112199496 -8.027897253 3.162928761 L -8.027897253 0 L -8.027897253 -3.162928761 C -8.027897253 -4.112199496 -11.645422296 -9.009911421 -13.423909469 -10.788398594 A 1.863587612 1.01611604 315 0 1 -10.788398594 -13.423909469 C -9.009911421 -11.645422296 -4.112199496 -8.027897253 -3.162928761 -8.027897253 L 0 -8.027897253 Z"/></g>
+  <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M0 30V0H30" fill="none" stroke="#243346" stroke-width="1" opacity=".55"/></pattern>
+  <radialGradient id="tag"><stop stop-color="#ffe7a3" stop-opacity=".24"/><stop offset="1" stop-color="#ffbc46" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1260" height="290" fill="#0c131f"/>
+<rect width="1260" height="290" fill="url(#grid)"/>
+<path d="M420 0V290M840 0V290" stroke="#344457" stroke-width="2" stroke-dasharray="4 6"/>
+<g transform="translate(25 23)"><rect width="57" height="34" rx="8" fill="#1b2a3d"/><text x="28" y="24" fill="#dae5f2" text-anchor="middle" font-weight="bold" font-size="21">01</text></g>
+<g transform="translate(445 23)"><rect width="57" height="34" rx="8" fill="#1b2a3d"/><text x="28" y="24" fill="#dae5f2" text-anchor="middle" font-weight="bold" font-size="21">02</text></g>
+<g transform="translate(865 23)"><rect width="57" height="34" rx="8" fill="#1b2a3d"/><text x="28" y="24" fill="#dae5f2" text-anchor="middle" font-weight="bold" font-size="21">03</text></g>
+<circle cx="420" cy="145" r="20" fill="#1b2a3d"/><path d="M416 137l8 8-8 8" fill="none" stroke="#ccdaed" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="840" cy="145" r="20" fill="#1b2a3d"/><path d="M836 137l8 8-8 8" fill="none" stroke="#ccdaed" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22 236 Q120 244 198 147 T373 84" fill="none" stroke="#37afff" opacity=".1" stroke-width="13"/><path d="M22 236 Q120 244 198 147 T373 84" fill="none" stroke="#37afff" stroke-width="4" stroke-linecap="round"/>
+<path d="M21 185 C106 220 125 160 213 114" fill="none" stroke="#ff5875" opacity=".1" stroke-width="13"/><path d="M21 185 C106 220 125 160 213 114" fill="none" stroke="#ff5875" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 11"/>
+<path transform="translate(374 84) rotate(16)" d="M-10 -9L9 0 -10 9 -6 0Z" fill="#37afff"/><path transform="translate(216 112) rotate(-29)" d="M-10 -9L9 0 -10 9 -6 0Z" fill="#ff5875"/>
+<g transform="translate(119 179)">
+  <circle r="43" fill="#ff5875" opacity=".08"/>
+  <circle r="36" fill="#0d1622" stroke="#ff5875" stroke-width="2"/>
+  <use xlink:href="#quad" fill="#ff5875" transform="rotate(-23) scale(.76)"/>
+  <text x="0" y="68" fill="#ff5875" font-size="26" font-weight="bold" text-anchor="middle">A</text>
+</g><g transform="translate(291 80)">
+  <circle r="43" fill="#37afff" opacity=".08"/>
+  <circle r="36" fill="#0d1622" stroke="#37afff" stroke-width="2"/>
+  <use xlink:href="#quad" fill="#37afff" transform="rotate(9) scale(.76)"/>
+  <text x="0" y="67" fill="#37afff" font-size="26" font-weight="bold" text-anchor="middle">B</text>
+</g>
+<circle cx="630" cy="150" r="135" fill="url(#tag)"/>
+<circle cx="630" cy="150" r="119" fill="none" stroke="#ffcf72" stroke-width="2.5" stroke-dasharray="6 7"/>
+<path d="M464 215 Q521 218 582 169" fill="none" stroke="#ff5875" opacity=".1" stroke-width="13"/><path d="M464 215 Q521 218 582 169" fill="none" stroke="#ff5875" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 11"/><path d="M492 66 Q585 87 677 129" fill="none" stroke="#37afff" opacity=".1" stroke-width="13"/><path d="M492 66 Q585 87 677 129" fill="none" stroke="#37afff" stroke-width="4" stroke-linecap="round"/>
+<g transform="translate(587 169)">
+  <circle r="43" fill="#ff5875" opacity=".08"/>
+  <circle r="36" fill="#0d1622" stroke="#ff5875" stroke-width="2"/>
+  <use xlink:href="#quad" fill="#ff5875" transform="rotate(-25) scale(.76)"/>
+  <text x="0" y="59" fill="#ff5875" font-size="26" font-weight="bold" text-anchor="middle">A</text>
+</g><g transform="translate(673 131)">
+  <circle r="43" fill="#37afff" opacity=".08"/>
+  <circle r="36" fill="#0d1622" stroke="#37afff" stroke-width="2"/>
+  <use xlink:href="#quad" fill="#37afff" transform="rotate(19) scale(.76)"/>
+  <text x="0" y="-41" fill="#37afff" font-size="26" font-weight="bold" text-anchor="middle">B</text>
+</g>
+<path d="M630 135L633 146 642 150 633 153 630 165 627 153 618 150 627 146Z" fill="#ffe7a3"/>
+<path d="M884 194 Q974 257 1090 127 Q1151 59 1223 76" fill="none" stroke="#37afff" opacity=".1" stroke-width="13"/><path d="M884 194 Q974 257 1090 127 Q1151 59 1223 76" fill="none" stroke="#37afff" stroke-width="4" stroke-linecap="round"/>
+<path d="M884 132 Q935 235 1088 171" fill="none" stroke="#ff5875" opacity=".1" stroke-width="13"/><path d="M884 132 Q935 235 1088 171" fill="none" stroke="#ff5875" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 11"/>
+<path transform="translate(1224 76) rotate(15)" d="M-10 -9L9 0 -10 9 -6 0Z" fill="#37afff"/><path transform="translate(1089 171) rotate(-21)" d="M-10 -9L9 0 -10 9 -6 0Z" fill="#ff5875"/>
+<g transform="translate(989 189)">
+  <circle r="43" fill="#ff5875" opacity=".08"/>
+  <circle r="36" fill="#0d1622" stroke="#ff5875" stroke-width="2"/>
+  <use xlink:href="#quad" fill="#ff5875" transform="rotate(7) scale(.76)"/>
+  <text x="0" y="66" fill="#ff5875" font-size="26" font-weight="bold" text-anchor="middle">B</text>
+</g><g transform="translate(1143 86)">
+  <circle r="43" fill="#37afff" opacity=".08"/>
+  <circle r="36" fill="#0d1622" stroke="#37afff" stroke-width="2"/>
+  <use xlink:href="#quad" fill="#37afff" transform="rotate(-24) scale(.76)"/>
+  <text x="0" y="67" fill="#37afff" font-size="26" font-weight="bold" text-anchor="middle">A</text>
+</g>
+</svg>

@@ -60,13 +60,32 @@ foreach ($fragment in @(
     'free public distribution of the companion for private play among friends',
     'without warranty to the extent permitted by law',
     'A real Uncrashed multiplayer-lobby match has not yet been recorded',
-    '## What you get'
+    '## How a chase works'
 )) {
     if ($readme.IndexOf($fragment, [StringComparison]::Ordinal) -lt 0) {
         throw "README licensing or validation disclosure is missing: $fragment"
     }
 }
 
+$languages = @('de', 'es', 'fr', 'it', 'ja', 'ko', 'pt-BR', 'ru', 'uk', 'zh-CN')
+$guides = @('README.md') + @($languages | ForEach-Object { "docs/i18n/README.$_.md" })
+foreach ($page in $guides) {
+    $guide = Get-Content -LiteralPath (Join-Path $root $page) -Raw
+    $menu = [regex]::Match($guide, '(?s)<p align="center">(.*?)</p>').Groups[1].Value
+    $others = @($guides | Where-Object { $_ -ne $page })
+    foreach ($other in $others) {
+        $target = [IO.Path]::GetRelativePath((Split-Path (Join-Path $root $page)), (Join-Path $root $other)).Replace('\', '/')
+        if (!$menu.Contains('href="' + $target + '"')) { throw "Missing language link in $page to $other." }
+    }
+    foreach ($item in 'classic.svg', 'Classic', 'Infection', 'Easy Hunter', '26145167', 'GPL-3.0-only',
+        'win-x64.zip', 'FPVChaseAndTag.exe', 'https://github.com/Azotlikide/FPV-Chase-and-Tag/releases') {
+        if (!$guide.Contains($item)) { throw "Missing player guide item in $page ($item)." }
+    }
+    if ($guide -match 'Source preview|hud-leaderboard\.png|hud-players\.png' -or
+        [regex]::Matches($guide, '(?m)^\d+\. ').Count -ne 3 -or [regex]::Matches($guide, '<summary>').Count -ne 7) {
+        throw "Recheck the chase, launch help and six FAQ entries in $page."
+    }
+}
 $scope = '0008-real-two-player-integration-boundary.md#distribution-and-play'
 foreach ($relative in @(
     'README.md', 'docs/README.md', 'docs/feasibility.md', 'docs/release-readiness.md',
@@ -151,9 +170,9 @@ if ($svg.DocumentElement.LocalName -ne 'svg' -or
 }
 
 $presentation = @{
-    'hero.svg' = 'E32BB652D4732CA9F5E50E3A290E88BDDFD0F7B5B01FE5731BB02463091812B2'
-    'social-preview.png' = 'DC608EB3A3F670FD42429885FDB0AEA9AABC017DD0720AF66CA3036D9B463D4A'
-    'social-preview.provenance.json' = '1DDDFC96A0B4D67C9B617FC1094E5607750B576C5C311568DCF2E83AE65FFF54'
+    'hero.svg' = 'D7D82CB99091CE6056FF31D45F93AF938453B2AECC4F08488C4376D66AAA545A'
+    'social-preview.png' = '84D238F6417AF09B43372C181045DEACD676F99D5DE1838BD7AD309DC53AB606'
+    'social-preview.provenance.json' = '5C8C7504E97B1BFD81C0639849BBD789D3988AF69A9ACC415B789B82CCA85D3D'
 }
 foreach ($file in $presentation.Keys) {
     if ((Get-FileHash -LiteralPath (Join-Path $root "docs/assets/$file")).Hash -cne $presentation[$file]) {

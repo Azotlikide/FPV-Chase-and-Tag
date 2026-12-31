@@ -4,7 +4,7 @@ This unofficial community project offers best-effort support for the companion. 
 
 ## First launch
 
-The Windows app is not available yet. When it ships, use the Windows ZIP in Releases. GitHub’s **Source code** archives contain only the source files.
+Look for `FPVChaseAndTag-<version>-win-x64.zip` under **Assets**. If only **Source code** is listed, that archive is for [building the project](CONTRIBUTING.md#build-from-source).
 
 1. Download the **Windows x64 ZIP** from [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases).
 2. Right-click the ZIP and choose **Extract All**.
@@ -13,11 +13,11 @@ The Windows app is not available yet. When it ships, use the Windows ZIP in Rele
 Keep the extracted files together. The app includes .NET. This portable build is unsigned, so Windows may show a SmartScreen warning. If you’re unsure where the file came from, stop before opening it.
 
 <details>
-<summary>Optional download checks</summary>
+<summary>Windows blocked the ZIP or you want to verify it</summary>
 
 To check the ZIP before opening it, download `SHA256SUMS.txt` from the same release. In PowerShell, open the download folder and run `Get-FileHash -Algorithm SHA256 -LiteralPath '.\FPVChaseAndTag-X.Y.Z-win-x64.zip'` using the actual ZIP filename. Compare the full hash with the entry for that file. If the values differ, do not run the app. A match verifies the file against the published checksum but cannot identify its publisher.
 
-For a verified ZIP you trust, Windows may offer **Unblock** under **Properties**. This is optional. Keep Windows protections enabled.
+Only if you trust the source and have verified the ZIP, right-click the ZIP before extraction and choose **Properties → General → Unblock → Apply**. Skip this if the checkbox is absent. If you already extracted the files, extract them again into a fresh folder. Keep Windows protections enabled. [Microsoft guidance](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/unblock-file)
 
 </details>
 

@@ -1,6 +1,10 @@
 # UNCRASHED-FPV-Chase-and-Tag
 
 <p align="center">
+  <strong>English</strong> · <a href="docs/i18n/README.fr.md">Français</a> · <a href="docs/i18n/README.de.md">Deutsch</a> · <a href="docs/i18n/README.zh-CN.md">简体中文</a> · <a href="docs/i18n/README.ja.md">日本語</a> · <a href="docs/i18n/README.it.md">Italiano</a> · <a href="docs/i18n/README.ko.md">한국어</a> · <a href="docs/i18n/README.pt-BR.md">Português (Brasil)</a> · <a href="docs/i18n/README.es.md">Español</a> · <a href="docs/i18n/README.ru.md">Русский</a> · <a href="docs/i18n/README.uk.md">Українська</a>
+</p>
+
+<p align="center">
   <img src="docs/assets/hero.svg" alt="FPV Chase & Tag — private chase-and-tag companion for Uncrashed" width="100%">
 </p>
 
@@ -11,47 +15,56 @@
 </p>
 
 <p align="center">
-  <strong>How long can you stay ahead of the Hunter?</strong><br>
-  FPV Chase &amp; Tag adds chase games, live scores and a customizable HUD to Uncrashed on Windows.
+  <strong>One pilot hunts. Everyone else races the clock.</strong><br>
+  FPV Chase &amp; Tag brings playground tag to Uncrashed, with a live HUD and scores for 2–8 pilots.
 </p>
 
 <p align="center">
-  <a href="docs/tour.md"><strong>See the HUD and results</strong></a> &nbsp; · &nbsp;
-  <a href="#get-started">Get started</a> &nbsp; · &nbsp;
-  <a href="#compatibility">Compatibility</a> &nbsp; · &nbsp;
-  <a href="#faq">FAQ</a> &nbsp; · &nbsp;
+  <a href="#get-started"><strong>Get started</strong></a> ·
+  <a href="https://github.com/Azotlikide/FPV-Chase-and-Tag/releases">Windows releases</a> ·
+  <a href="docs/tour.md">HUD &amp; results</a> ·
+  <a href="#compatibility">Compatibility</a> ·
+  <a href="#faq">FAQ</a> ·
   <a href="docs/roadmap.md">Roadmap</a>
 </p>
 
-> **Source preview** · The Windows ZIP is not available yet. [Build from source](CONTRIBUTING.md#build-from-source) or check [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases) for future downloads. Telemetry is limited to approved solo tests.
+## How a chase works
 
-## What you get
+You’re the blue **Evader**. Every second you stay out of reach counts. The red **Hunter** can cut across your turn and tag you by flying inside the capture radius. No collision needed.
 
-In **Classic**, a catch swaps the Hunter and the Evader. In **Infection**, each pilot you catch joins the hunt. The host can turn on **Easy Hunter** to widen the capture radius during a long chase or when the Hunter falls behind.
+![Classic in three steps. Red A chases blue B, catches B inside the ring and escapes as B takes up the chase.](docs/assets/classic.svg)
 
-| Escape time and standings | Who’s chasing whom |
-| :---: | :---: |
-| ![Local pilot leads by 32 seconds.](docs/assets/screenshots/hud-leaderboard.png) | ![Local pilot is the Evader. Rival pilot is the Hunter.](docs/assets/screenshots/hud-players.png) |
+**01 · Chase** A follows B into a turn. B’s clock is running.<br>
+**02 · Tag** A cuts inside the turn. B keeps the time already earned.<br>
+**03 · Switch** Now B hunts A. A’s clock starts ticking.
 
-These HUD screenshots use fictional pilots. Move the panels, choose a display and hide the elements you don’t need. Uncrashed handles flight and physics.
+| Mode | After a tag | How to win |
+| --- | --- | --- |
+| **Classic** | The two pilots swap roles. | Spend the most time as an Evader across the match. |
+| **Infection** | The caught pilot joins the Hunters. | Accumulate the most survival time over all rounds. |
 
-**[Explore the two modes and the results screen →](docs/tour.md)** &nbsp; · &nbsp; [Arrange the HUD](docs/ui.md#edit-the-hud)
+The host can enable **Easy Hunter** to widen the capture radius in a long chase or when the Hunter trails on score. [Explore the HUD and results](docs/tour.md) · [Arrange your HUD](docs/ui.md#edit-the-hud)
 
 ## Get started
 
-When the Windows release is available, you’ll need one ZIP.
-
-1. Download the **Windows x64 ZIP** from [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases).
+1. Open [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases) and look under **Assets** for the **Windows x64 ZIP** marked `win-x64.zip`.
 2. Right-click the ZIP and choose **Extract All**.
 3. Open the extracted **FPV Chase & Tag** folder and double-click `FPVChaseAndTag.exe`.
 
-The app includes .NET. The ZIP is unsigned, so Windows may show a SmartScreen warning. [First launch help](SUPPORT.md#first-launch)
+The portable app includes .NET. The ZIP is unsigned. [First launch help](SUPPORT.md#first-launch) · [Build from source](CONTRIBUTING.md#build-from-source)
+
+<details>
+<summary>Windows blocked the download?</summary>
+
+Only for a [verified ZIP](SUPPORT.md#first-launch) from a source you trust, right-click the ZIP before extraction and choose **Properties → General → Unblock → Apply**. If there’s no checkbox, skip this step. If the source is uncertain, stop. Keep Windows protections on.
+
+</details>
 
 ## Compatibility
 
 | | Current support |
 | --- | --- |
-| PC | Windows x64 and the Steam edition of Uncrashed. |
+| PC | Windows x64 and the Steam edition of Uncrashed. The app interface is in English. |
 | Telemetry | Solo tests on [build 26145167](docs/decisions/0013-game-build-compatibility-gate.md). The app checks the game executable too. Close Uncrashed before setup. If you see **Game update detected**, stop and [check support](SUPPORT.md#troubleshooting). |
 | Multiplayer | The rules support 2–8 pilots. A real Uncrashed multiplayer-lobby match has not yet been recorded in the [validation evidence](docs/validation.md#open-limitations-before-v1). Keep the module out of multiplayer and public sessions. |
 
@@ -60,7 +73,7 @@ The app includes .NET. The ZIP is unsigned, so Windows may show a SmartScreen wa
 <details>
 <summary><strong>Why is there no EXE in the ZIP I downloaded?</strong></summary>
 
-GitHub’s **Code → Download ZIP** contains source files. The built app will be a separate Windows x64 ZIP under [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases).
+GitHub’s **Code → Download ZIP** contains source files. Look for a Windows x64 ZIP under [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases).
 
 </details>
 
@@ -109,8 +122,7 @@ The participant hosting the room decides captures, role changes and scores. Clou
 
 ## Develop and contribute
 
-[Build and test](CONTRIBUTING.md) · [Documentation](docs/README.md) · [Changelog](CHANGELOG.md) · [Release checklist](docs/release-readiness.md) · [Security reports](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md)
-
+[Build and test](CONTRIBUTING.md) · [Build with AI](docs/ai/README.md) · [Agent instructions](AGENTS.md) · [Documentation](docs/README.md) · [Changelog](CHANGELOG.md) · [Release checklist](docs/release-readiness.md) · [Security reports](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md)
 
 ## License
 

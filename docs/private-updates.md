@@ -1,6 +1,6 @@
 # Earlier beta installations
 
-No public Windows release is available yet. When the first public ZIP appears in [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases), follow the [first launch guide](../SUPPORT.md#first-launch) and extract it into a new folder. Earlier beta installations check a separate channel. Keep any existing installation until you have checked the new one.
+For the Windows ZIP from [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases), follow the [first launch guide](../SUPPORT.md#first-launch) and extract it into a new folder. Earlier beta installations check a separate channel. Keep any existing installation until you have checked the new one.
 
 The rest of this page records the earlier beta process. Public updates require no GitHub sign-in.
 

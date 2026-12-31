@@ -708,6 +708,7 @@ foreach ($case in $waitingDpiCases) {
 $null = Assert-BorderlessDesignMatrix -RenderRoot $previewRoot
 $null = Assert-InfectionSeriesVisualMatrix -RenderRoot $previewRoot
 $null = Assert-HudEditorVisualMatrix -RenderRoot $previewRoot
+Assert-FlightNameAlignment -RenderRoot $previewRoot
 
 $packagedRenders = @(Get-ChildItem -LiteralPath $previewRoot -Filter '*.png' -File | Sort-Object Name)
 $localRenders = @(Get-ChildItem -LiteralPath $localPreviewRoot -Filter '*.png' -File | Sort-Object Name)
