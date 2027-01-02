@@ -23,7 +23,10 @@ and [release rule](release-readiness.md#release-rule).
 
 ## `1.0.0` candidate — 2 January 2027
 
-Package checksum pending the verified release workflow.
+**At build time** · Package checksum pending the verified release workflow.
+
+For the published ZIP, see the [release and asset sizes](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases/tag/v1.0.0) and [SHA256SUMS.txt](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases/download/v1.0.0/SHA256SUMS.txt).
+The [source tag](https://github.com/Azotlikide/FPV-Chase-and-Tag/tree/v1.0.0) identifies the exact build.
 
 I chose to release the portable ZIP with the [Windows component terms](legal/windows-distribution.md).
 I deferred the [physical and two-PC checks](#open-limitations).

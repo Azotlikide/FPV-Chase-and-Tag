@@ -41,7 +41,7 @@ Cada piloto atrapado se une a la caza. Player A atrapa a Player B y **los dos pe
 
 ## Primeros pasos
 
-1. En [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases) → **Assets**, busca el ZIP de Windows x64 cuyo nombre termina en **win-x64.zip**.
+1. **[Descargar el ZIP para Windows x64](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases/download/v1.0.0/FPVChaseAndTag-1.0.0-win-x64.zip)** · [Condiciones de los componentes de Windows](../../packaging/app/WINDOWS-COMPONENTS.txt)
 2. Haz clic derecho en el ZIP y elige **Extraer todo**.
 3. Abre la carpeta extraída **FPV Chase & Tag** y haz doble clic en `FPVChaseAndTag.exe`. La primera vez que abras la aplicación, lee las condiciones de los componentes de Windows.
 

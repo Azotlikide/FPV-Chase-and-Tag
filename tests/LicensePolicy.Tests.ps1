@@ -72,6 +72,9 @@ foreach ($fragment in @(
 $languages = @('de', 'es', 'fr', 'it', 'ja', 'ko', 'pt-BR', 'ru', 'uk', 'zh-CN')
 $guides = @('README.md') + @($languages | ForEach-Object { "docs/i18n/README.$_.md" })
 $scope = '0008-real-two-player-integration-boundary.md#distribution-and-play'
+[xml] $versionProps = Get-Content -LiteralPath (Join-Path $root 'build/Version.props') -Raw
+$version = [string] $versionProps.Project.PropertyGroup.FPVCTApplicationVersion
+$download = "https://github.com/Azotlikide/FPV-Chase-and-Tag/releases/download/v$version/FPVChaseAndTag-$version-win-x64.zip"
 foreach ($page in $guides) {
     $guide = Get-Content -LiteralPath (Join-Path $root $page) -Raw
     $menu = [regex]::Match($guide, '(?s)<p align="center">(.*?)</p>').Groups[1].Value
@@ -112,6 +115,12 @@ foreach ($page in $guides) {
     $anchor = $start.ToLowerInvariant().Replace(' ', '-')
     if (!$start -or !$guide.Contains('href="#' + $anchor + '"')) {
         throw "The quick start link should lead directly to the three launch steps in $page."
+    }
+    $step = [regex]::Match($guide, '(?m)^1\. [^\r\n]+').Value
+    $prefix = if ($page -eq 'README.md') { '' } else { '../../' }
+    if ($version -notmatch '-' -and
+        (!$step.Contains("]($download)") -or !$step.Contains("](${prefix}packaging/app/WINDOWS-COMPONENTS.txt)"))) {
+        throw "Check the Windows ZIP link and component terms in $page."
     }
     if ($guide -match 'Source preview|classic\.svg|(?:classic|infection)-(?:chase|time)\.svg|hud-leaderboard\.png|hud-players\.png' -or
         [regex]::Matches($guide, '(?m)^\d+\. ').Count -ne 3 -or [regex]::Matches($guide, '<summary>').Count -ne 7) {

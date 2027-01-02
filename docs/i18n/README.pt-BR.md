@@ -41,7 +41,7 @@ Quem é pego também vira caçador. Player A pega Player B e **os dois passam a 
 
 ## Primeiros passos
 
-1. Em [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases) → **Assets**, procure o ZIP para Windows x64 com o nome terminado em **win-x64.zip**.
+1. **[Baixar o ZIP para Windows x64](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases/download/v1.0.0/FPVChaseAndTag-1.0.0-win-x64.zip)** · [Termos dos componentes do Windows](../../packaging/app/WINDOWS-COMPONENTS.txt)
 2. Clique com o botão direito no ZIP e selecione **Extrair Tudo**.
 3. Abra a pasta extraída **FPV Chase & Tag** e clique duas vezes em `FPVChaseAndTag.exe`. Na primeira vez que abrir o aplicativo, leia os termos dos componentes do Windows.
 

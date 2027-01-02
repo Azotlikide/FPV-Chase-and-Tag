@@ -41,7 +41,7 @@ Player A преследует Player B. Как только Player A догон�
 
 ## Быстрый старт
 
-1. В разделе [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases) → **Assets** найдите архив Windows x64 с окончанием **win-x64.zip**.
+1. **[Скачать ZIP для Windows x64](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases/download/v1.0.0/FPVChaseAndTag-1.0.0-win-x64.zip)** · [Условия использования компонентов Windows](../../packaging/app/WINDOWS-COMPONENTS.txt)
 2. Щёлкните ZIP правой кнопкой мыши и выберите **Извлечь всё**.
 3. Откройте распакованную папку **FPV Chase & Tag** и дважды щёлкните `FPVChaseAndTag.exe`. При первом запуске ознакомьтесь с условиями использования компонентов Windows.
 

@@ -48,7 +48,7 @@ The host can enable **Easy Hunter** to widen the capture radius in a long chase 
 
 ## Get started
 
-1. Open [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases) and look under **Assets** for the **Windows x64 ZIP** marked `win-x64.zip`.
+1. **[Download the Windows x64 ZIP](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases/download/v1.0.0/FPVChaseAndTag-1.0.0-win-x64.zip)** · [Windows component terms](packaging/app/WINDOWS-COMPONENTS.txt)
 2. Right-click the ZIP and choose **Extract All**.
 3. Open the extracted **FPV Chase & Tag** folder and double-click `FPVChaseAndTag.exe`. Review the Windows component terms on first launch.
 
