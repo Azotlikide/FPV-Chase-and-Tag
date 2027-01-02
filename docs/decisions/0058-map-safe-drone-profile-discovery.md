@@ -10,7 +10,7 @@ Supersedes: the construction-callback discovery portions of ADR 0053 and ADR
 
 ## Context
 
-The owner reported that starting any solo or multiplayer flight crashed
+I reported that starting any solo or multiplayer flight crashed
 Uncrashed on two different PCs, while changing the selected drone in base,
 solo and multiplayer menus no longer refreshed FPV Chase & Tag. With the game
 closed, the launcher also presented the Blueprint designer value `Rookie` as
@@ -62,6 +62,6 @@ without touching Unreal objects until the destination map is ready.
 Deterministic validation must reject `Rookie` at each boundary, exercise the
 closed, detecting and identified presentation states, prove that both modules
 contain no construction callback, and verify bounded cleanup around map hooks.
-The isolated environment cannot launch Uncrashed, so the owner must still
-retest a physical solo and two-PC multiplayer transition before that result is
-claimed as real-game evidence.
+The isolated environment cannot launch Uncrashed. I still need evidence of a
+physical solo transition and, if separately authorized, a two-PC multiplayer
+transition before I can report those results.

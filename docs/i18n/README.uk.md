@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="../assets/hero.svg" alt="FPV Chase &amp; Tag" width="100%">
+  <img src="../assets/hero.svg" alt="FPV Chase &amp; Tag · Uncrashed: FPV Drone Simulator" width="100%">
 </p>
 
 <p align="center">
@@ -14,7 +14,10 @@
   <a href="../../LICENSE"><img alt="GPL-3.0 license" src="https://img.shields.io/badge/license-GPL--3.0-2EA44F"></a>
 </p>
 
-<p align="center"><strong>Один пілот наздоганяє, решта виграють час. Квач для 2–8 пілотів в Uncrashed із налаштовуваним HUD.</strong></p>
+<p align="center">
+  <strong>Один пілот наздоганяє, решта намагаються протриматися якнайдовше.</strong><br>
+  FPV Chase &amp; Tag для <em>Uncrashed: FPV Drone Simulator</em> · 2–8 пілотів · Налаштовуваний HUD
+</p>
 
 <p align="center"><a href="#швидкий-старт"><strong>Швидкий старт</strong></a> · <a href="https://github.com/Azotlikide/FPV-Chase-and-Tag/releases">Версії для Windows</a> · <a href="../tour.md">HUD і результати</a> · <a href="../roadmap.md">Плани</a> · <a href="../../SUPPORT.md">Допомога</a></p>
 
@@ -114,6 +117,8 @@ Cloudflare допомагає встановити зв’язок. Учасни
 
 ## Ліцензія
 
-Незалежний неофіційний проєкт спільноти. За словами власника, дозволено безкоштовне розповсюдження застосунку для приватної гри з друзями. Без монетизації та без гарантій у межах, дозволених законом. Сторонні компоненти зберігають власні ліцензії.
+Я створив FPV Chase & Tag, щоб грати з друзями у квача в Uncrashed. Я [безкоштовно поширюю застосунок](../decisions/0008-real-two-player-integration-boundary.md#distribution-and-play) для приватних ігор і не заробляю на ньому.
 
-[GPL-3.0-only](../../LICENSE) · [Third-party notices](../../THIRD_PARTY_NOTICES.md) · [ADR 0008](../decisions/0008-real-two-player-integration-boundary.md#distribution-and-play)
+FPV Chase & Tag — незалежний неофіційний проєкт. Сторонні компоненти мають власні ліцензії. Застосунок надається без гарантій у межах, дозволених законом.
+
+[GPL-3.0-only](../../LICENSE) · [Ліцензії та повідомлення третіх сторін](../../THIRD_PARTY_NOTICES.md)

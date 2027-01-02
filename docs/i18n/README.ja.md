@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="../assets/hero.svg" alt="FPV Chase &amp; Tag" width="100%">
+  <img src="../assets/hero.svg" alt="FPV Chase &amp; Tag · Uncrashed: FPV Drone Simulator" width="100%">
 </p>
 
 <p align="center">
@@ -14,7 +14,10 @@
   <a href="../../LICENSE"><img alt="GPL-3.0 license" src="https://img.shields.io/badge/license-GPL--3.0-2EA44F"></a>
 </p>
 
-<p align="center"><strong>追うのはひとり。逃げる側は時間との勝負。Uncrashed で 2〜8 人の鬼ごっこを楽しむためのカスタム HUD 付きアプリです。</strong></p>
+<p align="center">
+  <strong>鬼はひとり。ほかのパイロットはできるだけ長く逃げ切ろう。</strong><br>
+  FPV Chase &amp; Tag （<em>Uncrashed: FPV Drone Simulator</em> 向け） · 2〜8 人 · HUD をカスタマイズ可能
+</p>
 
 <p align="center"><a href="#始め方"><strong>始め方</strong></a> · <a href="https://github.com/Azotlikide/FPV-Chase-and-Tag/releases">Windows 版</a> · <a href="../tour.md">HUD と結果</a> · <a href="../roadmap.md">ロードマップ</a> · <a href="../../SUPPORT.md">ヘルプ</a></p>
 
@@ -40,7 +43,7 @@ Player A が Player B を追います。捕まえると、**今度は Player B �
 
 1. [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases) の **Assets** で、末尾が **win-x64.zip** の Windows x64 用ファイルを探します。
 2. ZIP を右クリックし、**すべて展開** を選びます。
-3. 展開した **FPV Chase & Tag** フォルダーを開き、`FPVChaseAndTag.exe` をダブルクリックします。 初回起動時に Windows コンポーネントの使用条件をご確認ください。
+3. 展開した **FPV Chase & Tag** フォルダーを開き、`FPVChaseAndTag.exe` をダブルクリックします。初回起動時に Windows コンポーネントの使用条件をご確認ください。
 
 .NET は同梱されています。ポータブル版 ZIP は未署名です。 [ヘルプ](../../SUPPORT.md#first-launch)
 
@@ -114,6 +117,8 @@ Cloudflare が接続を仲介し、ゲームデータは参加者間で直接送
 
 ## ライセンス
 
-独立した非公式のコミュニティ製アプリです。管理者によると、友人同士で私的に遊ぶための無料配布が許可されています。収益化は行いません。法令で認められる範囲で無保証です。第三者の素材には各ライセンスが適用されます。
+友だちと Uncrashed で鬼ごっこをしたくて、FPV Chase & Tag を作りました。仲間内で遊べるように[無料で配布](../decisions/0008-real-two-player-integration-boundary.md#distribution-and-play)しており、このプロジェクトから収益は得ていません。
 
-[GPL-3.0-only](../../LICENSE) · [Third-party notices](../../THIRD_PARTY_NOTICES.md) · [ADR 0008](../decisions/0008-real-two-player-integration-boundary.md#distribution-and-play)
+FPV Chase & Tag は独立した非公式プロジェクトです。第三者のコンポーネントにはそれぞれのライセンスが適用されます。法律で認められる範囲で、本アプリは無保証で提供されます。
+
+[GPL-3.0-only](../../LICENSE) · [サードパーティのライセンスと表記](../../THIRD_PARTY_NOTICES.md)

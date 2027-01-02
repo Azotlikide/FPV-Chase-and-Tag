@@ -9,7 +9,7 @@ Supersedes: ADR 0056
 
 ## Context
 
-The owner supplied consecutive live Uncrashed menu screenshots in which the
+In my consecutive screenshots of the Uncrashed menu, the
 visible Current settings card changed between `Air 75 II Racing`, `Air 65 II
 Champion` and `1`, while FPV Chase & Tag continued to display `Rookie` with the
 same fallback thumbnail. Read-only inspection established that the installed
@@ -22,7 +22,7 @@ Uncrashed's UMG text blocks may retain a Blueprint designer value in the raw
 The scanner read that raw property and accepted `Rookie` at the first ancestor
 that also contained an image. It then cached that widget root and scanned it
 before newer visible anchors. Separately, ADR 0056 required an ASCII letter and
-therefore rejected the owner-observed legitimate model name `1`.
+therefore rejected the valid model name `1`.
 
 ## Decision
 

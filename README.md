@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/hero.svg" alt="FPV Chase & Tag — private chase-and-tag companion for Uncrashed" width="100%">
+  <img src="docs/assets/hero.svg" alt="FPV Chase &amp; Tag · Uncrashed: FPV Drone Simulator" width="100%">
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@
 
 <p align="center">
   <strong>One pilot hunts. Everyone else races the clock.</strong><br>
-  FPV Chase &amp; Tag brings playground tag to Uncrashed, with a live HUD and scores for 2–8 pilots.
+  FPV Chase &amp; Tag for <em>Uncrashed: FPV Drone Simulator</em> · 2–8 pilots · Customizable HUD
 </p>
 
 <p align="center">
@@ -128,10 +128,10 @@ The participant hosting the room decides captures, role changes and scores. Clou
 
 ## License
 
-The owner reports the developer's permission for [free public distribution of the companion for private play among friends](docs/decisions/0008-real-two-player-integration-boundary.md#distribution-and-play). The project will not monetize it.
+I built this companion for private games with friends in Uncrashed. I [share it publicly for free](docs/decisions/0008-real-two-player-integration-boundary.md#distribution-and-play) and don’t make money from the project.
 
 Original FPV Chase & Tag code, documentation, and project-created assets are licensed under [GNU GPL v3](LICENSE) (`GPL-3.0-only`). Third-party components and media retain their own licenses and notices in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the [asset provenance register](docs/legal/asset-provenance.md).
 
-FPV Chase & Tag is an unofficial community companion. It is independent of Luminite, Uncrashed, Valve, Steam, Epic Games and Cloudflare.
+FPV Chase & Tag is an unofficial community companion for Uncrashed. It is independent of Luminite, Valve, Steam, Epic Games and Cloudflare.
 
 Use the companion at your own risk. It comes without warranty to the extent permitted by law. See [GPL sections 15–17](LICENSE) for the warranty and liability terms.

@@ -6,7 +6,7 @@ Status: accepted for the 0.9.17 candidate. Physical retest pending.
 
 ## Context
 
-The owner reported that a participant directly ahead appeared at the rear
+I reported that a participant directly ahead appeared at the rear
 edge of the direction bar, and a participant directly behind appeared at
 the center. The current HUD used an actor-yaw offset of minus 90 degrees
 from ADR 0054. A half-turn corrects both reported positions.

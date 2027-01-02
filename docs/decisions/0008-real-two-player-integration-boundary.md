@@ -37,15 +37,16 @@ The private-match invitation wraps the existing temporary certificate-bound assi
 
 ## Distribution and play
 
-The project owner reports that the Uncrashed developer permits **free public
-distribution of the unofficial companion** for **private play among friends**,
-provided the project earns no money from it. The project will offer the
-companion without sales, subscriptions, paid access or other monetization.
+I understand the Uncrashed developer’s permission to cover **free public
+distribution of FPV Chase & Tag** for **private play among friends**. I keep
+the project free and earn no money from it. There are no sales, subscriptions
+or paid features.
 
-The owner first reported this scope on 20 October 2026, reconfirmed private
-play on 29 December and confirmed free public distribution on 30 December.
-This is the owner's account. The project has no independently verified written
-agreement from the studio and claims no endorsement.
+I first recorded my understanding on 20 October 2026. I confirmed the scope
+for private play on 29 December and for free public distribution on
+30 December 2026. This is my account of the permission. I have no independently
+verified written agreement to cite. This project is unofficial and independent
+of the studio.
 
 - The distribution decision covers the companion. It confers no rights to
   redistribute Uncrashed files, game artwork or other third-party materials.

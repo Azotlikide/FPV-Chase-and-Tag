@@ -42,7 +42,7 @@ could keep the pre-restart drone indefinitely.
 
 ## Validation
 
-The owner confirmed immediate selected-drone display and switching in the
+I confirmed immediate selected-drone display and switching in the
 v0.9.14 solo candidate. The installed 0.8.8 module matched the approved
 payload, and the saved IPC frame carried `DroneIdentityKnown` and a nonzero
 profile generation. The crop has separate evidence using game-rendered files.

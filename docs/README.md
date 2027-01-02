@@ -4,7 +4,7 @@ FPV Chase & Tag is an unofficial Windows x64 companion for Uncrashed: FPV Drone 
 Start with the task you want to complete. The [project overview](../README.md) introduces the app and the [changelog](../CHANGELOG.md) lists changes by version.
 
 > [!WARNING]
-> The owner reports permission for [free public distribution of the companion for private play among friends](decisions/0008-real-two-player-integration-boundary.md#distribution-and-play). The current procedure covers consented **private solo telemetry tests** on an audited build. Keep the module out of public and multiplayer sessions. Compatibility with shared Uncrashed lobbies remains unverified.
+> Use the telemetry module only for approved **solo tests** on the audited Uncrashed build. Keep it out of public and multiplayer sessions. [What I can share and what I’ve tested](decisions/0008-real-two-player-integration-boundary.md#distribution-and-play).
 
 ## For players
 

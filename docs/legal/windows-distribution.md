@@ -14,7 +14,7 @@ The [Windows binary license map](https://github.com/dotnet/core/blob/main/licens
 
 ## What the distributor needs to record
 
-For 0.9.22 the owner authorized a [limited GPLv3 section 7 permission](../../COPYRIGHT.md#additional-permission-for-the-windows-build) for the original code. The self-contained app displays [component terms](../../packaging/app/WINDOWS-COMPONENTS.txt) before opening the main window. The same text is available beside the notices in the ZIP. A changed text triggers a fresh decision. The [first-launch dialog](../ui-elements/windows-components/technical.md) records only a local choice. Neither the permission nor the dialog resolves the distributor’s indemnity obligations or establishes legal sufficiency.
+For 0.9.22 I authorized a [limited GPLv3 section 7 permission](../../COPYRIGHT.md#additional-permission-for-the-windows-build) for the original code. The self-contained app displays [component terms](../../packaging/app/WINDOWS-COMPONENTS.txt) before opening the main window. The same text is available beside the notices in the ZIP. A changed text triggers a fresh decision. The [first-launch dialog](../ui-elements/windows-components/technical.md) records only a local choice. Neither the permission nor the dialog resolves the distributor’s indemnity obligations or establishes legal sufficiency.
 
 Keep the decision with the private release evidence. Do not enter personal or legal correspondence in a public issue.
 

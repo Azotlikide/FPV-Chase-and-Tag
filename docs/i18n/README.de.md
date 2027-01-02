@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="../assets/hero.svg" alt="FPV Chase &amp; Tag" width="100%">
+  <img src="../assets/hero.svg" alt="FPV Chase &amp; Tag · Uncrashed: FPV Drone Simulator" width="100%">
 </p>
 
 <p align="center">
@@ -14,7 +14,10 @@
   <a href="../../LICENSE"><img alt="GPL-3.0 license" src="https://img.shields.io/badge/license-GPL--3.0-2EA44F"></a>
 </p>
 
-<p align="center"><strong>Einer jagt, die anderen fliegen gegen die Uhr. Für 2–8 Piloten in Uncrashed mit anpassbarem HUD.</strong></p>
+<p align="center">
+  <strong>Einer jagt, die anderen fliegen gegen die Uhr.</strong><br>
+  FPV Chase &amp; Tag für <em>Uncrashed: FPV Drone Simulator</em> · 2–8 Piloten · Anpassbares HUD
+</p>
 
 <p align="center"><a href="#erste-schritte"><strong>Erste Schritte</strong></a> · <a href="https://github.com/Azotlikide/FPV-Chase-and-Tag/releases">Windows-Versionen</a> · <a href="../tour.md">HUD und Ergebnisse</a> · <a href="../roadmap.md">Roadmap</a> · <a href="../../SUPPORT.md">Hilfe</a></p>
 
@@ -84,7 +87,7 @@ Kein zusätzliches Konto. Neue Profile teilen Steam-Namen und Avatar. Deaktivier
 <details>
 <summary><strong>Kann jemand meine Einladung benutzen?</strong></summary>
 
-Ja. Teile jeden Code privat mit einer vertrauten Person. Bei Weitergabe erstelle einen neuen Raum mit neuen Einladungen. [↗](../../SECURITY.md#if-a-secret-was-exposed)
+Ja. Teile jeden Code privat mit einer vertrauten Person. Falls der Code in falsche Hände gerät, erstelle einen neuen Raum und verschicke neue Einladungen. [↗](../../SECURITY.md#if-a-secret-was-exposed)
 
 </details>
 
@@ -114,6 +117,8 @@ Cloudflare vermittelt den Kontakt. Die Piloten tauschen Spieldaten direkt aus. D
 
 ## Lizenz
 
-Unabhängiges, inoffizielles Community-Projekt. Laut Projektleitung ist die kostenlose Verteilung für privates Spielen unter Freunden erlaubt. Keine Monetarisierung. Ohne Gewähr im gesetzlich zulässigen Umfang. Fremdkomponenten behalten ihre Lizenzen.
+Ich habe FPV Chase & Tag entwickelt, um mit Freunden in Uncrashed Fangen zu spielen. Ich [stelle die App für private Runden kostenlos zur Verfügung](../decisions/0008-real-two-player-integration-boundary.md#distribution-and-play) und verdiene damit kein Geld.
 
-[GPL-3.0-only](../../LICENSE) · [Third-party notices](../../THIRD_PARTY_NOTICES.md) · [ADR 0008](../decisions/0008-real-two-player-integration-boundary.md#distribution-and-play)
+FPV Chase & Tag ist ein unabhängiges, inoffizielles Projekt. Für Komponenten von Drittanbietern gelten deren eigene Lizenzen. Die App wird ohne Gewähr bereitgestellt, soweit gesetzlich zulässig.
+
+[GPL-3.0-only](../../LICENSE) · [Lizenzhinweise zu Drittanbietern](../../THIRD_PARTY_NOTICES.md)

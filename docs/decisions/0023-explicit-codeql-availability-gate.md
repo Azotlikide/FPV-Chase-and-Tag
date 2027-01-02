@@ -11,7 +11,7 @@ Ignoring the upload error would have misreported that private run. The workflow 
 
 ## Decision
 
-The analysis job runs when `github.event.repository.visibility` is `public`. For a private repository that actually has GHAS, the owner may create the repository variable `CODEQL_PRIVATE_GHAS_ENABLED` with the exact value `true`. This variable is an explicit availability declaration; it does not enable, purchase, or configure GitHub Advanced Security.
+The analysis job runs when `github.event.repository.visibility` is `public`. For a private repository that actually has GHAS, a repository administrator may create the repository variable `CODEQL_PRIVATE_GHAS_ENABLED` with the exact value `true`. This variable is an explicit availability declaration; it does not enable, purchase, or configure GitHub Advanced Security.
 
 When the repository is private and the variable is not `true`, a separate job named `SKIP - CodeQL unavailable without GHAS` runs. It writes a GitHub notice and summary explaining that analysis did not start and that the workflow is not CodeQL validation. The analysis job is conditionally skipped without concealing an error. If the variable is set to `true` while GHAS is not actually available, analysis starts and fails normally, keeping the configuration error visible.
 
@@ -21,7 +21,7 @@ The `github/codeql-action/init` and `github/codeql-action/analyze` actions must 
 
 - On an eligible trigger, a public repository runs C#, JavaScript/TypeScript and GitHub Actions analysis. A public release requires all three analyses from the latest `main` push run for the exact tagged commit. Manual and scheduled runs remain useful for investigation.
 - A private repository without GHAS reports an explicit skip instead of repeating an integration error or implying a successful analysis.
-- A private repository with GHAS requires a deliberate owner action after the service is actually enabled.
+- A private repository with GHAS requires explicit configuration by an administrator after the service is actually enabled.
 - A green workflow containing only the `SKIP` job cannot be cited as CodeQL evidence.
 - The first real validation of the new public or GHAS path must be recorded in `docs/test-results.md` after observing the GitHub runner.
 
