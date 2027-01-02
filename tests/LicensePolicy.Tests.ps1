@@ -84,14 +84,17 @@ foreach ($page in $guides) {
     $assets = if ($page -eq 'README.md') { 'docs/assets' } else { '../assets' }
     foreach ($mode in 'Classic', 'Infection') {
         $section = [regex]::Match($guide, "(?ms)^### $mode\r?\n(.*?)(?=^##? |^### |\z)").Groups[1].Value
-        $file = if ($mode -eq 'Classic') { 'classic-chase.gif' } else { 'infection-chase.svg' }
+        $file = $mode.ToLowerInvariant() + '-chase.gif'
         $path = [regex]::Escape("$assets/$file")
         $labels = if ($mode -eq 'Classic') { 'Player A', 'Player B' } else { 'Player A', 'Player B', 'Player C' }
-        foreach ($label in $labels) {
-            if (!$section.Contains($label)) { throw "Missing $label in $mode in $page." }
-        }
-        if ([regex]::Matches($section, "!\[[^\]\r\n]+\]\($path\)").Count -ne 1) {
+        $illustrations = [regex]::Matches($section, "!\[([^\]\r\n]+)\]\($path\)")
+        if ($illustrations.Count -ne 1) {
             throw "Expected a single $mode chase illustration with alternative text in $page."
+        }
+        foreach ($label in $labels) {
+            if (!$illustrations[0].Groups[1].Value.Contains($label)) {
+                throw "Missing $label in the $mode alternative text in $page."
+            }
         }
     }
     $start = [regex]::Match($guide, '(?m)^## ([^\r\n]+)\r?\n\r?\n1\. ').Groups[1].Value
@@ -99,7 +102,7 @@ foreach ($page in $guides) {
     if (!$start -or !$guide.Contains('href="#' + $anchor + '"')) {
         throw "The quick start link should lead directly to the three launch steps in $page."
     }
-    if ($guide -match 'Source preview|classic-chase\.svg|classic\.svg|(?:classic|infection)-time\.svg|hud-leaderboard\.png|hud-players\.png' -or
+    if ($guide -match 'Source preview|classic\.svg|(?:classic|infection)-(?:chase|time)\.svg|hud-leaderboard\.png|hud-players\.png' -or
         [regex]::Matches($guide, '(?m)^\d+\. ').Count -ne 3 -or [regex]::Matches($guide, '<summary>').Count -ne 7) {
         throw "Recheck the chase, launch help and six FAQ entries in $page."
     }
@@ -189,7 +192,7 @@ if ($svg.DocumentElement.LocalName -ne 'svg' -or
 
 $presentation = @{
     'classic-chase.gif' = '40249704B22889EAC27C5FB94FCCFAEAA3BDD3EA037190B42C1887C3BF07737B'
-    'infection-chase.svg' = '7D208C7F8CB06100E5F95B56E46CA94C2373351D5636897681C5BF6942A6E7A3'
+    'infection-chase.gif' = '5077CAB869EABEF87437624BFF58CAABC93C76BA4D26F3F11E908EE54E3137FC'
     'hero.svg' = '6FDB31649F2C5FD33011349FA329372994C5C3BBDB63E9CF13B2FC486FDCB870'
     'social-preview.png' = 'F6F3BCC12B64266C8823C477805C5C83C9D6956DD3E83ABACFA43C038977A790'
     'social-preview.provenance.json' = '15ED507AA5F5740CAD2C636D508D6C5C389C30C960D99F307094A4AD72A50A8F'

@@ -21,6 +21,13 @@ and repository settings describe the original experiment. For current
 instructions use the [player guide](ui.md), [update guide](application-updates.md)
 and [release rule](release-readiness.md#release-rule).
 
+## Infection loop
+
+All eleven README files use the same 960 × 376 GIF. All 384 decoded frames
+matched the rendered sequence at 20 ms per frame. Player B turns red at
+the tag, then joins Player A in pursuit of Player C. The loop resets while
+Player B is off screen. This check covers the illustration only.
+
 ## Classic loop and player labels
 
 The local Release build passed 121 desktop tests. The isolated WPF harness

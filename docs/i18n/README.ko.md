@@ -32,7 +32,7 @@ Player A가 Player B를 쫓습니다. 잡는 순간 **Player B가 술래가 되�
 
 잡힌 사람도 술래가 됩니다. Player A가 Player B를 잡으면 **둘이 함께 Player C를 쫓습니다.** 모든 라운드의 생존 시간을 합쳐 가장 긴 사람이 이깁니다.
 
-![Player A가 Player B를 잡습니다. 두 빨간 드론이 함께 Player C를 쫓습니다.](../assets/infection-chase.svg)
+![Player A가 Player B를 잡습니다. 두 빨간 드론이 함께 Player C를 쫓습니다.](../assets/infection-chase.gif)
 
 **Easy Hunter** · 추격이 길어지거나 술래가 점수에서 뒤처질 때 호스트가 포획 반경을 넓히도록 설정할 수 있습니다.
 

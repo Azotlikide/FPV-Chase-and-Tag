@@ -32,7 +32,7 @@ Player A 追赶 Player B。追上之后，**就轮到 Player B 追 Player A 了�
 
 被抓到的飞手也会加入追捕。Player A 抓到 Player B 后，**两人一起追 Player C。** 所有回合累计生存时间最长的飞手获胜。
 
-![Player A 抓到 Player B。两架红色无人机一起追赶 Player C。](../assets/infection-chase.svg)
+![Player A 抓到 Player B。两架红色无人机一起追赶 Player C。](../assets/infection-chase.gif)
 
 **Easy Hunter** · 追逐时间过长或追捕者比分落后时，房主可让捕获半径增大。
 

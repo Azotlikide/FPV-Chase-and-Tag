@@ -32,7 +32,7 @@ Player A が Player B を追います。捕まえると、**今度は Player B �
 
 捕まった人も鬼になります。Player A が Player B を捕まえたら、**二人で Player C を追いかけます。** 全ラウンドの生存時間の合計が一番長い人が勝ちです。
 
-![Player A が Player B を捕まえます。赤い機体が２機になり、どちらも Player C を追います。](../assets/infection-chase.svg)
+![Player A が Player B を捕まえます。赤い機体が２機になり、どちらも Player C を追います。](../assets/infection-chase.gif)
 
 **Easy Hunter** · 追跡が長引いたときやハンターの得点が低いときに、捕獲範囲を広げる設定です。
 

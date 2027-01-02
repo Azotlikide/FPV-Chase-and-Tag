@@ -32,7 +32,7 @@ Player A jagt Player B. Sobald Player A aufholt, **jagt Player B hinter Player A
 
 Wer gefangen wird, jagt mit. Player A fängt Player B und **beide jagen jetzt Player C.** Wer über alle Runden hinweg die längste Überlebenszeit sammelt, gewinnt.
 
-![Player A fängt Player B. Beide roten Drohnen verfolgen nun Player C.](../assets/infection-chase.svg)
+![Player A fängt Player B. Beide roten Drohnen verfolgen nun Player C.](../assets/infection-chase.gif)
 
 **Easy Hunter** · Der Gastgeber kann bei langer Verfolgung oder Punkterückstand des Jägers den Fangradius vergrößern.
 

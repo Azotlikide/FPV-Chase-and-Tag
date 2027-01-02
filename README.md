@@ -42,7 +42,7 @@ Player A chases Player B. One tag and **Player B is chasing Player A.** The play
 
 Each pilot you tag joins the hunt. Player A tags Player B, and **both chase Player C.** The highest total survival time across all rounds wins.
 
-![Player B turns red and joins Player A in pursuit of Player C.](docs/assets/infection-chase.svg)
+![Player B turns red and joins Player A in pursuit of Player C.](docs/assets/infection-chase.gif)
 
 The host can enable **Easy Hunter** to widen the capture radius in a long chase or when the Hunter trails on score. [Explore the HUD and results](docs/tour.md) · [Arrange your HUD](docs/ui.md#edit-the-hud)
 

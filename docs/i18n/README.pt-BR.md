@@ -32,7 +32,7 @@ Player A persegue Player B. Assim que o alcança, **é a vez de Player B persegu
 
 Quem é pego também vira caçador. Player A pega Player B e **os dois passam a perseguir Player C.** Ganha quem somar mais tempo de sobrevivência em todas as rodadas.
 
-![Player A pega Player B. Os dois drones vermelhos perseguem Player C.](../assets/infection-chase.svg)
+![Player A pega Player B. Os dois drones vermelhos perseguem Player C.](../assets/infection-chase.gif)
 
 **Easy Hunter** · O anfitrião pode ampliar o raio de captura quando a perseguição se prolonga ou o caçador está atrás no placar.
 
