@@ -54,7 +54,7 @@ The following snapshot predates both the solo probes and the Physics 3.0 recheck
 | UE4SS | no UE4SS DLL, proxy DLL or `Mods/mods.txt` marker | The inspected copy had no detected installation. |
 | Other modifications | ReShade/DLSS-related items detected | Installation must preserve them and detect proxy-DLL conflicts. |
 
-Run the redacted audit with `./tools/diagnose.ps1`. It writes `artifacts/diagnostics/local-audit.json`, which is ignored by Git. Paths, Steam owner data and account identifiers are omitted by default.
+Run the redacted audit with `./tools/diagnose.ps1`. It writes `artifacts/diagnostics/local-audit.json`, which is ignored by Git. Paths, Steam account data and account identifiers are omitted by default.
 
 ## Official interfaces and map editor
 
@@ -83,7 +83,7 @@ The project used these observations to form test hypotheses without copying code
 
 [RE-UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) exposes UObject reflection and Lua scripting. Its [documentation](https://docs.ue4ss.com/) describes game-specific compatibility requirements. The audit used `v3.0.1`. Consult the [third-party notices](../THIRD_PARTY_NOTICES.md) for licensing and redistribution details.
 
-The owner approved the milestone 2 solo test on 19 October 2026 and reports permission for [free public distribution of the companion for private play among friends](decisions/0008-real-two-player-integration-boundary.md#distribution-and-play). The project currently limits game integration to solo tests on the audited build. Shared-lobby compatibility remains unverified. Deployment requires a closed game, local player consent, pinned provenance and hashes, a manifest, backups, reversible validation and collision checks. These integration limits do not change the [project license](../LICENSE).
+I approved the milestone 2 solo test on 19 October 2026. I describe the scope for [free distribution and private play with friends](decisions/0008-real-two-player-integration-boundary.md#distribution-and-play) separately. I currently limit game integration to solo tests on the audited build. Shared-lobby compatibility remains unverified. Deployment requires a closed game, local player consent, pinned provenance and hashes, a manifest, backups, reversible validation and collision checks. These integration limits do not change the [project license](../LICENSE).
 
 The official 5,523,402-byte `UE4SS_v3.0.1.zip` asset is pinned at SHA-256 `4B47D4BCEDDD2F561A4E395BFA00924CCFC945AF576A2D0C613E6537846C57EC`. Its two DLLs lacked Authenticode signatures at inspection. The hash verifies bytes independently of publisher identity. For the current consented upstream download, see [telemetry management](ui.md#manage-telemetry).
 

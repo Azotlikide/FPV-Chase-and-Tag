@@ -14,7 +14,7 @@ maintainer logs and participant diagnostics stay private.
 | Candidate or unpublished tag | Work evaluated before publication. A pending checksum or a tag alone supplies no download verification. |
 | Deterministic tests and isolated WPF renders | Reproducible logic or visual behavior for the listed inputs and scales. These tests cannot establish physical display, game or network behavior. |
 | Local processes or an earlier two-PC run | Only the stated transport, network pair, version and scenario. The [two-PC report](network-test-guide.md) explains the distinction. |
-| Owner report or physical observation | What was seen on the named build and setup. A symptom alone cannot identify its cause. |
+| Firsthand report or physical observation | What was seen on the named build and setup. A symptom alone cannot identify its cause. |
 
 Historical references to older protocols, release titles, installation steps
 and repository settings describe the original experiment. For current
@@ -156,7 +156,7 @@ The 29 December dependency checks used the same dependency inputs as the release
 
 **Game integration remains limited to approved private solo telemetry tests on
 an audited build.** Keep the module out of public and multiplayer sessions.
-The owner reports permission for [free public distribution of the companion for private play among friends](decisions/0008-real-two-player-integration-boundary.md#distribution-and-play).
+See [what I can distribute and how the companion is intended to be used](decisions/0008-real-two-player-integration-boundary.md#distribution-and-play).
 Shared-lobby compatibility remains unverified.
 
 - **Gameplay.** A historical host report marked a direct Internet session as
@@ -174,7 +174,7 @@ Shared-lobby compatibility remains unverified.
 - **Hardware.** Physical speaker output, cross-monitor movement, DPI changes
   and the behavior of the current HUD over the game need hardware evidence.
 - **Distribution.** The [upgrade from 0.9.19](#portable-upgrade-from-0919)
-  covers the in-app download with an existing owner connection. The [hosted
+  covers the in-app download with my existing GitHub connection. The [hosted
   checks](#recovery-checks-on-windows-server-2022-and-2025) cover a locked
   local file and an incomplete cache. Fresh sign-in, physical installation,
   power loss during replacement and physical removal still need verification.

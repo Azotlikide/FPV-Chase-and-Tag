@@ -7,16 +7,16 @@ Security work targets the current repository head and the newest published relea
 Keep suspected vulnerabilities, leaked credentials and sensitive evidence out of issues, pull requests, discussions and public attachments.
 
 1. If the repository offers **Report a vulnerability** in its security tab, use [GitHub's private reporting flow](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately). The option depends on repository settings and visibility.
-2. If the option is absent, use a private contact route published by a maintainer. If none is available, ask only for a private contact through an existing project channel. Withhold the details until you have a trusted recipient.
+2. If the option is absent, use a private contact method I’ve listed for this project. If none is available, ask only for a private contact through an existing project channel. Withhold the details until you have a trusted recipient.
 3. Send the affected version and component, expected and observed behavior, impact and minimal steps using fictional data. A sanitized example is enough. Do not test on other people's systems or a live service.
 
-Exclude real invitations, private keys, tokens, full IP addresses, Steam identifiers, names, personal paths, trajectories, raw logs and crash dumps. When a private channel is available, maintainers can acknowledge the report, assess impact, coordinate a fix and discuss safe attribution with the reporter.
+Exclude real invitations, private keys, tokens, full IP addresses, Steam identifiers, names, personal paths, trajectories, raw logs and crash dumps. When a private channel is available, I can acknowledge your report, assess its impact, coordinate a fix and discuss how to credit you safely.
 
 ## If a secret was exposed
 
 - **Invitation** — stop using the affected room. The host should close or replace it and share fresh invitations privately. A copied code can grant access until expiry.
-- **Account or service credential** — revoke or rotate it with its provider immediately. Disconnect affected accounts and notify the maintainer privately.
-- **Committed material** — tell the maintainer where it appeared without copying the value. Removing the latest file leaves earlier copies. Coordinate any history cleanup with the repository owner using [GitHub's guidance on sensitive data](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).
+- **Account or service credential** — revoke or rotate it with its provider immediately. Disconnect affected accounts and notify me privately.
+- **Committed material** — tell me privately where it appeared without copying the value. Removing the latest file leaves earlier copies. Coordinate any history cleanup with me using [GitHub's guidance on sensitive data](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).
 
 ## What a room invitation allows
 

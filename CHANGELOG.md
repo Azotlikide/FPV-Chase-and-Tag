@@ -6,7 +6,7 @@ All notable product changes are recorded here. Releases use `vMAJOR.MINOR.PATCH`
 
 ### Changed
 
-- Follow the Classic chase in a looping animation. The guides, lobby placeholders and HUD editor now use Player A, Player B and the remaining letters consistently. Connected players keep their own names.
+- Watch Classic and Infection in two looping animations. Each of the eleven guides now identifies this edition as FPV Chase & Tag for Uncrashed. The guides, lobby placeholders and HUD editor now use Player A, Player B and the remaining letters consistently. Connected players keep their own names.
 
 ## [0.9.23] - 2027-01-02
 
@@ -111,11 +111,11 @@ All notable product changes are recorded here. Releases use `vMAJOR.MINOR.PATCH`
 
 ### Validation status
 
-- The owner reports that the recurring gameplay spikes have stopped on
+- I stopped seeing the recurring gameplay spikes on
   v0.9.16. The remote row still showed `Waiting for drone` while the local
   drone was already visible.
-- The owner also reported the direction marker pointing behind a pilot who
-  was directly ahead. The candidate uses telemetry 0.8.9 and `MATCH8`
+- I also saw the marker point backward when the other pilot was directly
+  ahead. The candidate uses telemetry 0.8.9 and `MATCH8`
   invitations. Physical verification of both corrections is pending.
 - 458 managed checks, 102 WPF renders, and the same-model profile exchange
   between two local test processes passed.
@@ -173,8 +173,8 @@ All notable product changes are recorded here. Releases use `vMAJOR.MINOR.PATCH`
 - A physical v0.9.13 trace isolated one failed profile scan every 30 sampler
   ticks while local position, orientation, map and in-flight state remained
   valid. The installed module matched the released 0.8.6 bytes exactly.
-- The owner reports that v0.9.14 with telemetry 0.8.8 shows the current drone in
-  solo flight and updates immediately after switching. The final framing is
+- In v0.9.14 with telemetry 0.8.8, I saw the current drone in solo flight and
+  the display updated immediately when I switched drones. The final framing is
   checked on saved game images separately from the in-game test.
 - The Release build, 461 managed tests, local authenticated profile exchange
   and 102 WPF renders pass. The smaller saved drone fills nearly 88% of the
@@ -202,8 +202,8 @@ All notable product changes are recorded here. Releases use `vMAJOR.MINOR.PATCH`
   coverage and 102-render WPF matrix pass. The uninstaller also preserves a
   hostile 16 MiB IPC file and a hashed third-party sentinel without reading
   more than the protocol's fixed 256/1,024-byte size.
-- The owner explicitly directed publication before a post-fix physical solo
-  startup and live-telemetry run. This release therefore makes no
+- I chose to publish before repeating the solo startup and live telemetry
+  tests on a physical PC. This release therefore makes no
   physical-game, multiplayer or Internet-path validation claim.
 
 ## [0.9.12] - 2026-11-17
@@ -340,7 +340,7 @@ All notable product changes are recorded here. Releases use `vMAJOR.MINOR.PATCH`
   direct-IP, wrong-peer-identity and signaling process scenarios.
 - The final 90-render WPF matrix passes at 100–400 percent DPI and confirms the
   closed-game `—`, running-game `Detecting drone…` and identified-drone states.
-  A physical Uncrashed launch remains an owner retest because the game is
+  I still need to launch Uncrashed on a physical PC because the game is
   unavailable in the isolated build environment.
 
 ## [0.9.7] - 2026-11-16
@@ -535,7 +535,7 @@ All notable product changes are recorded here. Releases use `vMAJOR.MINOR.PATCH`
 
 ### Validation status
 
-- The version-only candidate completed the local Release aggregate with 0 warnings, 0 errors and all 438 deterministic managed tests passing: 34 Telemetry, 57 Core, 102 App, 33 Updates, 90 Networking, 93 Integration, 24 Signaling and 5 adversarial. The 127-image WPF report and separate 84-image compatibility matrix passed with no P0/P1/P2 finding and zero-pixel update-close deltas at 100%, 125% and 150%. Three generated-fixture native process scenarios were explicitly excluded; no physical in-application update result is claimed before the published package is exercised by the owner.
+- The version-only candidate completed the local Release aggregate with 0 warnings, 0 errors and all 438 deterministic managed tests passing: 34 Telemetry, 57 Core, 102 App, 33 Updates, 90 Networking, 93 Integration, 24 Signaling and 5 adversarial. The 127-image WPF report and separate 84-image compatibility matrix passed with no P0/P1/P2 finding and zero-pixel update-close deltas at 100%, 125% and 150%. Three generated-fixture native process scenarios were explicitly excluded. I still need to test the published package on a physical PC before reporting an in-app update result.
 
 ## [0.9.0] - 2026-11-12
 
@@ -601,7 +601,7 @@ All notable product changes are recorded here. Releases use `vMAJOR.MINOR.PATCH`
 
 - The exact product correction passed the complete local Release aggregate: 422/422 deterministic managed tests, the native two-process networking demo, direct-IP GameNetworkingSockets authentication, wrong-server-identity rejection and signaling-service process integration.
 - The 0.8.4 tag remains immutable and unpublished. Its first package gate exposed the overly strict test-only one-pixel crop assertion before any asset was uploaded; 0.8.5 advances the candidate instead of moving that tag.
-- A real two-PC 0.8.5 match, physical portable update, Internet/NAT path and Uncrashed multiplayer session remain unvalidated until the published build is retested by the owner.
+- I still need to test the published 0.8.5 build on two PCs, including a portable update, a direct Internet connection across NAT and a separately authorized Uncrashed multiplayer session.
 
 ## [0.8.4] - 2026-11-08
 
@@ -614,7 +614,7 @@ All notable product changes are recorded here. Releases use `vMAJOR.MINOR.PATCH`
 
 - The supplied redacted 0.8.3 diagnostics record a joined client accepting the authoritative countdown at state version 1182, then rejecting the next coalesced pause as `state-rejected`; the matching host trace records pause state 1184 and recovery state 1186. This explains the disconnect and immediate `Draw 00:00` symptom without exposing invitation material, identities or endpoints.
 - Deterministic replica and group-runtime regressions reproduce the exact 1182/1184/1186 phase sequence, retain the client through recovery, and continue to reject unrelated invalid phase changes. A desktop regression proves that Paste alone leaves the app idle and that only Join changes the connection state.
-- A real two-PC 0.8.4 match, physical portable update, Internet/NAT path and Uncrashed multiplayer session remain unvalidated until the published build is retested by the owner.
+- I still need to test the published 0.8.4 build on two PCs, including a portable update, a direct Internet connection across NAT and a separately authorized Uncrashed multiplayer session.
 
 ## [0.8.3] - 2026-11-07
 
@@ -682,7 +682,7 @@ All notable product changes are recorded here. Releases use `vMAJOR.MINOR.PATCH`
 
 ### Validation status
 
-- The owner observed the published `v0.7.16` fail between two physical PCs: the lobby briefly reached `2/2`, then closed, later retries were rejected or rate-limited, and one pre-match closure produced a false `Draw 00:00` result.
+- I saw the published `v0.7.16` fail between two physical PCs. The lobby briefly reached `2/2`, then closed, later retries were rejected or rate-limited, and one pre-match closure produced a false `Draw 00:00` result.
 - A local two-process reproduction authenticated and encrypted both peers, delivered one clock sample and one authoritative lobby state, then failed the client in under one second. This isolated the receive-timestamp versus scheduler-time defect without using Uncrashed or synthetic trajectories.
 - After the correction, a strict local loopback soak held the encrypted lobby for 60.323 seconds on the client and 61.006 seconds on the host, accepted nine clock samples on both sides, retained the authoritative `Lobby` phase, and ended only at the probe's intentional cancellation. This is not evidence of a distinct-PC Internet/NAT or in-game match; that physical `v0.7.17` check remains required after publication.
 - The complete local Release aggregate built with 0 warnings and 0 errors and passed 368/368 deterministic managed tests: 27 Telemetry, 45 Core, 79 App, 30 Updates, 82 Networking, 76 Integration, 24 Signaling and 5 adversarial tests. The portable-updater lifecycle and signaling-service process scenario passed; the three generated-fixture native process scenarios were explicitly excluded and native ICE/app scenarios were not requested.
@@ -697,7 +697,7 @@ All notable product changes are recorded here. Releases use `vMAJOR.MINOR.PATCH`
 
 ### Validation status
 
-- The owner observed the published `v0.7.15` close the connection when both physical PCs were running that same version. The client report established successful direct authentication and encryption followed by zero accepted clock samples and zero authoritative states.
+- I saw the published `v0.7.15` close the connection when both physical PCs were running that same version. The client report established successful direct authentication and encryption followed by zero accepted clock samples and zero authoritative states.
 - A two-process loopback reproduction produced the same post-configuration failure. After the correction, the same isolated probe stayed connected for ten seconds, authenticated and encrypted both peers, accepted four clock samples on each side, delivered the first authoritative state, and ended only when the bounded probe cancelled itself.
 - The complete local Release aggregate built with 0 warnings and 0 errors and passed 358/358 deterministic managed tests, including 81/81 Networking and 73/73 Integration. Native direct-IP authentication, wrong-identity rejection and the signaling-service process scenario passed; the consent-gated private-interface listener and native ICE/app scenarios were not requested. The separate loopback probe does not use Uncrashed or synthetic trajectories and is not evidence of a real two-PC, Internet, NAT, or in-game match; that physical `v0.7.16` check remains required after publication.
 
@@ -729,7 +729,7 @@ All notable product changes are recorded here. Releases use `vMAJOR.MINOR.PATCH`
 
 ### Validation status
 
-- The owner physically updated the published `v0.7.11` portable application to `v0.7.12`; the application closed, replaced itself, relaunched, and displayed the compiled `v0.7.12` badge. The same observation exposed the native update-result dialog, missing release summary, and a telemetry setup prompt addressed by this release.
+- I updated the published `v0.7.11` portable application to `v0.7.12`. The application closed, replaced itself, relaunched, and displayed the compiled `v0.7.12` badge. The same observation exposed the native update-result dialog, missing release summary, and a telemetry setup prompt addressed by this release.
 - A later read-only audit found the installed telemetry manifest and all five managed-file hashes intact, and five production status reads plus an exact-application restart classified the installation as ready without reopening setup. This establishes the current healthy state, not the unobserved reason for the earlier prompt.
 - The local Release aggregate built with 0 warnings and 0 errors and passed 354/354 deterministic managed tests, the external portable-updater lifecycle, the signaling-service process check, and all structural policy groups. The three generated-fixture native listener scenarios were explicitly excluded.
 - A disposable unsigned `0.7.13-preview.1` development package verified its 51-file manifest and all 52 extracted/local WPF renders, including the branded update-completion window. It was not uploaded or published.
@@ -742,7 +742,7 @@ All notable product changes are recorded here. Releases use `vMAJOR.MINOR.PATCH`
 
 ### Validation status
 
-- The owner physically updated the published `v0.7.11` portable application to this release and observed the compiled `v0.7.12` badge after automatic relaunch. The update succeeded, while its native result dialog, absent release summary, and unexpected telemetry setup prompt motivated the `v0.7.13` corrections.
+- I updated the published `v0.7.11` portable application to this release and observed the compiled `v0.7.12` badge after automatic relaunch. The update succeeded, while its native result dialog, absent release summary, and unexpected telemetry setup prompt motivated the `v0.7.13` corrections.
 
 ## [0.7.11] - 2026-11-05
 
@@ -873,7 +873,7 @@ All notable product changes are recorded here. Releases use `vMAJOR.MINOR.PATCH`
 
 ### Fixed
 
-- Restored the owner's local Steam display name and avatar while keeping peer sharing explicitly opt-in; peers still receive the neutral `Pilot` identity until sharing is enabled.
+- Restored the local player’s Steam display name and avatar while keeping peer sharing explicitly opt-in. Peers still receive the neutral `Pilot` identity until sharing is enabled.
 - Made approved telemetry-module migrations preserve a verified UE4SS core, mutable IPC state, and unrelated mod data instead of repeatedly requesting a full UE4SS reinstall.
 - Buffered bounded early client state updates until their matching protocol-V5 transition became safe to expose.
 - Kept exact but no-longer-safe transition proposals and commits recoverable for cancellation and rescheduling, refreshed frozen-state timeline anchors after long fairness pauses, and accepted coherent same-participant map changes only after the host's fresh common baseline.
@@ -906,9 +906,9 @@ All notable product changes are recorded here. Releases use `vMAJOR.MINOR.PATCH`
 
 ### Fixed
 
-- Added private-release updates for the repository owner: Settings connects their GitHub account through the browser with a temporary device code. A private GitHub App limited to read-only Contents access provides short-lived credentials stored with Windows DPAPI. Authorization is never forwarded to the release asset host. Collaborators continue to download private releases manually.
+- Added private-release updates for my GitHub account. Settings uses a temporary device code to connect in the browser. A private GitHub App limited to read-only Contents access provides short-lived credentials stored with Windows DPAPI. Authorization is never forwarded to the release asset host. Collaborators continue to download private releases manually.
 - Kept anonymous release checks first so public releases will work without a GitHub account when the repository becomes public at version 1.0.0. The release workflow now rejects a private `v1.0.0` or later tag.
-- The existing v0.7.0 package cannot gain this feature automatically because its embedded updater has no private-release authentication. The owner must install v0.7.1 once from the private GitHub release; later versions can update from Settings.
+- The existing v0.7.0 package cannot gain this feature automatically because its embedded updater has no private-release authentication. I need to install v0.7.1 once from the private GitHub release. Later versions can update from Settings.
 
 ### Validation status
 
@@ -957,9 +957,9 @@ All notable product changes are recorded here. Releases use `vMAJOR.MINOR.PATCH`
 ### Security and release governance
 
 - Added deterministic checks for the canonical GPLv3 text, package license/notices, active-document license regressions, and connection-guide integrity.
-- Recorded the owner-authorized relicensing decision in ADR 0024.
+- I recorded my decision to change the license in ADR 0024.
 - Kept Authenticode and SmartScreen separate from licensing, and documented SignPath Foundation as an unpromised future path.
-- Recorded the project owner's approval of the bundled audio bank and retained an exact hash inventory for release integrity.
+- I approved the bundled audio bank and kept an inventory of file hashes for release checks.
 
 ### Known limitations
 
@@ -1061,6 +1061,6 @@ All notable product changes are recorded here. Releases use `vMAJOR.MINOR.PATCH`
 
 - No public V1 was published.
 - Physical speaker output and a new complete two-PC match were not validated for this preview.
-- The bundled media is cleared through documented upstream licenses or the project owner's dated redistribution attestation; private source/license records for externally sourced free-to-use files must still be retained. See [asset provenance](docs/legal/asset-provenance.md).
+- The bundled media is covered by documented upstream licenses or my dated redistribution statement. Keep private source and license records for externally sourced files. See [asset provenance](docs/legal/asset-provenance.md).
 
 Historical implementation and validation details remain available in the repository documentation while the public release notes are being consolidated.

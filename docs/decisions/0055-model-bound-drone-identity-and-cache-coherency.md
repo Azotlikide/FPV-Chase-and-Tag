@@ -7,7 +7,7 @@ revalidation pending
 
 ## Context
 
-The owner supplied a live Uncrashed menu screenshot in which Current settings
+In my screenshot of the Uncrashed menu, Current settings
 showed the blue `Meteor 75 Pro II` artwork and the launcher displayed the same
 model name, but the participant row reused a dark thumbnail from another
 drone. This proves that menu-time name discovery works and isolates the defect

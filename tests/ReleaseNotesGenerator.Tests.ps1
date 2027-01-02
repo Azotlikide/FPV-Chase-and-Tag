@@ -135,7 +135,8 @@ try {
         "$repo/blob/v1.2.3/docs/legal/component-provenance.md",
         "$repo/tree/v1.2.3",
         "$repo/blob/v1.2.3/tools/build-gns-ice.ps1",
-        "ZIP SHA-256 ``$sha``", 'unsigned portable ZIP', 'SmartScreen', 'FPVChaseAndTag.exe'
+        "ZIP SHA-256 ``$sha``", 'unsigned portable ZIP', 'SmartScreen', 'FPVChaseAndTag.exe',
+        'FPV Chase & Tag for Uncrashed: FPV Drone Simulator'
     )) {
         if (-not $actual.Contains($fragment, [StringComparison]::Ordinal)) {
             throw "Missing public release information: $fragment"
@@ -194,6 +195,7 @@ try {
     }
     if ($draft.Title -cne 'v1.2.3' -or -not $privateBody.Contains($expectedContract) -or
         -not $privateBody.Contains("$repo/blob/v1.2.3/docs/private-updates.md") -or
+        -not $privateBody.Contains('Only my account can authorize the private GitHub App.') -or
         -not $privateBody.Contains("https://github.com/microsoft/vcpkg/commit/$revision") -or
         -not $privateBody.Contains('unpublished draft') -or
         -not $privateBody.Contains('v0.7.0 through v0.7.9 require one manual installation of v0.7.11')) {

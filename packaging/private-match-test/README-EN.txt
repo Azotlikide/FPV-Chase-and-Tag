@@ -8,7 +8,7 @@ commands can change the installation or start the game and are outside the
 approved scope. This tool does not control a drone or change flight physics.
 
 SOLO SETUP
-1. Verify the SHA-256 supplied by the maintainer. Extract the complete ZIP
+1. Verify the SHA-256 I supplied with the test build. Extract the complete ZIP
    into a new directory. Keep Defender and Windows Firewall enabled.
 2. Close Uncrashed. Run FPVChaseAndTag-PrivateMatchTest.exe status to check
    the existing installation. Stop on any ownership or compatibility issue.

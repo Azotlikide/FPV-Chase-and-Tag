@@ -2,8 +2,7 @@
 
 Date: 16 November 2026
 
-Status: accepted from live startup-crash evidence and pinned upstream source;
-owner-directed publication before post-fix physical revalidation
+Status: accepted from live startup-crash evidence and pinned upstream source.
 
 Supersedes: the LoadMap-hook portions of ADR 0058
 
@@ -60,9 +59,7 @@ existing validity and address checks remain the safety boundary at every
 sample.
 
 Static tests cannot execute the module inside UE4SS or launch Uncrashed. On
-17 November 2026 the owner explicitly directed publication before the pending
-physical revalidation. Release notes and public validation must retain that
-limitation: no clean post-fix startup, live solo telemetry or multiplayer
-compatibility result may be claimed until it is observed. The solo retest
-remains required follow-up, but is no longer a publication barrier by the
-owner's explicit decision.
+17 November 2026 I decided to publish before repeating the physical test.
+I kept the solo retest as a follow-up for that release. The release notes
+and public validation must disclose that clean startup, live solo telemetry
+and multiplayer compatibility each require a separate observation.

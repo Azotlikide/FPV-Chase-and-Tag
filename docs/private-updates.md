@@ -4,7 +4,7 @@ For the Windows ZIP from [Releases](https://github.com/Azotlikide/FPV-Chase-and-
 
 The rest of this page records the earlier beta process. Public updates require no GitHub sign-in.
 
-Only the project owner could authorize the beta GitHub App with read-only access to release files. Never share an access token, refresh credential or device code.
+Only my account could authorize the beta GitHub App. It had read-only access to release files. Never share an access token, refresh credential or device code.
 
 ## Manual installation for older versions
 
@@ -16,7 +16,7 @@ The beta recovery procedure required a manual download of the complete v0.7.11 Z
 
 In an earlier beta, open **Settings → Application updates** and choose **Disconnect** before switching channels.
 
-The short-lived user credential and refresh credential are encrypted with Windows DPAPI for the current user in `%LOCALAPPDATA%\FPVChaseAndTag\github-update-credential.dat`. Authentication is limited to GitHub's API. Credentials are never forwarded to asset redirects. **Disconnect** removes the local credentials. The owner can also revoke access in GitHub and reconnect if needed.
+The short-lived user credential and refresh credential are encrypted with Windows DPAPI for the current user in `%LOCALAPPDATA%\FPVChaseAndTag\github-update-credential.dat`. Authentication is limited to GitHub's API. Credentials are never forwarded to asset redirects. **Disconnect** removes the local credentials. I can also revoke access in GitHub and reconnect if needed.
 
 ## Public updates
 

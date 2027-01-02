@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="../assets/hero.svg" alt="FPV Chase &amp; Tag" width="100%">
+  <img src="../assets/hero.svg" alt="FPV Chase &amp; Tag · Uncrashed: FPV Drone Simulator" width="100%">
 </p>
 
 <p align="center">
@@ -14,7 +14,10 @@
   <a href="../../LICENSE"><img alt="GPL-3.0 license" src="https://img.shields.io/badge/license-GPL--3.0-2EA44F"></a>
 </p>
 
-<p align="center"><strong>一人追，其他人争分夺秒。在 Uncrashed 中体验 2–8 人追逐，飞行界面可自定义。</strong></p>
+<p align="center">
+  <strong>一人追，其他人比谁躲得更久。</strong><br>
+  FPV Chase &amp; Tag 适用于 <em>Uncrashed: FPV Drone Simulator</em> · 2–8 名飞手 · 可自定义 HUD
+</p>
 
 <p align="center"><a href="#快速开始"><strong>快速开始</strong></a> · <a href="https://github.com/Azotlikide/FPV-Chase-and-Tag/releases">Windows 版本</a> · <a href="../tour.md">飞行界面与成绩</a> · <a href="../roadmap.md">路线图</a> · <a href="../../SUPPORT.md">帮助</a></p>
 
@@ -40,7 +43,7 @@ Player A 追赶 Player B。追上之后，**就轮到 Player B 追 Player A 了�
 
 1. 打开 [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases)，在 **Assets** 中查找文件名以 **win-x64.zip** 结尾的 Windows x64 压缩包。
 2. 右键单击 ZIP 文件，选择 **全部解压缩**。
-3. 打开解压后的 **FPV Chase & Tag** 文件夹，双击 `FPVChaseAndTag.exe`。 首次启动时，请阅读 Windows 组件的使用条款。
+3. 打开解压后的 **FPV Chase & Tag** 文件夹，双击 `FPVChaseAndTag.exe`。首次启动时，请阅读 Windows 组件的使用条款。
 
 已包含 .NET。便携版 ZIP 未签名。 [帮助](../../SUPPORT.md#first-launch)
 
@@ -114,6 +117,8 @@ Cloudflare 协助双方建立连接，游戏数据由飞手直接交换。房主
 
 ## 许可证
 
-本项目是独立的非官方社区工具。项目负责人表示已获准免费分发，供朋友私下游玩。项目不进行商业变现，在法律允许的范围内不提供担保。第三方组件保留原许可。
+我开发 FPV Chase & Tag，是为了和朋友在 Uncrashed 里玩追逐游戏。我[免费分享这款应用](../decisions/0008-real-two-player-integration-boundary.md#distribution-and-play)，供朋友之间私下游玩，不从中获利。
 
-[GPL-3.0-only](../../LICENSE) · [Third-party notices](../../THIRD_PARTY_NOTICES.md) · [ADR 0008](../decisions/0008-real-two-player-integration-boundary.md#distribution-and-play)
+FPV Chase & Tag 是独立开发的非官方项目。第三方组件保留各自的许可证。在法律允许的范围内，本应用不提供任何担保。
+
+[GPL-3.0-only](../../LICENSE) · [第三方许可与声明](../../THIRD_PARTY_NOTICES.md)

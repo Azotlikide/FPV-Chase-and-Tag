@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="../assets/hero.svg" alt="FPV Chase &amp; Tag" width="100%">
+  <img src="../assets/hero.svg" alt="FPV Chase &amp; Tag · Uncrashed: FPV Drone Simulator" width="100%">
 </p>
 
 <p align="center">
@@ -14,7 +14,10 @@
   <a href="../../LICENSE"><img alt="GPL-3.0 license" src="https://img.shields.io/badge/license-GPL--3.0-2EA44F"></a>
 </p>
 
-<p align="center"><strong>Uno insegue, gli altri corrono contro il tempo. Per 2–8 piloti in Uncrashed, con HUD personalizzabile.</strong></p>
+<p align="center">
+  <strong>Un pilota insegue, gli altri volano contro il tempo.</strong><br>
+  FPV Chase &amp; Tag per <em>Uncrashed: FPV Drone Simulator</em> · Da 2 a 8 piloti · HUD personalizzabile
+</p>
 
 <p align="center"><a href="#primi-passi"><strong>Primi passi</strong></a> · <a href="https://github.com/Azotlikide/FPV-Chase-and-Tag/releases">Versioni Windows</a> · <a href="../tour.md">HUD e risultati</a> · <a href="../roadmap.md">Roadmap</a> · <a href="../../SUPPORT.md">Assistenza</a></p>
 
@@ -54,7 +57,7 @@ Solo se hai verificato lo ZIP e ti fidi della fonte, prima di estrarlo fai clic 
 ## Compatibilità
 
 - Windows x64 ed edizione Steam di Uncrashed. L’interfaccia è in inglese.
-- Se manca Visual C++ per creare o raggiungere una stanza, l’app propone il download ufficiale di Microsoft.
+- Se manca Visual C++ per creare una stanza o entrarci, l’app propone il download ufficiale di Microsoft.
 - Telemetria limitata ai test individuali autorizzati sulla build [26145167](../decisions/0013-game-build-compatibility-gate.md). Chiudi il gioco prima di configurarla.
 - Le lobby condivise restano da verificare. Non usare il modulo in multigiocatore o in sessioni pubbliche.
 
@@ -114,6 +117,8 @@ Cloudflare facilita il contatto. I piloti si scambiano direttamente i dati. L’
 
 ## Licenza
 
-Progetto indipendente e non ufficiale. Il responsabile riferisce di aver ottenuto il permesso per la distribuzione gratuita per partite private tra amici. Nessuna monetizzazione o garanzia nei limiti di legge. I componenti di terzi mantengono le proprie licenze.
+Ho creato FPV Chase & Tag per giocare ad acchiapparella con gli amici in Uncrashed. [Distribuisco gratuitamente l’app](../decisions/0008-real-two-player-integration-boundary.md#distribution-and-play) per le partite private e non ne ricavo alcun guadagno.
 
-[GPL-3.0-only](../../LICENSE) · [Third-party notices](../../THIRD_PARTY_NOTICES.md) · [ADR 0008](../decisions/0008-real-two-player-integration-boundary.md#distribution-and-play)
+FPV Chase & Tag è un progetto indipendente e non ufficiale. I componenti di terze parti mantengono le proprie licenze. L’app è fornita senza garanzie nei limiti consentiti dalla legge.
+
+[GPL-3.0-only](../../LICENSE) · [Licenze e avvisi di terze parti](../../THIRD_PARTY_NOTICES.md)

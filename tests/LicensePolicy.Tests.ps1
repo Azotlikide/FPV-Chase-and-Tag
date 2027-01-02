@@ -57,7 +57,9 @@ $readme = Get-Content -LiteralPath (Join-Path $root 'README.md') -Raw
 foreach ($fragment in @(
     'GPL-3.0-only',
     'unofficial community companion',
-    'free public distribution of the companion for private play among friends',
+    'I built this companion for private games with friends in Uncrashed',
+    'share it publicly for free',
+    "don’t make money from the project",
     'without warranty to the extent permitted by law',
     'A real Uncrashed multiplayer-lobby match has not yet been recorded',
     '## How a chase works'
@@ -69,6 +71,7 @@ foreach ($fragment in @(
 
 $languages = @('de', 'es', 'fr', 'it', 'ja', 'ko', 'pt-BR', 'ru', 'uk', 'zh-CN')
 $guides = @('README.md') + @($languages | ForEach-Object { "docs/i18n/README.$_.md" })
+$scope = '0008-real-two-player-integration-boundary.md#distribution-and-play'
 foreach ($page in $guides) {
     $guide = Get-Content -LiteralPath (Join-Path $root $page) -Raw
     $menu = [regex]::Match($guide, '(?s)<p align="center">(.*?)</p>').Groups[1].Value
@@ -82,6 +85,14 @@ foreach ($page in $guides) {
         if (!$guide.Contains($item)) { throw "Missing player guide item in $page ($item)." }
     }
     $assets = if ($page -eq 'README.md') { 'docs/assets' } else { '../assets' }
+    $intro = ($guide -split '(?m)^## ', 2)[0] -replace '<[^>]+>', ''
+    if (!$intro.Contains('Uncrashed: FPV Drone Simulator')) {
+        throw "Name the supported simulator in the visible introduction of $page."
+    }
+    $licenseSection = ($guide -split '(?m)^## ')[-1]
+    foreach ($item in 'Uncrashed', $scope, 'GPL-3.0-only', 'THIRD_PARTY_NOTICES.md') {
+        if (!$licenseSection.Contains($item)) { throw "Missing license reference in $page ($item)." }
+    }
     foreach ($mode in 'Classic', 'Infection') {
         $section = [regex]::Match($guide, "(?ms)^### $mode\r?\n(.*?)(?=^##? |^### |\z)").Groups[1].Value
         $file = $mode.ToLowerInvariant() + '-chase.gif'
@@ -107,7 +118,6 @@ foreach ($page in $guides) {
         throw "Recheck the chase, launch help and six FAQ entries in $page."
     }
 }
-$scope = '0008-real-two-player-integration-boundary.md#distribution-and-play'
 foreach ($relative in @(
     'README.md', 'docs/README.md', 'docs/feasibility.md', 'docs/release-readiness.md',
     'docs/security/threat-model.md', 'docs/telemetry-protocol.md', 'docs/ui.md',
@@ -116,19 +126,23 @@ foreach ($relative in @(
 )) {
     $document = Get-Content -LiteralPath (Join-Path $root $relative) -Raw
     if (-not $document.Contains($scope, [StringComparison]::Ordinal)) {
-        throw "Missing reference to the reported distribution and play scope in $relative."
+        throw "Missing reference to the distribution and play scope in $relative."
+    }
+    if ($document -match '(?i)\b(?:the )?(?:project )?owner (?:reports|reported|claims|states|confirms)\b') {
+        throw "Describe the distribution scope directly in $relative."
     }
 }
 $decision = Get-Content -LiteralPath (Join-Path $root 'docs/decisions/0008-real-two-player-integration-boundary.md') -Raw
 if ($decision -notmatch '(?m)^## Distribution and play\r?$' -or
     $decision -notmatch 'free public\s+distribution' -or
+    $decision -notmatch 'no independently\s+verified written agreement' -or
     $decision -notmatch 'private play among friends' -or
     $decision -notmatch 'solo telemetry on the audited build only') {
     throw 'Keep the public distribution, private play and solo test scopes distinct.'
 }
 $portableGuide = (Get-Content -LiteralPath (Join-Path $root 'packaging/app/README-EN.txt') -Raw) -replace '\s+', ' '
 foreach ($fragment in @(
-    'free public distribution', 'private play among friends',
+    'Uncrashed: FPV Drone Simulator', 'private games with friends', 'I share it publicly for free',
     'Keep the module out of public and multiplayer sessions',
     'IP address', 'without warranty to the extent permitted by law'
 )) {

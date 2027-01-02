@@ -4,7 +4,7 @@ Copyright © 2026–2027 FPV Chase & Tag contributors.
 
 The project's original source code, documentation and project-created artwork are offered under the [GNU General Public License, version 3 only](LICENSE) (`GPL-3.0-only`) under the licensing decision of 29 October 2026. Earlier revisions retain the terms supplied with them. The license includes the applicable warranty disclaimer and source distribution conditions.
 
-The public history starts with a source snapshot. Subsequent commits record individual contributions. On 29 October 2026 the owner confirmed authority for their original contributions and the assets covered by the asset register at that time. The register in the matching source tree at `docs/legal/asset-provenance.md` distinguishes those statements from subsequent changes and third-party terms. Each contributor grants only rights they hold.
+The public history starts with a source snapshot. Subsequent commits record individual contributions. On 29 October 2026 I confirmed that I had the rights to publish my original contributions and the assets covered by the register at that time. The register in the matching source tree at `docs/legal/asset-provenance.md` distinguishes those statements from subsequent changes and third-party terms. Each contributor grants only rights they hold.
 
 ## Additional permission for the Windows build
 

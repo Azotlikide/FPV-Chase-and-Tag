@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="../assets/hero.svg" alt="FPV Chase &amp; Tag" width="100%">
+  <img src="../assets/hero.svg" alt="FPV Chase &amp; Tag · Uncrashed: FPV Drone Simulator" width="100%">
 </p>
 
 <p align="center">
@@ -14,7 +14,10 @@
   <a href="../../LICENSE"><img alt="GPL-3.0 license" src="https://img.shields.io/badge/license-GPL--3.0-2EA44F"></a>
 </p>
 
-<p align="center"><strong>Um piloto persegue, os outros correm contra o relógio. Pega-pega para 2 a 8 pilotos no Uncrashed, com HUD personalizável.</strong></p>
+<p align="center">
+  <strong>Um piloto persegue, os outros voam contra o relógio.</strong><br>
+  FPV Chase &amp; Tag para <em>Uncrashed: FPV Drone Simulator</em> · 2 a 8 pilotos · HUD personalizável
+</p>
 
 <p align="center"><a href="#primeiros-passos"><strong>Primeiros passos</strong></a> · <a href="https://github.com/Azotlikide/FPV-Chase-and-Tag/releases">Versões para Windows</a> · <a href="../tour.md">HUD e resultados</a> · <a href="../roadmap.md">Planos</a> · <a href="../../SUPPORT.md">Ajuda</a></p>
 
@@ -114,6 +117,8 @@ A Cloudflare ajuda os participantes a se encontrar. Os dados do jogo circulam di
 
 ## Licença
 
-Projeto independente e não oficial. Segundo o responsável, a distribuição gratuita para partidas privadas entre amigos foi autorizada. Sem monetização e sem garantia nos limites da lei. Componentes de terceiros mantêm suas licenças.
+Criei o FPV Chase & Tag para brincar de pega-pega com amigos no Uncrashed. [Distribuo o aplicativo de graça](../decisions/0008-real-two-player-integration-boundary.md#distribution-and-play) para partidas privadas e não ganho dinheiro com ele.
 
-[GPL-3.0-only](../../LICENSE) · [Third-party notices](../../THIRD_PARTY_NOTICES.md) · [ADR 0008](../decisions/0008-real-two-player-integration-boundary.md#distribution-and-play)
+O FPV Chase & Tag é um projeto independente e não oficial. Os componentes de terceiros mantêm suas próprias licenças. O aplicativo é fornecido sem garantias na medida permitida por lei.
+
+[GPL-3.0-only](../../LICENSE) · [Licenças e avisos de terceiros](../../THIRD_PARTY_NOTICES.md)

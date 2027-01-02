@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="../assets/hero.svg" alt="FPV Chase &amp; Tag" width="100%">
+  <img src="../assets/hero.svg" alt="FPV Chase &amp; Tag · Uncrashed: FPV Drone Simulator" width="100%">
 </p>
 
 <p align="center">
@@ -14,7 +14,10 @@
   <a href="../../LICENSE"><img alt="GPL-3.0 license" src="https://img.shields.io/badge/license-GPL--3.0-2EA44F"></a>
 </p>
 
-<p align="center"><strong>Один пилот догоняет, остальные выигрывают время. Догонялки для 2–8 пилотов в Uncrashed с настраиваемым HUD.</strong></p>
+<p align="center">
+  <strong>Один пилот догоняет, остальные стараются продержаться как можно дольше.</strong><br>
+  FPV Chase &amp; Tag для <em>Uncrashed: FPV Drone Simulator</em> · 2–8 пилотов · Настраиваемый HUD
+</p>
 
 <p align="center"><a href="#быстрый-старт"><strong>Быстрый старт</strong></a> · <a href="https://github.com/Azotlikide/FPV-Chase-and-Tag/releases">Версии для Windows</a> · <a href="../tour.md">HUD и результаты</a> · <a href="../roadmap.md">Планы</a> · <a href="../../SUPPORT.md">Помощь</a></p>
 
@@ -114,6 +117,8 @@ Cloudflare помогает установить связь. Участники 
 
 ## Лицензия
 
-Независимый неофициальный проект сообщества. По словам владельца, разрешено бесплатное распространение приложения для частных игр с друзьями. Без монетизации и без гарантий в пределах, допускаемых законом. Сторонние компоненты сохраняют свои лицензии.
+Я создал FPV Chase & Tag, чтобы играть с друзьями в догонялки в Uncrashed. Я [бесплатно распространяю приложение](../decisions/0008-real-two-player-integration-boundary.md#distribution-and-play) для закрытых игр и не зарабатываю на нём.
 
-[GPL-3.0-only](../../LICENSE) · [Third-party notices](../../THIRD_PARTY_NOTICES.md) · [ADR 0008](../decisions/0008-real-two-player-integration-boundary.md#distribution-and-play)
+FPV Chase & Tag — независимый неофициальный проект. У сторонних компонентов свои лицензии. Приложение предоставляется без гарантий в пределах, допускаемых законом.
+
+[GPL-3.0-only](../../LICENSE) · [Лицензии и уведомления третьих лиц](../../THIRD_PARTY_NOTICES.md)

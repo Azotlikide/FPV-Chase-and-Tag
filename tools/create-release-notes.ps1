@@ -150,7 +150,7 @@ foreach ($item in $currentStatus) { $lines.Add("- $item") }
 $lines.Add('<!-- FPVCT-LAUNCHER-NOTES-V1:END -->')
 $lines.Add('')
 $lines.Add('> [!WARNING]')
-$lines.Add('> This release is distributed as an unsigned portable ZIP. Windows may display a SmartScreen warning.')
+$lines.Add('> This release of FPV Chase & Tag for Uncrashed: FPV Drone Simulator is an unsigned portable ZIP. Windows may display a SmartScreen warning.')
 $lines.Add('')
 $lines.Add("**Before downloading** review the [Windows component notices]($source/THIRD_PARTY_NOTICES.md). External users and distributors must agree to the applicable [.NET Library terms]($source/third_party/release/DOTNET-WINDOWS-LIBRARY-LICENSE.txt) and [Windows SDK terms](https://learn.microsoft.com/en-us/legal/windows-sdk/license) for the Microsoft components. These terms do not restrict the [GPL rights in the project source]($source/LICENSE).")
 $lines.Add('')
@@ -182,7 +182,7 @@ if ($SignedInstallerDraft) {
 }
 if ($IncludePrivateBridge) {
     $lines.Add('')
-    $lines.Add("The repository owner can connect their GitHub account using a temporary browser code in **Settings → Application updates**. The GitHub App is private. Other collaborators download releases manually. See [private updates]($source/docs/private-updates.md). Installations from v0.7.0 through v0.7.9 require one manual installation of v0.7.11 from the complete ZIP.")
+    $lines.Add("Only my account can authorize the private GitHub App. I can connect using a temporary browser code in **Settings → Application updates**. Other collaborators download releases manually. See [private updates]($source/docs/private-updates.md). Installations from v0.7.0 through v0.7.9 require one manual installation of v0.7.11 from the complete ZIP.")
 }
 
 $body = ($lines -join "`n") + "`n"

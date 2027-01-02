@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="../assets/hero.svg" alt="FPV Chase &amp; Tag" width="100%">
+  <img src="../assets/hero.svg" alt="FPV Chase &amp; Tag · Uncrashed: FPV Drone Simulator" width="100%">
 </p>
 
 <p align="center">
@@ -14,7 +14,10 @@
   <a href="../../LICENSE"><img alt="GPL-3.0 license" src="https://img.shields.io/badge/license-GPL--3.0-2EA44F"></a>
 </p>
 
-<p align="center"><strong>한 명은 쫓고 나머지는 시간을 벌어 보세요. Uncrashed에서 2~8명이 즐기는 술래잡기에 맞춤형 HUD를 더합니다.</strong></p>
+<p align="center">
+  <strong>한 명은 술래가 되고 나머지는 최대한 오래 도망칩니다.</strong><br>
+  FPV Chase &amp; Tag (<em>Uncrashed: FPV Drone Simulator</em> 전용) · 2~8명 · 맞춤 설정이 가능한 HUD
+</p>
 
 <p align="center"><a href="#시작하기"><strong>시작하기</strong></a> · <a href="https://github.com/Azotlikide/FPV-Chase-and-Tag/releases">Windows 버전</a> · <a href="../tour.md">HUD와 결과</a> · <a href="../roadmap.md">로드맵</a> · <a href="../../SUPPORT.md">도움말</a></p>
 
@@ -55,7 +58,7 @@ Player A가 Player B를 쫓습니다. 잡는 순간 **Player B가 술래가 되�
 
 - Windows x64와 Steam판 Uncrashed가 필요합니다. 앱은 영어로 표시됩니다.
 - 방을 만들거나 참여할 때 Visual C++가 없으면 앱에서 Microsoft 공식 다운로드를 안내합니다.
-- 텔레메트리는 빌드 [26145167](../decisions/0013-game-build-compatibility-gate.md)에서 승인된 개인 테스트에만 사용하세요. 설정 전에 게임을 종료하세요.
+- 텔레메트리는 빌드 [26145167](../decisions/0013-game-build-compatibility-gate.md)에서 승인된 싱글 플레이 테스트에만 사용하세요. 설정 전에 게임을 종료하세요.
 - 공유 로비 호환성은 확인되지 않았습니다. 멀티플레이 및 공개 세션에서는 모듈을 사용하지 마세요.
 
 ## 자주 묻는 질문
@@ -114,6 +117,8 @@ Cloudflare는 연결을 주선합니다. 게임 데이터는 참가자끼리 직
 
 ## 라이선스
 
-독립적인 비공식 커뮤니티 프로젝트입니다. 운영자는 친구 사이의 비공개 플레이를 위한 무료 배포 허가를 받았다고 밝혔습니다. 수익을 창출하지 않으며 법률이 허용하는 범위에서 보증하지 않습니다. 타사 구성 요소에는 해당 라이선스가 적용됩니다.
+친구들과 Uncrashed에서 술래잡기를 하려고 FPV Chase & Tag를 만들었습니다. 친구끼리 비공개로 즐길 수 있도록 [무료로 배포하며](../decisions/0008-real-two-player-integration-boundary.md#distribution-and-play) 이 프로젝트로 수익을 얻지 않습니다.
 
-[GPL-3.0-only](../../LICENSE) · [Third-party notices](../../THIRD_PARTY_NOTICES.md) · [ADR 0008](../decisions/0008-real-two-player-integration-boundary.md#distribution-and-play)
+FPV Chase & Tag는 독립적으로 개발한 비공식 프로젝트입니다. 타사 구성 요소에는 각자의 라이선스가 적용됩니다. 법이 허용하는 범위에서 이 앱은 보증 없이 제공됩니다.
+
+[GPL-3.0-only](../../LICENSE) · [타사 라이선스 및 고지 사항](../../THIRD_PARTY_NOTICES.md)

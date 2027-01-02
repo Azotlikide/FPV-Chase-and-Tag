@@ -35,7 +35,7 @@ The Windows build replaces the binding package's default networking runtime with
 
 - Both source paths of **Random 1dice** match [FontAudio by Michelangelo Nottoli](https://github.com/fefanto/fontaudio/blob/320ea19819bf66429fa772d6c04614ae75815895/svgs/fad-random-1dice.svg). The [SVG Repo listing](https://www.svgrepo.com/svg/510476/random-1dice) labels it CC0. We retain the original project's MIT notice in `FONTAUDIO-LICENSE.txt`. The application uses a white WPF drawing.
 - The **Gentleface `info`** mark derives from the 16 px line-round [Gentleface icon](https://gentleface.com/icons/info) in [@gentleface/icons 0.3.0](https://www.npmjs.com/package/@gentleface/icons/v/0.3.0). The outer circular paths were removed. The dot and stem are unchanged and rendered in the application accent surface. The derived SVG SHA-256 is `57F1515EFD2BC7AD4C9111847E5E4BD115E37CE294A2E6E341EE8BAAC1DD6D65`. Preserve both the original project copy `GENTLEFACE-LICENSE.txt` and the package's MIT notice `GENTLEFACE-ICONS-0.3.0-LICENSE.txt`. They give different copyright names.
-- WPF resolves font families from the local system. No separate font files are supplied in the portable ZIP. The owner supplied and approved the 26 role cues and two result cues. Their hashes are recorded in the source tree at `docs/legal/audio-inventory.json`.
+- WPF resolves font families from the local system. No separate font files are supplied in the portable ZIP. I supplied and approved the 26 role cues and two result cues. Their hashes are recorded in the source tree at `docs/legal/audio-inventory.json`.
 
 ## Separate downloads and tools
 

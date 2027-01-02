@@ -1,5 +1,6 @@
-FPV Chase & Tag for Windows x64
-===============================
+FPV Chase & Tag for Uncrashed: FPV Drone Simulator
+=================================================
+Windows x64
 
 Start the companion
 -------------------
@@ -26,9 +27,9 @@ Check telemetry
    Once installed, start a solo flight and check for fresh data.
 4. Close the game before updating or removing the module through Telemetry.
 
-The owner reports the developer's permission for free public distribution
-of this unofficial companion for private play among friends. The project
-will not monetize it. Shared-lobby compatibility remains unverified.
+I built this unofficial companion for private games with friends in
+Uncrashed. I share it publicly for free and don’t make money from it.
+Shared-lobby compatibility remains unverified.
 Keep the module out of public and multiplayer sessions.
 
 Room privacy

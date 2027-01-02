@@ -7,7 +7,7 @@ revalidation pending
 
 ## Context
 
-The owner supplied a live Uncrashed menu screenshot in which Current settings
+In my screenshot of the Uncrashed menu, Current settings
 showed `Air 65 II Champion`, while the launcher displayed `*` and its built-in
 fallback thumbnail. Read-only inspection of the installed `0.9.5` telemetry
 frame reproduced the same durable output: a `DroneIdentityKnown` frame whose
