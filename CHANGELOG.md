@@ -8,7 +8,7 @@ All notable product changes are recorded here. Releases use `vMAJOR.MINOR.PATCH`
 
 ### Changed
 
-- Follow the blue wing to see how pilots score in Classic and Infection. All eleven guides now link directly to the launch steps.
+- See who chases whom after a tag in Classic and Infection. All eleven guides now link directly to the launch steps.
 
 ### Fixed
 

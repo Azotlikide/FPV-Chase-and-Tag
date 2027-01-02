@@ -20,19 +20,19 @@
 
 ## So läuft eine Verfolgung ab
 
-Der blaue Flügel zeigt, wer gerade entkommt und Zeit sammelt. Das rote Fadenkreuz markiert die Jäger. Für einen Fang reicht es, nah genug heranzufliegen. Die Drohnen müssen sich nicht berühren.
+Rot jagt Blau. Um jemanden zu fangen, musst du nur nah genug an die andere Drohne heranfliegen. Die Drohnen müssen sich nicht berühren.
 
 ### Classic
 
-**Bei jedem Fang wechseln die beiden ihre Rollen.** Alex fängt Sam nach `00:20`. Zehn Sekunden später fängt Sam Alex und Sams Uhr läuft weiter. Nach weiteren zehn Sekunden auf der Flucht steht sie bei `00:30`. Wer insgesamt am längsten entkommt, gewinnt.
+Alex jagt Sam. Sobald Alex Sam fängt, **jagt Sam hinter Alex her.** Wer insgesamt am längsten entkommt, gewinnt.
 
-![Sam entkommt 20 Sekunden lang, jagt 10 Sekunden und entkommt weitere 10 Sekunden. Sam kommt auf 30 Sekunden, Alex auf 10.](../assets/classic-time.svg)
+![Alex holt Sam ein. Die Rollen wechseln und die Jagd geht in die andere Richtung weiter.](../assets/classic-chase.svg)
 
 ### Infection
 
-**Wer gefangen wird, jagt mit.** Alex fängt Sam nach 20 Sekunden. Gemeinsam fangen sie Mia nach insgesamt 40 Sekunden. Mia hält in dieser Runde am längsten durch. Über alle Runden gewinnt die längste Gesamtüberlebenszeit.
+Wer gefangen wird, jagt mit. Alex fängt Sam und **beide jagen jetzt Mia.** Wer über alle Runden hinweg die längste Überlebenszeit sammelt, gewinnt.
 
-![Alex jagt von Anfang an, Sam ab Sekunde 20. Mia überlebt 40 Sekunden.](../assets/infection-time.svg)
+![Alex fängt Sam, während Mia entkommt. Dann verfolgen Alex und Sam gemeinsam Mia.](../assets/infection-chase.svg)
 
 **Easy Hunter** · Der Gastgeber kann bei langer Verfolgung oder Punkterückstand des Jägers den Fangradius vergrößern.
 

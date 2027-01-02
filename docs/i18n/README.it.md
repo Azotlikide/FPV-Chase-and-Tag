@@ -20,19 +20,19 @@
 
 ## Come funziona l’inseguimento
 
-L’ala blu indica chi fugge e accumula tempo. Il mirino rosso indica chi dà la caccia. Per catturare un pilota basta avvicinarsi abbastanza. I droni non devono per forza toccarsi.
+Il drone rosso insegue quello blu. Per prendere un altro pilota basta avvicinarsi al suo drone, anche senza toccarlo.
 
 ### Classic
 
-**A ogni cattura i due piloti si scambiano i ruoli.** Alex prende Sam dopo `00:20`. Dieci secondi dopo, Sam prende Alex e il suo cronometro riparte. Dopo altri dieci secondi di fuga, Sam arriva a `00:30`. Vince chi accumula più tempo in fuga.
+Alex insegue Sam. Appena lo prende, **è Sam a inseguire Alex.** Vince chi passa più tempo in fuga.
 
-![Sam fugge per 20 secondi, insegue Alex per 10 e fugge per altri 10. Sam totalizza 30 secondi e Alex 10.](../assets/classic-time.svg)
+![Alex raggiunge Sam. I ruoli si invertono e la corsa riparte nella direzione opposta.](../assets/classic-chase.svg)
 
 ### Infection
 
-**Chi viene catturato si unisce ai cacciatori.** Alex prende Sam dopo 20 secondi. Insieme prendono Mia al quarantesimo secondo. Mia resiste più a lungo in questo round. Vince chi accumula più tempo di sopravvivenza in tutti i round.
+Chi viene preso si unisce alla caccia. Alex prende Sam e **insieme inseguono Mia.** Vince chi accumula più tempo di sopravvivenza sommando tutti i round.
 
-![Alex inizia la caccia. Sam si unisce dopo 20 secondi. Mia resiste per 40 secondi.](../assets/infection-time.svg)
+![Alex prende Sam mentre Mia scappa. Poi Alex e Sam inseguono Mia insieme.](../assets/infection-chase.svg)
 
 **Easy Hunter** · L’host può ampliare il raggio di cattura se l’inseguimento si prolunga o il cacciatore è indietro nel punteggio.
 
