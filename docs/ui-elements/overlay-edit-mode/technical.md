@@ -16,7 +16,7 @@
 Entering edit mode creates an `OverlayEditorSession` with a persisted baseline
 and a mutable draft. It temporarily shows a hidden master HUD, opens one
 detached editor instance, and binds the real widget bodies to a deterministic
-fictional presentation model. The preview contains eight named pilots, local
+fictional presentation model. The preview contains eight pilots named Player A through Player H, local
 vector avatars, roles, ranks, times, gaps, distances, readiness, a complete
 result and a countdown. It never reads or mutates match, telemetry, network or
 persistence state. Leaving edit mode clears the local body data contexts so

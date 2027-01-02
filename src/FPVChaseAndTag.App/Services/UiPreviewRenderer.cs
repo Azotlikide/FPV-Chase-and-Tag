@@ -498,7 +498,7 @@ internal static partial class UiPreviewRenderer
                     [
                         new PrivateMatchPlayerSnapshot(
                             PrivateMatchOptions.HostParticipantId,
-                            "SkyRider",
+                            ParticipantViewModel.SlotName(0),
                             IsReady: true,
                             PlayerRole.Evader,
                             TimeSpan.FromSeconds(43),
@@ -506,7 +506,7 @@ internal static partial class UiPreviewRenderer
                             TimeSpan.FromSeconds(43)),
                         new PrivateMatchPlayerSnapshot(
                             PrivateMatchOptions.ClientParticipantId,
-                            "PixelFPV",
+                            ParticipantViewModel.SlotName(1),
                             IsReady: true,
                             PlayerRole.Hunter,
                             TimeSpan.Zero,
@@ -590,7 +590,7 @@ internal static partial class UiPreviewRenderer
 
             using (var setupWindow = new TelemetryWindow(
                        requiredSetup: true,
-                       displayNameOverride: "SkyRider",
+                       displayNameOverride: ParticipantViewModel.SlotName(0),
                        previewMode: true))
             {
                 setupWindow.Show();
@@ -602,7 +602,7 @@ internal static partial class UiPreviewRenderer
 
             using (var telemetryWindow = new TelemetryWindow(
                        requiredSetup: false,
-                       displayNameOverride: "SkyRider",
+                       displayNameOverride: ParticipantViewModel.SlotName(0),
                        previewMode: true))
             {
                 telemetryWindow.Show();
@@ -1286,7 +1286,7 @@ internal static partial class UiPreviewRenderer
             var seriesSeconds = final ? totals[index] : roundSeconds;
             return new PrivateMatchPlayerSnapshot(
                 id,
-                index == 0 ? "Local pilot" : $"Rival pilot {index}",
+                ParticipantViewModel.SlotName(index),
                 IsReady: true,
                 role,
                 CurrentEscape: role == PlayerRole.Evader ? TimeSpan.FromSeconds(roundSeconds) : TimeSpan.Zero,
@@ -1341,17 +1341,16 @@ internal static partial class UiPreviewRenderer
             OverlayMatchOutcome.Draw => new[] { 84, 84, 48 },
             _ => new[] { 84, 52 },
         };
-        var names = new[] { "Local pilot", "Rival pilot", "Pilot 3", "Pilot 4", "Pilot 5" };
-        var players = names.Take(totals.Length).Select((name, index) => new PrivateMatchPlayerSnapshot(
+        var players = totals.Select((total, index) => new PrivateMatchPlayerSnapshot(
             index == 0 ? PrivateMatchOptions.HostParticipantId : $"preview-{index}",
-            name,
+            ParticipantViewModel.SlotName(index),
             true,
             index == (outcome == OverlayMatchOutcome.Defeat ? 0 : 1) ? PlayerRole.Hunter : PlayerRole.Evader,
             index == 0 ? TimeSpan.FromSeconds(45) : TimeSpan.Zero,
-            TimeSpan.FromSeconds(Math.Max(1, totals[index] - 10)),
-            TimeSpan.FromSeconds(totals[index]))
+            TimeSpan.FromSeconds(Math.Max(1, total - 10)),
+            TimeSpan.FromSeconds(total))
         {
-            LastCompletedEscape = TimeSpan.FromSeconds(Math.Max(1, totals[index] - 10)),
+            LastCompletedEscape = TimeSpan.FromSeconds(Math.Max(1, total - 10)),
         }).ToArray();
         return new PrivateMatchStateSnapshot(
             phase,

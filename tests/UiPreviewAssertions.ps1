@@ -1155,8 +1155,8 @@ function Assert-FlightNameAlignment {
     $bitmap = [System.Drawing.Bitmap]::new((Join-Path $RenderRoot 'overlay-hud-running.png'))
     try {
         if ($bitmap.Width -ne 1600 -or $bitmap.Height -ne 900) { throw 'Unexpected flight reference dimensions.' }
-        # The initials L and R end on the baseline. The p in "pilot" descends
-        # below it, so checking only the center of the name misses text drift.
+        # The P in both player labels ends on the baseline. The y descends
+        # below it, so use the initial to measure alignment with the times.
         $columns = @(
             @{ Name = 'rank'; Left = 29; Right = 67 }
             @{ Name = 'initial'; Left = 75; Right = 83 }

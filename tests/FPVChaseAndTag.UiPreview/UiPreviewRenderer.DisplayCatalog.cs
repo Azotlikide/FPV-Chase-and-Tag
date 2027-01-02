@@ -20,7 +20,7 @@ internal static partial class UiPreviewRenderer
 {
     private static readonly string[] CatalogNames =
     [
-        "SkyRider",
+        ParticipantViewModel.SlotName(0),
         "Li",
         "Pilot-With-A-Name-That-Tests-Ellipsis",
         "Nova",

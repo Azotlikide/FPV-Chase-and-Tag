@@ -358,7 +358,7 @@ public sealed partial class MainViewModel
             var participantId = GroupParticipantId(index);
             var isLocal = index == 0;
             Participants.Add(new ParticipantViewModel(
-                isLocal ? _localDisplayName : $"Player {index + 1}",
+                isLocal ? _localDisplayName : ParticipantViewModel.SlotName(index),
                 isLocal,
                 isHost: isLocal,
                 isReady: false,
@@ -505,7 +505,9 @@ public sealed partial class MainViewModel
         {
             var participantId = expectedRemoteIds[index];
             Participants.Add(new ParticipantViewModel(
-                $"Player {index + 2}",
+                ParticipantViewModel.SlotName(TryGetGroupParticipantIndex(participantId, out var slot) && slot < MaximumPlayers
+                    ? slot
+                    : index + 1),
                 isLocal: false,
                 isHost: string.Equals(
                     participantId,

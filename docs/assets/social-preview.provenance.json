@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "source": "docs/assets/hero.svg",
-  "sourceSha256": "D7D82CB99091CE6056FF31D45F93AF938453B2AECC4F08488C4376D66AAA545A",
+  "sourceSha256": "6FDB31649F2C5FD33011349FA329372994C5C3BBDB63E9CF13B2FC486FDCB870",
   "output": "docs/assets/social-preview.png",
-  "outputSha256": "84D238F6417AF09B43372C181045DEACD676F99D5DE1838BD7AD309DC53AB606",
+  "outputSha256": "F6F3BCC12B64266C8823C477805C5C83C9D6956DD3E83ABACFA43C038977A790",
   "width": 1280,
   "height": 640,
   "method": "Sharp 0.35.5. Composite a 1280x400 hero at (0,120) over a 1280x640 centered cover of the same SVG with blur 26, brightness 0.42 and matte #03070c.",
-  "contentChanges": "The banner background now reaches all four square corners. Original drone, text, lobby and role symbols preserved."
+  "contentChanges": "The lobby lists Player A (You) and Player B. The original square corners, drone and role symbols are preserved."
 }

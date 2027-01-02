@@ -24,15 +24,15 @@
 
 ### Classic
 
-Alex 追 Sam。Alex 一抓到 Sam，**就轮到 Sam 追 Alex 了。** 累计逃脱时间最长的飞手获胜。
+Player A 追赶 Player B。追上之后，**就轮到 Player B 追 Player A 了。** 累计逃脱时间最长的飞手获胜。
 
-![Alex 追上 Sam 后，两人交换角色，追逐方向随之反转。](../assets/classic-chase.svg)
+![Player A 超过 Player B，两架无人机交换颜色，Player B 开始追赶 Player A。](../assets/classic-chase.gif)
 
 ### Infection
 
-被抓到的飞手也会加入追捕。Alex 抓到 Sam 后，**两人一起追 Mia。** 所有回合累计生存时间最长的飞手获胜。
+被抓到的飞手也会加入追捕。Player A 抓到 Player B 后，**两人一起追 Player C。** 所有回合累计生存时间最长的飞手获胜。
 
-![Mia 逃跑时，Alex 抓到了 Sam。接下来，Alex 和 Sam 一起追 Mia。](../assets/infection-chase.svg)
+![Player A 抓到 Player B。两架红色无人机一起追赶 Player C。](../assets/infection-chase.svg)
 
 **Easy Hunter** · 追逐时间过长或追捕者比分落后时，房主可让捕获半径增大。
 

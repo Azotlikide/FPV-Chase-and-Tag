@@ -139,6 +139,8 @@ partial class Program
             isReady: player.IsReady,
             player.ParticipantId));
         var options = MainViewModel.BuildChaserOptions(participants, "Random");
+        Equal("First", options[0].DisplayName);
+        Equal("Second", options[1].DisplayName);
         Equal("HOST", options[0].ParticipantId);
         Equal("CLIENT", options[1].ParticipantId);
         Equal("THIRD", options[2].ParticipantId);

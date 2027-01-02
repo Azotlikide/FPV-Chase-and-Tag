@@ -24,15 +24,15 @@ Rot jagt Blau. Um jemanden zu fangen, musst du nur nah genug an die andere Drohn
 
 ### Classic
 
-Alex jagt Sam. Sobald Alex Sam fängt, **jagt Sam hinter Alex her.** Wer insgesamt am längsten entkommt, gewinnt.
+Player A jagt Player B. Sobald Player A aufholt, **jagt Player B hinter Player A her.** Wer insgesamt am längsten entkommt, gewinnt.
 
-![Alex holt Sam ein. Die Rollen wechseln und die Jagd geht in die andere Richtung weiter.](../assets/classic-chase.svg)
+![Player A überholt Player B. Die Farben wechseln und Player B nimmt die Verfolgung auf.](../assets/classic-chase.gif)
 
 ### Infection
 
-Wer gefangen wird, jagt mit. Alex fängt Sam und **beide jagen jetzt Mia.** Wer über alle Runden hinweg die längste Überlebenszeit sammelt, gewinnt.
+Wer gefangen wird, jagt mit. Player A fängt Player B und **beide jagen jetzt Player C.** Wer über alle Runden hinweg die längste Überlebenszeit sammelt, gewinnt.
 
-![Alex fängt Sam, während Mia entkommt. Dann verfolgen Alex und Sam gemeinsam Mia.](../assets/infection-chase.svg)
+![Player A fängt Player B. Beide roten Drohnen verfolgen nun Player C.](../assets/infection-chase.svg)
 
 **Easy Hunter** · Der Gastgeber kann bei langer Verfolgung oder Punkterückstand des Jägers den Fangradius vergrößern.
 

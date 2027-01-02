@@ -658,7 +658,7 @@ Assert-True ($previewRenderer -match 'main-window-dpi-150\.png' -and
              $previewRenderer -match 'RenderMainDesignAtDpi\(mainWindow, 144d,(?s:.*?)RenderElement\(design, mainDpi150Path, 144d\)' -and
              $previewRenderer -match 'VisualTreeHelper\.SetRootDpi\(root, new DpiScale\(dpi / 96d, dpi / 96d\)\)(?s:.*?)root\.Measure\(size\)(?s:.*?)root\.Arrange\((?s:.*?)render\(root\)' -and
              $previewRenderer -match 'GetDpi\(window\.SettingsButtonForPreview\)\.PixelsPerInchX != dpi') 'Visual QA must render a Windows DPI matrix from 100 through 400 percent and lay out the Settings badge at the requested raster DPI.'
-Assert-True ($previewRenderer -match 'displayNameOverride: "SkyRider"') 'Visual QA must never persist the real local Steam persona.'
+Assert-True ($previewRenderer -match 'displayNameOverride: ParticipantViewModel\.SlotName\(0\)') 'Visual QA must never persist the real local Steam persona.'
 $previewToolFiles = @([regex]::Matches($previewTool, "(?m)^\s*'([^']+\.png)'\s*$") | ForEach-Object { $_.Groups[1].Value })
 Assert-True ($previewTool -match 'Start-Process' -and
              $previewTool -match '(?m)^\s*-PassThru\s*$' -and
@@ -1038,12 +1038,12 @@ Assert-True ($english -match 'OverlayLayoutMode">Overlay layout' -and
              $overlayXaml -notmatch 'Skeleton' -and
              -not (Test-Path -LiteralPath (Join-Path $appRoot 'Controls\OverlayEditSkeletonFactory.cs')) -and
              ([regex]::Matches($overlayEditPreview, 'new PilotDefinition\("preview-')).Count -eq 8 -and
-             $overlayEditPreview -match 'SkyRider' -and $overlayEditPreview -match 'RotorFox' -and
+             $overlayEditPreview -match 'ParticipantViewModel\.SlotName\(index\)' -and
              $overlayEditPreview -match 'CreateAvatar' -and
              $overlayEditPreview -match 'OverlayTimerMode\.TotalWithAttempt' -and
              $overlayEditPreview -match 'OverlayGapReference\.Previous' -and
              $overlayEditPreview -notmatch 'PrivateMatchStateSnapshot|TelemetryPacket|FPVChaseAndTag\.Networking|CommandLine|Environment\.GetCommandLineArgs' -and
-             $overlayViewModel -notmatch 'SkyRider|RotorFox|preview-local') 'HUD editing must show representative fictional values through the real widget bodies while keeping them isolated from match state and runtime data.'
+             $overlayViewModel -notmatch 'ParticipantViewModel\.SlotName|preview-local') 'HUD editing must show representative fictional values through the real widget bodies while keeping them isolated from match state and runtime data.'
 Assert-True ($overlayCode -match 'SetWindowPos' -and $overlayCode -match 'Uncrashed-Win64-Shipping' -and
              $appProject -match '<ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>') 'The overlay must target the game client area with per-monitor high-DPI awareness.'
 Assert-True ($appCode -notmatch '--visual-demo|--visual-qa' -and
