@@ -38,7 +38,7 @@ function Assert-AssetRegister([string] $Path) {
     }
     foreach ($family in 'Application mark', 'Role-transition audio bank', 'Victory and defeat audio',
                           'Random dice icon', 'Update-result status icons', 'HUD artwork',
-                          'Repository presentation SVGs', 'Social preview', 'Documentation screenshots') {
+                          'Repository presentation SVGs', 'Social preview', 'Documentation screenshots', 'Mode timelines') {
         if ($families[$family] -cne 'Cleared') { throw "Missing cleared asset register row for $family." }
     }
     foreach ($family in 'Upstream UE4SS archive and binaries', 'Superseded update artwork', 'Superseded drone thumbnail',

@@ -4,7 +4,7 @@
 
 ## Start from a clean copy
 
-On Windows x64, install Git, PowerShell 7.4 or later and a compatible [.NET 10 SDK](../../global.json). Clone the repository so the assistant can inspect changes and run the publication audit.
+On Windows x64, install Git, PowerShell 7.4 or later and a compatible [.NET 10 SDK](../../global.json). Start in a short folder such as `C:\src` to leave room for nested NuGet paths. Clone the repository so the assistant can inspect changes and run the publication audit.
 
 ```powershell
 git clone https://github.com/Azotlikide/FPV-Chase-and-Tag.git
@@ -32,6 +32,7 @@ Find the desktop executable with `Get-ChildItem src/FPVChaseAndTag.App/bin/Relea
 | --- | --- |
 | SDK resolution failed | Compare `dotnet --list-sdks` with [global.json](../../global.json). The optional `./tools/bootstrap.ps1 -InstallLocalSdk` downloads a local SDK with your approval. |
 | A locked restore failed | Check package availability and the reported dependency before changing any lock file. |
+| MSB3030 reports missing runtime files that exist on disk | Check the full paths. If they reach 260 characters, try a fresh checkout closer to the drive root and repeat the build. |
 | A connection or transport check is unavailable | Read [service configuration](../../config/README.md) and [native build requirements](../toolchain-policy.md). Keep local addresses and credentials private. |
 
 For a UI patch, follow the [render and measurement guide](../../skills/fpv-change-validation/SKILL.md). For tests that require local sockets or a native build, see [which checks to run](../../CONTRIBUTING.md#choose-the-right-checks). Always distinguish an isolated test from a real flight.

@@ -16,17 +16,23 @@
 
 <p align="center"><strong>追うのはひとり。逃げる側は時間との勝負。Uncrashed で 2〜8 人の鬼ごっこを楽しむためのカスタム HUD 付きアプリです。</strong></p>
 
-<p align="center"><a href="https://github.com/Azotlikide/FPV-Chase-and-Tag/releases">Windows 版</a> · <a href="../tour.md">HUD と結果</a> · <a href="../roadmap.md">ロードマップ</a> · <a href="../../SUPPORT.md">ヘルプ</a></p>
+<p align="center"><a href="#始め方"><strong>始め方</strong></a> · <a href="https://github.com/Azotlikide/FPV-Chase-and-Tag/releases">Windows 版</a> · <a href="../tour.md">HUD と結果</a> · <a href="../roadmap.md">ロードマップ</a> · <a href="../../SUPPORT.md">ヘルプ</a></p>
 
 ## 追いかけっこの流れ
 
+青い翼は逃げているパイロットを表し、その間だけ得点に時間が加算されます。赤い照準は追う側です。捕獲範囲まで近づけば、ドローン同士が触れなくても捕まえられます。
+
 ### Classic
 
-Alex が追いかけてきます。橋の下をくぐって **20 秒間** 逃げましたが、ついに Alex が捕獲範囲に入りました。ドローン同士が接触する必要はありません。
+**捕まえると、2 人の役割が入れ替わります。** 開始から `00:20` で Alex が Sam を捕まえます。10 秒後に Sam が Alex を捕まえると、Sam のタイマーが再び動き出します。さらに 10 秒逃げると、Sam の合計は `00:30`。逃げた時間の合計が最も長い人が勝ちです。
 
-**今度はあなたが Alex を追う番です。** あなたのタイマーは `00:20` で止まり、Alex のタイマーが動き始めます。Alex を捕まえると、再びあなたが逃げる番です。さらに 10 秒逃げれば合計は `00:30`。逃げた時間の合計が最も長い人が勝ちです。
+![Sam は 20 秒逃げ、10 秒追いかけ、さらに 10 秒逃げます。逃げた時間は Sam が計 30 秒、Alex が 10 秒です。](../assets/classic-time.svg)
 
-**Infection** · 捕まった人もハンターになります。全ラウンドの合計生存時間で競います。
+### Infection
+
+**捕まった人も追う側に加わります。** 開始 20 秒で Alex が Sam を捕まえ、40 秒で 2 人が Mia を捕まえます。このラウンドで最も長く逃げたのは Mia です。全ラウンドの合計生存時間が最も長い人が勝ちです。
+
+![最初は Alex が追い、20 秒後に Sam が加わります。Mia は 40 秒逃げます。](../assets/infection-time.svg)
 
 **Easy Hunter** · 追跡が長引いたときやハンターの得点が低いときに、捕獲範囲を広げる設定です。
 
@@ -34,7 +40,7 @@ Alex が追いかけてきます。橋の下をくぐって **20 秒間** 逃げ
 
 1. [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases) の **Assets** で、末尾が **win-x64.zip** の Windows x64 用ファイルを探します。
 2. ZIP を右クリックし、**すべて展開** を選びます。
-3. 展開した **FPV Chase & Tag** フォルダーを開き、`FPVChaseAndTag.exe` をダブルクリックします。
+3. 展開した **FPV Chase & Tag** フォルダーを開き、`FPVChaseAndTag.exe` をダブルクリックします。 初回起動時に Windows コンポーネントの使用条件をご確認ください。
 
 .NET は同梱されています。ポータブル版 ZIP は未署名です。 [ヘルプ](../../SUPPORT.md#first-launch)
 

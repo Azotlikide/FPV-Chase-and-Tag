@@ -16,17 +16,23 @@
 
 <p align="center"><strong>Einer jagt, die anderen fliegen gegen die Uhr. Für 2–8 Piloten in Uncrashed mit anpassbarem HUD.</strong></p>
 
-<p align="center"><a href="https://github.com/Azotlikide/FPV-Chase-and-Tag/releases">Windows-Versionen</a> · <a href="../tour.md">HUD und Ergebnisse</a> · <a href="../roadmap.md">Roadmap</a> · <a href="../../SUPPORT.md">Hilfe</a></p>
+<p align="center"><a href="#erste-schritte"><strong>Erste Schritte</strong></a> · <a href="https://github.com/Azotlikide/FPV-Chase-and-Tag/releases">Windows-Versionen</a> · <a href="../tour.md">HUD und Ergebnisse</a> · <a href="../roadmap.md">Roadmap</a> · <a href="../../SUPPORT.md">Hilfe</a></p>
 
 ## So läuft eine Verfolgung ab
 
+Der blaue Flügel zeigt, wer gerade entkommt und Zeit sammelt. Das rote Fadenkreuz markiert die Jäger. Für einen Fang reicht es, nah genug heranzufliegen. Die Drohnen müssen sich nicht berühren.
+
 ### Classic
 
-Alex jagt dich. Du fliegst unter einer Brücke durch und hältst **20 Sekunden** lang Abstand. Dann kommt Alex nah genug, um dich zu fangen. Die Drohnen müssen sich dafür nicht berühren.
+**Bei jedem Fang wechseln die beiden ihre Rollen.** Alex fängt Sam nach `00:20`. Zehn Sekunden später fängt Sam Alex und Sams Uhr läuft weiter. Nach weiteren zehn Sekunden auf der Flucht steht sie bei `00:30`. Wer insgesamt am längsten entkommt, gewinnt.
 
-**Jetzt jagst du Alex.** Deine Uhr bleibt bei `00:20` stehen und die von Alex läuft. Sobald du Alex fängst, fliegst du wieder davon. Zehn weitere Sekunden bringen dich auf `00:30`. Wer insgesamt am längsten entkommt, gewinnt.
+![Sam entkommt 20 Sekunden lang, jagt 10 Sekunden und entkommt weitere 10 Sekunden. Sam kommt auf 30 Sekunden, Alex auf 10.](../assets/classic-time.svg)
 
-**Infection** · Gefangene werden zu Jägern. Es zählt die gesamte Überlebenszeit aller Runden.
+### Infection
+
+**Wer gefangen wird, jagt mit.** Alex fängt Sam nach 20 Sekunden. Gemeinsam fangen sie Mia nach insgesamt 40 Sekunden. Mia hält in dieser Runde am längsten durch. Über alle Runden gewinnt die längste Gesamtüberlebenszeit.
+
+![Alex jagt von Anfang an, Sam ab Sekunde 20. Mia überlebt 40 Sekunden.](../assets/infection-time.svg)
 
 **Easy Hunter** · Der Gastgeber kann bei langer Verfolgung oder Punkterückstand des Jägers den Fangradius vergrößern.
 
@@ -34,7 +40,7 @@ Alex jagt dich. Du fliegst unter einer Brücke durch und hältst **20 Sekunden**
 
 1. Suche unter [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases) → **Assets** die Windows-x64-Datei mit der Endung **win-x64.zip**.
 2. Klicke mit der rechten Maustaste auf die ZIP-Datei und wähle **Alle extrahieren**.
-3. Öffne den entpackten Ordner **FPV Chase & Tag** und starte `FPVChaseAndTag.exe` per Doppelklick.
+3. Öffne den entpackten Ordner **FPV Chase & Tag** und starte `FPVChaseAndTag.exe` per Doppelklick. Lies beim ersten Start die Bedingungen für die Windows-Komponenten.
 
 .NET ist enthalten. Das portable ZIP-Archiv ist nicht signiert. [Hilfe](../../SUPPORT.md#first-launch)
 

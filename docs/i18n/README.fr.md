@@ -16,17 +16,23 @@
 
 <p align="center"><strong>Un pilote chasse, les autres jouent contre la montre. De 2 à 8 pilotes dans Uncrashed, avec un HUD personnalisable.</strong></p>
 
-<p align="center"><a href="https://github.com/Azotlikide/FPV-Chase-and-Tag/releases">Versions Windows</a> · <a href="../tour.md">HUD et résultats</a> · <a href="../roadmap.md">Feuille de route</a> · <a href="../../SUPPORT.md">Aide</a></p>
+<p align="center"><a href="#démarrage-rapide"><strong>Démarrage rapide</strong></a> · <a href="https://github.com/Azotlikide/FPV-Chase-and-Tag/releases">Versions Windows</a> · <a href="../tour.md">HUD et résultats</a> · <a href="../roadmap.md">Feuille de route</a> · <a href="../../SUPPORT.md">Aide</a></p>
 
 ## Comment se déroule une poursuite ?
 
+L’aile bleue indique qui s’échappe et marque des points. La cible rouge indique qui chasse. Pour capturer un pilote, il suffit de s’approcher assez près de son drone, sans avoir à le toucher.
+
 ### Classic
 
-Alex te poursuit. Tu passes sous un pont et tu lui échappes pendant **20 secondes**. Alex se rapproche assez pour te capturer. Les drones n’ont pas besoin de se toucher.
+**À chaque capture, les rôles s’inversent.** Alex attrape Sam au bout de `00:20`. Dix secondes plus tard, Sam rattrape Alex et son chrono repart. Encore dix secondes de fuite et Sam passe à `00:30`. Le pilote qui cumule le plus de temps en fuite gagne.
 
-**À toi de poursuivre Alex.** Ton chrono s’arrête à `00:20` et le sien démarre. Dès que tu le rattrapes, tu repars en fuite. Dix secondes de plus et ton score passe à `00:30`. Le pilote qui a cumulé le plus de temps en fuite gagne.
+![Sam fuit pendant 20 secondes, chasse pendant 10 secondes, puis fuit encore 10 secondes. Sam totalise 30 secondes et Alex 10.](../assets/classic-time.svg)
 
-**Infection** · Chaque pilote attrapé rejoint les chasseurs. Le plus long temps de survie cumulé sur toutes les manches l’emporte.
+### Infection
+
+**Chaque pilote attrapé rejoint les chasseurs.** Alex attrape Sam au bout de 20 secondes. Ensemble, ils rattrapent Mia à la 40ᵉ seconde. Mia a tenu le plus longtemps sur cette manche. Pour gagner la partie, il faut cumuler le plus de temps de survie sur l’ensemble des manches.
+
+![Alex chasse dès le départ. Sam rejoint Alex après 20 secondes. Mia tient 40 secondes.](../assets/infection-time.svg)
 
 **Easy Hunter** · L’hôte peut élargir le rayon de capture si la poursuite s’éternise ou si le chasseur est en retard au score.
 
@@ -34,7 +40,7 @@ Alex te poursuit. Tu passes sous un pont et tu lui échappes pendant **20 second
 
 1. Dans [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases), ouvre **Assets** et cherche le ZIP Windows x64 dont le nom se termine par **win-x64.zip**.
 2. Fais un clic droit sur le ZIP et choisis **Extraire tout**.
-3. Ouvre le dossier extrait **FPV Chase & Tag** et double-clique sur `FPVChaseAndTag.exe`.
+3. Ouvre le dossier extrait **FPV Chase & Tag** et double-clique sur `FPVChaseAndTag.exe`. Au premier lancement, lis les conditions des composants Windows.
 
 .NET est inclus. Le ZIP portable n’est pas signé. [Aide](../../SUPPORT.md#first-launch)
 

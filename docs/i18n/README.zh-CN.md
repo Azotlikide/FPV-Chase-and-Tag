@@ -16,17 +16,23 @@
 
 <p align="center"><strong>一人追，其他人争分夺秒。在 Uncrashed 中体验 2–8 人追逐，飞行界面可自定义。</strong></p>
 
-<p align="center"><a href="https://github.com/Azotlikide/FPV-Chase-and-Tag/releases">Windows 版本</a> · <a href="../tour.md">飞行界面与成绩</a> · <a href="../roadmap.md">路线图</a> · <a href="../../SUPPORT.md">帮助</a></p>
+<p align="center"><a href="#快速开始"><strong>快速开始</strong></a> · <a href="https://github.com/Azotlikide/FPV-Chase-and-Tag/releases">Windows 版本</a> · <a href="../tour.md">飞行界面与成绩</a> · <a href="../roadmap.md">路线图</a> · <a href="../../SUPPORT.md">帮助</a></p>
 
 ## 追逐怎么玩
 
+蓝色翅膀表示正在逃脱，计时得分。红色准星表示正在追捕。只要飞进捕获范围就算抓到对方，两架无人机不必接触。
+
 ### Classic
 
-Alex 在追你。你从桥下飞过，成功躲了 **20 秒**。接着 Alex 飞进了捕获范围，你就被抓住了。两架无人机不需要碰到一起。
+**每次抓到对方，两人就互换角色。** 比赛进行到 `00:20` 时，Alex 抓到了 Sam。10 秒后，Sam 抓到了 Alex，Sam 的逃脱计时继续。再坚持 10 秒，Sam 的累计逃脱时间就达到 `00:30`。累计逃脱时间最长的飞手获胜。
 
-**现在换你追 Alex。** 你的计时停在 `00:20`，Alex 开始计时。抓到 Alex 后，又轮到你逃跑。再坚持 10 秒，你的累计时间就达到 `00:30`。整场比赛累计逃脱时间最长的飞手获胜。
+![Sam 先逃了 20 秒，追了 10 秒，再逃了 10 秒。Sam 的逃脱时间合计 30 秒，Alex 合计 10 秒。](../assets/classic-time.svg)
 
-**Infection** · 被抓到的飞手加入追捕队。所有回合累计生存时间最长者获胜。
+### Infection
+
+**被抓到的飞手加入追捕队。** 第 20 秒，Alex 抓到了 Sam。第 40 秒，两人一起抓到了 Mia。Mia 在这一轮坚持得最久。所有回合累计生存时间最长的飞手获胜。
+
+![Alex 从一开始就负责追捕。Sam 在第 20 秒加入追捕。Mia 坚持了 40 秒。](../assets/infection-time.svg)
 
 **Easy Hunter** · 追逐时间过长或追捕者比分落后时，房主可让捕获半径增大。
 
@@ -34,7 +40,7 @@ Alex 在追你。你从桥下飞过，成功躲了 **20 秒**。接着 Alex 飞�
 
 1. 打开 [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases)，在 **Assets** 中查找文件名以 **win-x64.zip** 结尾的 Windows x64 压缩包。
 2. 右键单击 ZIP 文件，选择 **全部解压缩**。
-3. 打开解压后的 **FPV Chase & Tag** 文件夹，双击 `FPVChaseAndTag.exe`。
+3. 打开解压后的 **FPV Chase & Tag** 文件夹，双击 `FPVChaseAndTag.exe`。 首次启动时，请阅读 Windows 组件的使用条款。
 
 已包含 .NET。便携版 ZIP 未签名。 [帮助](../../SUPPORT.md#first-launch)
 

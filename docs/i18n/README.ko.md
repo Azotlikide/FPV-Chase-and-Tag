@@ -16,17 +16,23 @@
 
 <p align="center"><strong>한 명은 쫓고 나머지는 시간을 벌어 보세요. Uncrashed에서 2~8명이 즐기는 술래잡기에 맞춤형 HUD를 더합니다.</strong></p>
 
-<p align="center"><a href="https://github.com/Azotlikide/FPV-Chase-and-Tag/releases">Windows 버전</a> · <a href="../tour.md">HUD와 결과</a> · <a href="../roadmap.md">로드맵</a> · <a href="../../SUPPORT.md">도움말</a></p>
+<p align="center"><a href="#시작하기"><strong>시작하기</strong></a> · <a href="https://github.com/Azotlikide/FPV-Chase-and-Tag/releases">Windows 버전</a> · <a href="../tour.md">HUD와 결과</a> · <a href="../roadmap.md">로드맵</a> · <a href="../../SUPPORT.md">도움말</a></p>
 
 ## 추격 방법
 
+파란 날개는 도망치며 시간을 쌓는 사람을, 빨간 조준선은 술래를 나타냅니다. 드론끼리 닿지 않아도 포획 범위 안에 들어오면 잡을 수 있습니다.
+
 ### Classic
 
-Alex가 쫓아옵니다. 다리 밑으로 빠져나가 **20초** 동안 도망쳤지만 결국 Alex가 포획 범위 안으로 들어옵니다. 드론끼리 닿을 필요는 없습니다.
+**상대를 잡으면 두 사람의 역할이 바뀝니다.** `00:20`에 Alex가 Sam을 잡습니다. 10초 뒤 Sam이 Alex를 잡으면 Sam의 타이머가 다시 돌아갑니다. 10초를 더 도망치면 Sam의 기록은 `00:30`이 됩니다. 도망친 시간을 합산해 가장 긴 사람이 이깁니다.
 
-**이제 당신이 Alex를 쫓을 차례입니다.** 당신의 타이머는 `00:20` 에서 멈추고 Alex의 타이머가 시작됩니다. Alex를 잡으면 다시 도망칩니다. 10초를 더 버티면 총 `00:30` 이 됩니다. 도망친 시간이 가장 긴 사람이 이깁니다.
+![Sam은 20초 동안 도망치고 10초 동안 쫓다가 다시 10초 동안 도망칩니다. Sam의 기록은 30초, Alex의 기록은 10초입니다.](../assets/classic-time.svg)
 
-**Infection** · 잡힌 사람도 술래가 됩니다. 모든 라운드의 생존 시간을 합산해 승자를 정합니다.
+### Infection
+
+**잡힌 사람도 술래가 됩니다.** 20초에 Alex가 Sam을 잡고, 40초에 두 사람이 함께 Mia를 잡습니다. 이번 라운드에서는 Mia가 가장 오래 버텼습니다. 모든 라운드의 생존 시간을 합산해 가장 긴 사람이 이깁니다.
+
+![처음에는 Alex만 술래이고 20초에 Sam도 술래가 됩니다. Mia는 40초를 버팁니다.](../assets/infection-time.svg)
 
 **Easy Hunter** · 추격이 길어지거나 술래가 점수에서 뒤처질 때 호스트가 포획 반경을 넓히도록 설정할 수 있습니다.
 
@@ -34,7 +40,7 @@ Alex가 쫓아옵니다. 다리 밑으로 빠져나가 **20초** 동안 도망�
 
 1. [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases)의 **Assets**에서 이름이 **win-x64.zip**으로 끝나는 Windows x64 파일을 찾습니다.
 2. ZIP 파일을 마우스 오른쪽 버튼으로 클릭하고 **모두 추출**을 선택합니다.
-3. 압축을 푼 **FPV Chase & Tag** 폴더에서 `FPVChaseAndTag.exe` 파일을 두 번 클릭합니다.
+3. 압축을 푼 **FPV Chase & Tag** 폴더에서 `FPVChaseAndTag.exe` 파일을 두 번 클릭합니다. 처음 실행할 때 Windows 구성 요소의 사용 조건을 읽어 보세요.
 
 .NET이 포함되어 있습니다. 휴대용 ZIP은 서명되지 않았습니다. [도움말](../../SUPPORT.md#first-launch)
 
