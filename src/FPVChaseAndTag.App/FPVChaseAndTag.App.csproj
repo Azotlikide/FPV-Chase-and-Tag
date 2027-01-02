@@ -17,6 +17,12 @@
     <Version>$(FPVCTApplicationVersion)</Version>
     <FileVersion>$(FPVCTFileVersion)</FileVersion>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(SelfContained)' == 'true'">
+    <DefineConstants>$(DefineConstants);BUNDLED_WINDOWS_COMPONENTS</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../packaging/app/WINDOWS-COMPONENTS.txt" LogicalName="WindowsComponentTerms.txt" />
+  </ItemGroup>
   <ItemGroup Condition="'$(FPVCTUpdateSignerSha256)' != ''">
     <!-- The update signer is a trust anchor, so it is compiled into the
          application rather than read from a user-writable JSON file. -->

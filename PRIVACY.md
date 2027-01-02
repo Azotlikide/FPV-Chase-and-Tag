@@ -2,6 +2,11 @@
 
 FPV Chase & Tag runs on your Windows PC. It needs no central companion account. The project includes no advertising or third-party analytics SDK and does not sell personal data. This notice describes the supplied app. Modified builds and external services may handle data differently.
 
+## Windows component terms
+
+The self-contained app remembers acceptance of the Windows component terms in `%LOCALAPPDATA%\FPVChaseAndTag\windows-components.json`. The file contains a digest of the text you accepted. The app does not send the receipt anywhere. Delete the file with the companion closed to see the terms again.
+
+
 ## Before creating or joining a room
 
 Only connect with people you trust. The invitation authenticates a guest slot. Anyone who obtains a valid copy may use it. Encryption protects data in transit. The host and each connected guest can keep what they receive, and direct connections may reveal your IP address to the other endpoint. See [what a room invitation allows](SECURITY.md#what-a-room-invitation-allows).

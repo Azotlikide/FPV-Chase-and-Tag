@@ -2,6 +2,10 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:sys="clr-namespace:System;assembly=System.Runtime">
     <sys:String x:Key="AppTitle">FPV Chase &amp; Tag</sys:String>
+    <sys:String x:Key="WindowsComponentTitle">Windows component terms</sys:String>
+    <sys:String x:Key="WindowsComponentCopyright">Copyright © 2026–2027 FPV Chase &amp; Tag contributors</sys:String>
+    <sys:String x:Key="WindowsComponentDecline">Decline and exit</sys:String>
+    <sys:String x:Key="WindowsComponentAccept">Agree and continue</sys:String>
     <sys:String x:Key="AppSubtitle">Private companion for Uncrashed</sys:String>
     <sys:String x:Key="CreateSession">Create a session</sys:String>
     <sys:String x:Key="CreateDescription">Prepare a private lobby and an invitation to share.</sys:String>

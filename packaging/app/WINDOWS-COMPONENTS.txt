@@ -1,0 +1,7 @@
+Use the included Microsoft .NET and Windows SDK components only as part of FPV Chase & Tag on Windows. The same terms apply to these components in the updater and in updates unless new terms are supplied.
+
+Keep all notices intact. Do not extract these components for separate distribution, bypass their technical limits or reverse engineer them except as applicable law permits. Do not use them for harmful purposes or imply Microsoft endorsement.
+
+If you redistribute the bundle, comply with the applicable Microsoft distribution terms and require recipients to agree to protections at least as strong. See THIRD_PARTY_NOTICES.md in the Documentation folder for the components and licenses, including the .NET Library terms and Windows SDK section 2(a).
+
+These terms cover only the Microsoft components. Your GPLv3 rights in FPV Chase & Tag remain unchanged.

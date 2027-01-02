@@ -20,15 +20,15 @@
 
 ## Come funziona l’inseguimento
 
-Sei il drone blu. Ogni secondo fuori portata conta. Il cacciatore rosso può tagliare la curva e raggiungerti entrando nel raggio di cattura, senza bisogno di urtarti.
+### Classic
 
-![Classic · 01 A insegue B. 02 A prende B, che conserva il tempo accumulato. 03 B insegue A e parte il cronometro di A.](../assets/classic.svg)
+Alex ti insegue. Passi sotto un ponte e riesci a sfuggirgli per **20 secondi**. Poi Alex si avvicina abbastanza da prenderti. I droni non devono toccarsi.
 
-**01** A insegue B. **02** A prende B, che conserva il tempo accumulato. **03** B insegue A e parte il cronometro di A.
+**Ora tocca a te inseguire Alex.** Il tuo cronometro si ferma a `00:20` e parte il suo. Quando lo prendi, torni a fuggire. Altri dieci secondi e arrivi a `00:30`. Vince chi accumula più tempo in fuga.
 
-- **Classic** · I piloti si scambiano i ruoli. Vince chi accumula più tempo in fuga.
-- **Infection** · Chi viene preso si unisce ai cacciatori. Vince chi sopravvive più a lungo sommando tutti i round.
-- **Easy Hunter** · L’host può ampliare il raggio di cattura se l’inseguimento si prolunga o il cacciatore è indietro nel punteggio.
+**Infection** · Chi viene preso si unisce ai cacciatori. Vince chi sopravvive più a lungo sommando tutti i round.
+
+**Easy Hunter** · L’host può ampliare il raggio di cattura se l’inseguimento si prolunga o il cacciatore è indietro nel punteggio.
 
 ## Primi passi
 

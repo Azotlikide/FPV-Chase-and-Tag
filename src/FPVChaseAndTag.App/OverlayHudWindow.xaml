@@ -24,7 +24,7 @@
             <Setter Property="Background" Value="{DynamicResource FlightField}" />
             <Setter Property="CornerRadius" Value="8,8,0,0" />
             <Setter Property="Height" Value="32" />
-            <Setter Property="Padding" Value="0,0,0,4" />
+            <Setter Property="Padding" Value="0,0,0,2" />
         </Style>
         <Style x:Key="InstrumentIcon" TargetType="Border">
             <Setter Property="Background" Value="{DynamicResource FlightField}" />
@@ -37,12 +37,20 @@
             <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
-        <Style x:Key="FlightName" TargetType="TextBlock">
+        <!-- Keep the same line metrics for every column. A descender in one
+             pilot's name must never move that pilot above the rest of the row. -->
+        <Style x:Key="FlightRowText" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource FlightText}" />
             <Setter Property="Foreground" Value="{DynamicResource FlightPrimary}" />
-            <Setter Property="FontSize" Value="17" />
+            <Setter Property="FontSize" Value="16" />
             <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            <Setter Property="Padding" Value="0,0,0,2" />
+            <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
+            <Setter Property="Typography.NumeralStyle" Value="Lining" />
             <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="FlightName" TargetType="TextBlock" BasedOn="{StaticResource FlightRowText}">
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
         </Style>
         <Style x:Key="FlightValue" TargetType="TextBlock">
             <Setter Property="Foreground" Value="{DynamicResource FlightPrimary}" />
@@ -52,9 +60,8 @@
             <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
             <Setter Property="Typography.NumeralStyle" Value="Lining" />
         </Style>
-        <Style x:Key="FlightRank" TargetType="TextBlock" BasedOn="{StaticResource FlightLabel}">
-            <Setter Property="FontSize" Value="16" />
-            <Setter Property="FontWeight" Value="Bold" />
+        <Style x:Key="FlightRank" TargetType="TextBlock" BasedOn="{StaticResource FlightRowText}">
+            <Setter Property="Foreground" Value="{DynamicResource FlightSecondary}" />
             <Setter Property="TextAlignment" Value="Center" />
             <Style.Triggers>
                 <DataTrigger Binding="{Binding IsLocal}" Value="True">
@@ -65,12 +72,9 @@
                 </DataTrigger>
             </Style.Triggers>
         </Style>
-        <Style x:Key="RoleTextStyle" TargetType="TextBlock">
+        <Style x:Key="RoleTextStyle" TargetType="TextBlock" BasedOn="{StaticResource FlightRowText}">
             <Setter Property="Foreground" Value="{DynamicResource FlightEvader}" />
             <Setter Property="HorizontalAlignment" Value="Center" />
-            <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="FontSize" Value="16" />
-            <Setter Property="FontWeight" Value="Bold" />
             <Setter Property="Text" Value="{DynamicResource RunnerRole}" />
             <Style.Triggers>
                 <DataTrigger Binding="{Binding IsHunter}" Value="True">
@@ -133,13 +137,13 @@
                                         </Border.Style>
                                     </Border>
                                     <DockPanel Margin="8,0,12,0">
-                                        <TextBlock Width="48" Margin="0,0,4,1" Text="{Binding RankText}" Style="{StaticResource FlightRank}"
+                                        <TextBlock Width="48" Margin="0,0,4,0" Text="{Binding RankText}" Style="{StaticResource FlightRank}"
                                                    Visibility="{Binding DataContext.ShowLeaderboardRank, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                                        <Viewbox Width="96" Height="28" DockPanel.Dock="Right" StretchDirection="DownOnly"
+                                        <Viewbox Width="96" DockPanel.Dock="Right" StretchDirection="DownOnly"
                                                  Visibility="{Binding DataContext.ShowLeaderboardGap, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                            <TextBlock Text="{Binding GapText}" FontSize="18">
+                                            <TextBlock Text="{Binding GapText}">
                                                 <TextBlock.Style>
-                                                    <Style TargetType="TextBlock" BasedOn="{StaticResource FlightValue}">
+                                                    <Style TargetType="TextBlock" BasedOn="{StaticResource FlightRowText}">
                                                         <Setter Property="Foreground" Value="{DynamicResource FlightSecondary}" />
                                                         <Style.Triggers>
                                                             <DataTrigger Binding="{Binding IsLocal}" Value="True">
@@ -150,14 +154,12 @@
                                                 </TextBlock.Style>
                                             </TextBlock>
                                         </Viewbox>
-                                        <Viewbox Width="72" Height="28" Margin="0,1,0,0" DockPanel.Dock="Right" StretchDirection="DownOnly"
+                                        <Viewbox Width="72" DockPanel.Dock="Right" StretchDirection="DownOnly"
                                                  Visibility="{Binding DataContext.ShowLeaderboardTotal, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                            <TextBlock Text="{Binding TotalText}" Style="{StaticResource FlightValue}" />
+                                            <TextBlock Text="{Binding TotalText}" Style="{StaticResource FlightRowText}" />
                                         </Viewbox>
-                                        <controls:PilotNamePresenter Margin="0,0,4,0"
-                                                Visibility="{Binding DataContext.ShowLeaderboardName, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                            <TextBlock Text="{Binding DisplayName}" Style="{StaticResource FlightName}" />
-                                        </controls:PilotNamePresenter>
+                                        <TextBlock Text="{Binding DisplayName}" Style="{StaticResource FlightName}" Margin="0,0,4,0"
+                                                   Visibility="{Binding DataContext.ShowLeaderboardName, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource BooleanToVisibilityConverter}}" />
                                     </DockPanel>
                                 </Grid>
                             </DataTemplate>
@@ -273,7 +275,7 @@
                     </Border>
                     <Grid x:Name="LocalRoleCaption">
                         <Viewbox Margin="4,1,4,19" StretchDirection="DownOnly">
-                            <TextBlock Style="{StaticResource RoleTextStyle}" Text="{Binding RoleText}" FontSize="25" />
+                            <TextBlock Style="{StaticResource RoleTextStyle}" Text="{Binding RoleText}" FontSize="25" FontWeight="Bold" Padding="0" />
                         </Viewbox>
                         <TextBlock Margin="0,34,0,0" HorizontalAlignment="Center">
                             <TextBlock.Style>
@@ -317,8 +319,8 @@
                 <StackPanel>
                     <Border Style="{StaticResource FlightHeader}"
                             Visibility="{Binding ShowPlayerNames, Converter={StaticResource BooleanToVisibilityConverter}}">
-                        <DockPanel Margin="60,0,4,0">
-                            <TextBlock DockPanel.Dock="Right" Width="80" Text="{DynamicResource RoleLabel}"
+                            <DockPanel Margin="60,0,8,0">
+                                <TextBlock DockPanel.Dock="Right" Width="58" Text="{DynamicResource RoleLabel}"
                                        Style="{StaticResource FlightLabel}" TextAlignment="Center" />
                             <TextBlock Text="{DynamicResource PlayerColumn}" Style="{StaticResource FlightLabel}" />
                         </DockPanel>
@@ -329,7 +331,7 @@
                                 <Setter Property="ItemTemplate">
                                     <Setter.Value>
                                         <DataTemplate>
-                                            <DockPanel Height="40" Margin="4,0,12,0">
+                                            <DockPanel Height="40" Margin="4,0,8,0">
                                                 <Grid Width="56">
                                                     <Ellipse Width="30" Height="30" Visibility="{Binding HasAvatar, Converter={StaticResource BooleanToVisibilityConverter}}">
                                                         <Ellipse.Fill>
@@ -348,12 +350,8 @@
                                                         </Path.Style>
                                                     </Path>
                                                 </Grid>
-                                                <TextBlock DockPanel.Dock="Right" Width="64" Margin="0,0,0,1" Style="{StaticResource RoleTextStyle}" TextAlignment="Center" />
-                                                <Viewbox Margin="0,0,2,0" StretchDirection="DownOnly" HorizontalAlignment="Left">
-                                                    <controls:PilotNamePresenter Height="40" MinWidth="86" MaxWidth="104">
-                                                        <TextBlock Text="{Binding DisplayName}" Style="{StaticResource FlightName}" />
-                                                    </controls:PilotNamePresenter>
-                                                </Viewbox>
+                                                <TextBlock DockPanel.Dock="Right" Width="58" Style="{StaticResource RoleTextStyle}" TextAlignment="Center" />
+                                                <TextBlock Text="{Binding DisplayName}" Style="{StaticResource FlightName}" Margin="0,0,4,0" />
                                             </DockPanel>
                                         </DataTemplate>
                                     </Setter.Value>

@@ -246,6 +246,59 @@ internal static partial class UiPreviewRenderer
         }
     }
 
+    private static void VerifyWindowsComponents(Window owner, string directory)
+    {
+        // Drive only this isolated dialog. No real receipt or game files are touched.
+        foreach (var action in new[] { "decline", "close", "agree" })
+        {
+            var dialog = new WindowsComponentsWindow
+            {
+                Owner = owner,
+                ShowInTaskbar = false,
+                ShowActivated = false,
+                Opacity = 0,
+            };
+            AppearanceService.ApplyPreviewScale(dialog, 560, 496, 100);
+            var click = dialog.Dispatcher.InvokeAsync(() =>
+            {
+                try
+                {
+                    if (!dialog.IsVisible || !dialog.ExitButton.IsDefault || !dialog.ExitButton.IsCancel ||
+                        dialog.AgreeButton.IsDefault || dialog.TermsText.Text != WindowsComponentTerms.Text)
+                    {
+                        throw new InvalidOperationException("Component terms must require explicit agreement.");
+                    }
+                    VerifyCaptionPlacement(dialog);
+                    if (action == "decline")
+                    {
+                        var root = (FrameworkElement)dialog.Content;
+                        RenderElement(root, Path.Combine(directory, "windows-components.png"));
+                        RenderElement(root, Path.Combine(directory, "windows-components-150.png"), 144);
+                    }
+                    if (action == "close")
+                    {
+                        dialog.Close();
+                    }
+                    else
+                    {
+                        var button = action == "agree" ? dialog.AgreeButton : dialog.ExitButton;
+                        button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent, button));
+                    }
+                }
+                finally
+                {
+                    if (dialog.IsVisible) dialog.Close();
+                }
+            }, DispatcherPriority.ApplicationIdle);
+            var accepted = dialog.ShowDialog() == true;
+            click.Task.GetAwaiter().GetResult();
+            if (accepted != (action == "agree"))
+            {
+                throw new InvalidOperationException("Unexpected component agreement result.");
+            }
+        }
+    }
+
     private static void VerifyConsentDialog(Window owner, bool repair, bool allow, string directory)
     {
         // No application operation is wired to this dialog. Only inspect its return value.

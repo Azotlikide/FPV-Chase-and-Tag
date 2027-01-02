@@ -22,6 +22,7 @@ var tests = new (string Name, Action Run)[]
     ("HUD editor placement persists bounded pixel geometry", HudEditorPlacementIsBounded),
     ("HUD editor uses representative fictional data without touching match state", HudEditorPreviewIsRepresentative),
     ("fresh lobby settings use the requested defaults", FreshLobbyDefaultsMatchRequestedValues),
+    ("Windows component terms require explicit, per-text local consent", WindowsTermsRequireConsent),
     ("Steam sharing preserves saved choices regardless of the legacy version marker", SteamSharingPreservesSavedChoices),
     ("settings recovery keeps Steam sharing off until a valid choice is available", SteamSharingRecoversPrivately),
     ("local settings reject non-finite and hostile values", LocalSettingsRejectHostileValues),

@@ -19,7 +19,20 @@ public partial class App : Application
             Shutdown(2);
             return;
         }
+#if BUNDLED_WINDOWS_COMPONENTS
+        // The first modal can be the only open window during startup.
+        ShutdownMode = ShutdownMode.OnExplicitShutdown;
+        var receipt = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "FPVChaseAndTag", "windows-components.json");
+        if (!WindowsComponentTerms.Confirm(receipt, () => new WindowsComponentsWindow().ShowDialog() == true))
+        {
+            Shutdown();
+            return;
+        }
+#endif
         var mainWindow = new MainWindow(persistSettings: true, roleAudio: new RoleAudioService());
+        MainWindow = mainWindow;
+        ShutdownMode = ShutdownMode.OnLastWindowClose;
         mainWindow.Show();
         if (ApplicationUpdateService.TryConsumeLatestPortableUpdateResult(out var updateResult) &&
             updateResult is not null)

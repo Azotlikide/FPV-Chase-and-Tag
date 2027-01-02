@@ -30,6 +30,8 @@ else {
 }
 
 $expectedFiles = @(
+    'windows-components.png'
+    'windows-components-150.png'
     'main-window.png'
     'main-window-infection.png'
     'main-window-dpi-150.png'

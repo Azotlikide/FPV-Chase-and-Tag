@@ -1155,15 +1155,27 @@ function Assert-FlightNameAlignment {
     $bitmap = [System.Drawing.Bitmap]::new((Join-Path $RenderRoot 'overlay-hud-running.png'))
     try {
         if ($bitmap.Width -ne 1600 -or $bitmap.Height -ne 900) { throw 'Unexpected flight reference dimensions.' }
-        foreach ($left in 76, 1420) {
-            foreach ($row in 0, 1) {
+        # The initials L and R end on the baseline. The p in "pilot" descends
+        # below it, so checking only the center of the name misses text drift.
+        $columns = @(
+            @{ Name = 'rank'; Left = 29; Right = 67 }
+            @{ Name = 'initial'; Left = 75; Right = 83 }
+            @{ Name = 'time'; Left = 178; Right = 246 }
+            @{ Name = 'gap'; Left = 251; Right = 337 }
+            @{ Name = 'player initial'; Left = 1419; Right = 1427 }
+            @{ Name = 'role'; Left = 1508; Right = 1578 }
+        )
+        foreach ($row in 0, 1) {
+            $baseline = $null
+            foreach ($column in $columns) {
+                if ($row -eq 0 -and $column.Name -eq 'gap') { continue }
                 $top = 48 + 40 * $row
                 $first = $top + 40
                 $last = -1
                 for ($y = $top + 6; $y -lt $top + 34; $y++) {
-                    for ($x = $left; $x -lt $left + 88; $x++) {
+                    for ($x = $column.Left; $x -lt $column.Right; $x++) {
                         $pixel = $bitmap.GetPixel($x, $y)
-                        if ($pixel.R -ge 150 -and $pixel.G -ge 150 -and $pixel.B -ge 150) {
+                        if ($pixel.A -ge 150 -and ($pixel.R -ge 150 -or $pixel.G -ge 150 -or $pixel.B -ge 150)) {
                             $first = [Math]::Min($first, $y)
                             $last = $y
                             break
@@ -1171,7 +1183,11 @@ function Assert-FlightNameAlignment {
                     }
                 }
                 if ($last -lt $first -or [Math]::Abs(($first + $last) / 2.0 - ($top + 19.5)) -gt 1) {
-                    throw "Pilot name missing or off center at column $left, row $row."
+                    throw "Missing or off-center $($column.Name) at row $row."
+                }
+                if ($null -eq $baseline) { $baseline = $last }
+                if ([Math]::Abs($last - $baseline) -gt 1) {
+                    throw "Baseline mismatch in $($column.Name) at row $row."
                 }
             }
         }

@@ -165,6 +165,7 @@ try {
         }
         foreach ($link in @(
             "$repo/blob/v1.2.3/THIRD_PARTY_NOTICES.md",
+            "$repo/blob/v1.2.3/packaging/app/WINDOWS-COMPONENTS.txt",
             "$repo/blob/v1.2.3/third_party/release/DOTNET-WINDOWS-LIBRARY-LICENSE.txt",
             'https://learn.microsoft.com/en-us/legal/windows-sdk/license',
             "$repo/tree/v1.2.3"
@@ -185,7 +186,7 @@ try {
         }
     }
     $guide = Get-Content -LiteralPath (Join-Path $root 'packaging/app/START-HERE.txt') -Raw
-    foreach ($name in @('LICENSE', 'COPYRIGHT.md', 'THIRD_PARTY_NOTICES.md', 'DOTNET-WINDOWS-LIBRARY-LICENSE.txt')) {
+    foreach ($name in @('LICENSE', 'COPYRIGHT.md', 'THIRD_PARTY_NOTICES.md', 'DOTNET-WINDOWS-LIBRARY-LICENSE.txt', 'WINDOWS-COMPONENTS.txt')) {
         $position = $guide.IndexOf("Documentation\$name", [StringComparison]::Ordinal)
         if ($position -lt 0 -or $position -ge $guide.IndexOf('Run FPVChaseAndTag.exe', [StringComparison]::Ordinal)) {
             throw "The portable launch guide must identify the packaged $name before the first run."

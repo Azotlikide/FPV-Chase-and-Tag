@@ -1,5 +1,9 @@
 # Windows package provenance review
 
+## Candidate 0.9.22
+
+The [additional permission](../../COPYRIGHT.md#additional-permission-for-the-windows-build) concerns the original project code. The self-contained application embeds [Windows component terms](../../packaging/app/WINDOWS-COMPONENTS.txt). The package check compares the copy under Documentation with the source. Review [distribution requirements](windows-distribution.md) before sharing a binary.
+
 ## Published 0.9.20
 
 On 29 December 2026, the [verified private package](../validation.md#published-0920--29-december-2026) matched all 72 file hashes in the SPDX document. The manifest matched the sizes and hashes of all 71 other files. The 21 upstream texts, three project legal files, three installer scripts and 28 WAV files matched the tagged checkout. Five Windows Desktop DLLs and libsodium matched restored package entries. The four networking DLLs matched the native manifest. Eight local NuGet archives matched their cached SHA-512 values.

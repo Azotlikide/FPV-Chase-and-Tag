@@ -30,18 +30,13 @@
 
 ## How a chase works
 
-You’re the blue **Evader**. Every second you stay out of reach counts. The red **Hunter** can cut across your turn and tag you by flying inside the capture radius. No collision needed.
+### Classic
 
-![Classic in three steps. Red A chases blue B, catches B inside the ring and escapes as B takes up the chase.](docs/assets/classic.svg)
+Alex is chasing you. You duck under a bridge and stay ahead for **20 seconds**. Alex gets close enough to tag you. The drones don’t have to touch.
 
-**01 · Chase** A follows B into a turn. B’s clock is running.<br>
-**02 · Tag** A cuts inside the turn. B keeps the time already earned.<br>
-**03 · Switch** Now B hunts A. A’s clock starts ticking.
+**Now you chase Alex.** Your clock stops at `00:20` and Alex’s starts. Catch Alex and you’re the one escaping again. Another ten seconds in front takes your score to `00:30`. Whoever spends the most time escaping wins.
 
-| Mode | After a tag | How to win |
-| --- | --- | --- |
-| **Classic** | The two pilots swap roles. | Spend the most time as an Evader across the match. |
-| **Infection** | The caught pilot joins the Hunters. | Accumulate the most survival time over all rounds. |
+**Infection** · Every pilot you catch joins the hunt. The pilot with the most survival time across all rounds wins.
 
 The host can enable **Easy Hunter** to widen the capture radius in a long chase or when the Hunter trails on score. [Explore the HUD and results](docs/tour.md) · [Arrange your HUD](docs/ui.md#edit-the-hud)
 

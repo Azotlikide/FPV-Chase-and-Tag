@@ -4,6 +4,8 @@ FPV Chase & Tag contributors license the original project under `GPL-3.0-only`. 
 
 ## Self-contained Windows executables
 
+The [additional permission under GPLv3 section 7](COPYRIGHT.md#additional-permission-for-the-windows-build) covers the combination of the original project code with the Windows components below. It does not replace the separate component licenses.
+
 Microsoft distinguishes [.NET source and product distributions](https://github.com/dotnet/core/blob/main/license-information.md). For the Windows binaries, consult [Microsoft's file-by-file license information](https://github.com/dotnet/core/blob/main/license-information-windows.md) and the applicable terms below. The Microsoft components retain their own licenses. The project's GPL grant covers the project's original code.
 
 | .NET 10 component | Applicable terms and notices |

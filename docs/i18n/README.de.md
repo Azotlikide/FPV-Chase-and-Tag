@@ -20,15 +20,15 @@
 
 ## So läuft eine Verfolgung ab
 
-Du fliegst die blaue Drohne. Jede Sekunde außerhalb der Reichweite zählt. Der rote Jäger kann die Kurve schneiden und dich innerhalb des Fangradius erwischen. Eine Kollision ist nicht nötig.
+### Classic
 
-![Classic · 01 A jagt B. 02 A fängt B. B behält die bisherige Zeit. 03 B jagt jetzt A und die Uhr von A läuft.](../assets/classic.svg)
+Alex jagt dich. Du fliegst unter einer Brücke durch und hältst **20 Sekunden** lang Abstand. Dann kommt Alex nah genug, um dich zu fangen. Die Drohnen müssen sich dafür nicht berühren.
 
-**01** A jagt B. **02** A fängt B. B behält die bisherige Zeit. **03** B jagt jetzt A und die Uhr von A läuft.
+**Jetzt jagst du Alex.** Deine Uhr bleibt bei `00:20` stehen und die von Alex läuft. Sobald du Alex fängst, fliegst du wieder davon. Zehn weitere Sekunden bringen dich auf `00:30`. Wer insgesamt am längsten entkommt, gewinnt.
 
-- **Classic** · Beide tauschen die Rollen. Die längste gesamte Fluchtzeit gewinnt.
-- **Infection** · Gefangene werden zu Jägern. Es zählt die gesamte Überlebenszeit aller Runden.
-- **Easy Hunter** · Der Gastgeber kann bei langer Verfolgung oder Punkterückstand des Jägers den Fangradius vergrößern.
+**Infection** · Gefangene werden zu Jägern. Es zählt die gesamte Überlebenszeit aller Runden.
+
+**Easy Hunter** · Der Gastgeber kann bei langer Verfolgung oder Punkterückstand des Jägers den Fangradius vergrößern.
 
 ## Erste Schritte
 
