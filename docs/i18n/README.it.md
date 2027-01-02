@@ -32,7 +32,7 @@ Player A insegue Player B. Appena lo prende, **è Player B a inseguire Player A.
 
 Chi viene preso si unisce alla caccia. Player A prende Player B e **insieme inseguono Player C.** Vince chi accumula più tempo di sopravvivenza sommando tutti i round.
 
-![Player A prende Player B. I due droni rossi inseguono Player C.](../assets/infection-chase.svg)
+![Player A prende Player B. I due droni rossi inseguono Player C.](../assets/infection-chase.gif)
 
 **Easy Hunter** · L’host può ampliare il raggio di cattura se l’inseguimento si prolunga o il cacciatore è indietro nel punteggio.
 

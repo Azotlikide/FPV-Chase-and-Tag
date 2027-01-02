@@ -32,7 +32,7 @@ Player A persigue a Player B. En cuanto lo atrapa, **Player B pasa a perseguir a
 
 Cada piloto atrapado se une a la caza. Player A atrapa a Player B y **los dos persiguen a Player C.** Gana quien acumule más tiempo de supervivencia entre todas las rondas.
 
-![Player A atrapa a Player B. Los dos drones rojos persiguen a Player C.](../assets/infection-chase.svg)
+![Player A atrapa a Player B. Los dos drones rojos persiguen a Player C.](../assets/infection-chase.gif)
 
 **Easy Hunter** · El anfitrión puede ampliar el radio de captura si la persecución se alarga o el cazador va por detrás en el marcador.
 

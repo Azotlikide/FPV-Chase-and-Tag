@@ -32,7 +32,7 @@ Player A poursuit Player B. Dès que Player A le rattrape, **c’est Player B qu
 
 Chaque pilote rattrapé rejoint la chasse. Player A attrape Player B et **tous les deux poursuivent Player C.** Le pilote qui cumule le plus de temps de survie sur toutes les manches gagne.
 
-![Player A rattrape Player B. Les deux drones rouges poursuivent alors Player C.](../assets/infection-chase.svg)
+![Player A rattrape Player B. Les deux drones rouges poursuivent alors Player C.](../assets/infection-chase.gif)
 
 **Easy Hunter** · L’hôte peut élargir le rayon de capture si la poursuite s’éternise ou si le chasseur est en retard au score.
 
