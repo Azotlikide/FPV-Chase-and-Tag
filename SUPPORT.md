@@ -23,6 +23,12 @@ Only if you trust the source and have verified the ZIP, right-click the ZIP befo
 
 </details>
 
+## Visual C++ for rooms
+
+If you see **Visual C++ required**, select **Download from Microsoft**, run `vc_redist.x64.exe` from your browser’s downloads, then choose **Check now** in FPV Chase & Tag. If Visual C++ is already installed, choose **Repair** if offered. Closing this prompt leaves the invitation unused, though it can still expire.
+
+Use [Microsoft's x64 download](https://aka.ms/vc14/vc_redist.x64.exe) or the [official Visual C++ page](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist). The same update can help if the runtime is present but outdated. Never download loose DLLs from unofficial sites.
+
 ## Telemetry setup
 
 Review [what the app shares](PRIVACY.md) before creating or joining a room. The [lobby and HUD guide](docs/ui.md) explains the controls. The telemetry module is limited to approved private solo testing on an audited build. Keep it out of multiplayer and public sessions.

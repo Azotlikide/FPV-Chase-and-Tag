@@ -4,6 +4,21 @@ All notable product changes are recorded here. Releases use `vMAJOR.MINOR.PATCH`
 
 ## [Unreleased]
 
+## [0.9.23] - 2027-01-02
+
+### Changed
+
+- Follow the blue wing to see how pilots score in Classic and Infection. All eleven guides now link directly to the launch steps.
+
+### Fixed
+
+- If Visual C++ is missing when you create or join a room, get it directly from Microsoft and check again without spending your invitation.
+
+### Validation status
+
+- The ZIP includes .NET. Visual C++ is a separate Windows dependency. The app opens the official download only on request.
+- This test build remains limited to approved solo telemetry use. Shared lobbies and installation on a fresh PC remain unverified.
+
 ## [0.9.22] - 2027-01-02
 
 ### Changed

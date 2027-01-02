@@ -145,7 +145,7 @@ foreach ($packageDesignMarker in @(
     'Assert-BorderlessDesignMatrix -RenderRoot $previewRoot',
     'Assert-InfectionSeriesVisualMatrix -RenderRoot $previewRoot',
     'Assert-HudEditorVisualMatrix -RenderRoot $previewRoot',
-    'Count -ne 104'
+    'Count -ne 109'
 )) {
     if (-not $packageTest.Contains($packageDesignMarker, [StringComparison]::Ordinal)) {
         throw "Package verification no longer fails closed on a complete DPI design surface: $packageDesignMarker"

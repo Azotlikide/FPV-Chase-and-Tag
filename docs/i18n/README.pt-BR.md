@@ -54,6 +54,7 @@ Somente se você verificou o ZIP e confia na origem, clique com o botão direito
 ## Compatibilidade
 
 - Windows x64 e Uncrashed da Steam. A interface do aplicativo está em inglês.
+- Se faltar o Visual C++ para criar ou entrar em uma sala, o aplicativo oferece o download oficial da Microsoft.
 - Telemetria restrita a testes solo autorizados na versão [26145167](../decisions/0013-game-build-compatibility-gate.md). Feche o jogo antes de configurar.
 - Salas compartilhadas ainda não foram validadas. Não use o módulo em sessões públicas ou multijogador.
 

@@ -6,6 +6,10 @@ Start the companion
 Double-click FPVChaseAndTag.exe in the extracted FPV Chase & Tag folder.
 Keep the files together. The app includes .NET.
 
+If you see "Visual C++ required" when creating or joining a room, choose
+Download from Microsoft. Run vc_redist.x64.exe from the browser's downloads,
+finish setup and choose Check now. The companion does not run the installer.
+
 This portable build is unsigned. Windows may display a SmartScreen warning.
 Use only the official GitHub release. If you are unsure where the file
 came from, stop before opening it.

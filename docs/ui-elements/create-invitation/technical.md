@@ -11,6 +11,8 @@
 
 ## Visibility and ownership
 
+Before creating or renewing the hosted room, check the [system runtime](../network-runtime/technical.md). A cancelled prompt must leave the existing invitation intact.
+
 The Create invitation grid is visible only when `IsCreateMode=true`. The Join grid occupies the same parent row when false. The host view model owns the authoritative displayed invitation string and slot selection.
 
 ## Geometry

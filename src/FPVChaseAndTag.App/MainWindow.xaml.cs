@@ -40,7 +40,8 @@ public partial class MainWindow : Window, IDisposable
             persistSettings,
             enableNetwork: enforceTelemetrySetup,
             clock: null,
-            roleAudio: roleAudio);
+            roleAudio: roleAudio,
+            ensureNetworkRuntime: () => NetworkRuntimeWindow.EnsureAvailable(this));
         _hudEditorCoordinator = new HudEditorCoordinator(_viewModel);
         _trayIcon = new TrayIconService(this);
         DataContext = _viewModel;

@@ -246,6 +246,71 @@ internal static partial class UiPreviewRenderer
         }
     }
 
+    private static void VerifyNetworkRuntime(Window owner, string directory)
+    {
+        // SIMULATION / DEMO. This harness cannot open a browser or change the installed runtime.
+        foreach (var cancel in new[] { true, false })
+        {
+            var ready = false;
+            var downloads = 0;
+            var dialog = new NetworkRuntimeWindow(() => ready, () => ++downloads == 1)
+            {
+                Owner = owner,
+                ShowInTaskbar = false,
+                ShowActivated = false,
+                Opacity = 0,
+            };
+            AppearanceService.ApplyPreviewScale(dialog, 550, 266, 100);
+            var action = dialog.Dispatcher.InvokeAsync(() =>
+            {
+                try
+                {
+                    VerifyCaptionPlacement(dialog);
+                    var root = (FrameworkElement)dialog.Content;
+                    void Click(Button button)
+                    {
+                        button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent, button));
+                        if (dialog.IsVisible) dialog.UpdateLayout();
+                    }
+                    void Capture(string name, string hint, bool addressVisible)
+                    {
+                        if (!dialog.IsVisible || dialog.Hint.Text != LocalizationService.Get(hint) ||
+                            dialog.Address.IsVisible != addressVisible || !dialog.Address.IsReadOnly ||
+                            dialog.Address.Text != NetworkRuntime.DownloadUrl || dialog.DownloadButton.IsDefault)
+                        {
+                            throw new InvalidOperationException($"Invalid runtime prompt state: {name}.");
+                        }
+                        RenderElement(root, Path.Combine(directory, $"network-runtime-{name}.png"));
+                    }
+                    if (cancel)
+                    {
+                        Click(dialog.ExitButton);
+                        if (downloads != 0 || dialog.IsVisible) throw new InvalidOperationException("Runtime prompt did not cancel.");
+                        return;
+                    }
+                    Capture("initial", "NetworkRuntimeHint", false);
+                    RenderElement(root, Path.Combine(directory, "network-runtime-150.png"), 144);
+                    Click(dialog.DownloadButton);
+                    Capture("opened", "NetworkRuntimeOpened", false);
+                    Click(dialog.RetryButton);
+                    Capture("missing", "NetworkRuntimeMissing", false);
+                    Click(dialog.DownloadButton);
+                    Capture("fallback", "NetworkRuntimeBrowserError", true);
+                    ready = true;
+                    Click(dialog.RetryButton);
+                    if (downloads != 2 || dialog.IsVisible) throw new InvalidOperationException("Unexpected retry result.");
+                }
+                finally
+                {
+                    if (dialog.IsVisible) dialog.Close();
+                }
+            }, DispatcherPriority.ApplicationIdle);
+            var confirmed = dialog.ShowDialog() == true;
+            action.Task.GetAwaiter().GetResult();
+            if (confirmed == cancel) throw new InvalidOperationException("Unexpected network prerequisite result.");
+        }
+    }
+
     private static void VerifyWindowsComponents(Window owner, string directory)
     {
         // Drive only this isolated dialog. No real receipt or game files are touched.

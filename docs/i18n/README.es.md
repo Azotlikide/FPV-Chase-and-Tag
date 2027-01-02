@@ -54,6 +54,7 @@ Solo si has verificado el ZIP y confías en su origen, haz clic derecho antes de
 ## Compatibilidad
 
 - Windows x64 y la edición de Steam de Uncrashed. La interfaz está en inglés.
+- Si falta Visual C++ para conectarte a una sala, la aplicación te ofrece la descarga oficial de Microsoft.
 - La telemetría se limita a pruebas individuales autorizadas en la versión [26145167](../decisions/0013-game-build-compatibility-gate.md). Cierra el juego antes de configurarla.
 - Falta comprobar las salas compartidas. No uses el módulo en multijugador ni en sesiones públicas.
 

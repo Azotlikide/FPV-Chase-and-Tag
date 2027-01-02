@@ -6,6 +6,8 @@ This row gives the host an invitation to share and a way to replace the current 
 
 ## What the user sees
 
+If a Windows networking prerequisite is missing, [Visual C++ for rooms](../network-runtime/overview.md) appears before a new room is requested.
+
 - the `Invite code` label;
 - a dark invitation field containing a Refresh icon on the left and the current invitation text;
 - a neutral `Copy` button on the right;

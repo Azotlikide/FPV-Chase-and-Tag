@@ -32,6 +32,11 @@ else {
 $expectedFiles = @(
     'windows-components.png'
     'windows-components-150.png'
+    'network-runtime-initial.png'
+    'network-runtime-150.png'
+    'network-runtime-opened.png'
+    'network-runtime-missing.png'
+    'network-runtime-fallback.png'
     'main-window.png'
     'main-window-infection.png'
     'main-window-dpi-150.png'

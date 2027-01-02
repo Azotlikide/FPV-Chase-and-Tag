@@ -37,7 +37,7 @@ foreach ($required in @(
     'borderlessDesignCases = $borderlessDesignCases',
     'infectionVisualCases = $infectionVisualCases',
     'hudEditorVisualCases = $hudEditorVisualCases',
-    '$imageCount -ne 104',
+    '$imageCount -ne 109',
     "'UI_COMPATIBILITY_FAILED'",
     "dotnet restore `$project --runtime win-x64 --locked-mode",
     "dotnet build `$project --configuration Release --runtime win-x64 --no-restore",

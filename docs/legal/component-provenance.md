@@ -1,6 +1,8 @@
 # Windows package provenance review
 
-## Candidate 0.9.22
+## Candidate 0.9.23
+
+The [Visual C++ room prerequisite](../decisions/0073-system-visual-cpp-runtime.md) is external. The native network libraries import MSVCP140.dll, VCRUNTIME140.dll and VCRUNTIME140_1.dll across the package. The app checks the system directory and offers Microsoft's x64 download only when a file is missing. Neither the installer nor those three DLLs are bundled.
 
 The [additional permission](../../COPYRIGHT.md#additional-permission-for-the-windows-build) concerns the original project code. The self-contained application embeds [Windows component terms](../../packaging/app/WINDOWS-COMPONENTS.txt). The package check compares the copy under Documentation with the source. Review [distribution requirements](windows-distribution.md) before sharing a binary.
 

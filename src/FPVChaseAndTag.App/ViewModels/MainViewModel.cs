@@ -36,6 +36,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private readonly bool _persistSettings;
     internal bool PersistsSettings => _persistSettings;
     private readonly bool _enableNetwork;
+    private readonly Func<bool> _ensureNetworkRuntime;
     private bool _animationsEnabled;
     private string _localDisplayName = "Pilot";
     private string? _localAvatarBase64;
@@ -97,11 +98,13 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         bool persistSettings,
         bool enableNetwork,
         IMonotonicClock? clock,
-        IRoleAudio? roleAudio)
+        IRoleAudio? roleAudio,
+        Func<bool>? ensureNetworkRuntime = null)
     {
         _roleAudio = roleAudio;
         _persistSettings = persistSettings;
         _enableNetwork = enableNetwork;
+        _ensureNetworkRuntime = ensureNetworkRuntime ?? NetworkRuntime.IsPresent;
         _animationsEnabled = AppearanceService.AnimationsEnabled;
         _clock = clock ?? StopwatchClock.Instance;
         _participantLatencyTracker = new ParticipantLatencyTracker(_clock);
@@ -582,6 +585,11 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             return;
         }
 
+        if (!_ensureNetworkRuntime())
+        {
+            return;
+        }
+
         InvitationCode = "—";
         SetStatus("CreatingSecureRoom");
         await StopSessionAsync();
@@ -658,6 +666,12 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
                 !_enableNetwork || IsInvitationTextValid(invitation)))
         {
             SetStatus(HasActiveSession ? "ConnectionAlreadyActive" : "InvalidInvitation");
+            return;
+        }
+
+        // Do not spend a single-use invitation on a missing local prerequisite.
+        if (_enableNetwork && !_ensureNetworkRuntime())
+        {
             return;
         }
 
