@@ -13,7 +13,7 @@
 The 340-DIP panel has a 32-DIP header and 40-DIP rows. Content starts
 8 DIP from the left and ends 12 DIP from the right. Rank uses 48 DIP.
 Time and gap use 72 and 96 DIP with centered tabular values.
-The 17-DIP semibold names use the same weight and vertical alignment as the player list. The outline identifies the local pilot.
+Ranks, names, times, gaps and roles share a 16-DIP Segoe UI semibold baseline with 2 DIP of bottom padding. Only long numeric values shrink to fit. Names use an ellipsis. The outline identifies the local pilot.
 The header names the selected gap reference. The remaining space belongs
 to the ellipsized player name. Hidden fields also hide their column header.
 

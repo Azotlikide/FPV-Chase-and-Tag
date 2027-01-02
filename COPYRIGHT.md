@@ -1,10 +1,16 @@
 # Copyright and trademarks
 
-Copyright © 2026 FPV Chase & Tag contributors.
+Copyright © 2026–2027 FPV Chase & Tag contributors.
 
 The project's original source code, documentation and project-created artwork are offered under the [GNU General Public License, version 3 only](LICENSE) (`GPL-3.0-only`) under the licensing decision of 29 October 2026. Earlier revisions retain the terms supplied with them. The license includes the applicable warranty disclaimer and source distribution conditions.
 
 The public history starts with a source snapshot. Subsequent commits record individual contributions. On 29 October 2026 the owner confirmed authority for their original contributions and the assets covered by the asset register at that time. The register in the matching source tree at `docs/legal/asset-provenance.md` distinguishes those statements from subsequent changes and third-party terms. Each contributor grants only rights they hold.
+
+## Additional permission for the Windows build
+
+Under section 7 of the GNU General Public License version 3, the copyright holder of the original FPV Chase & Tag code grants permission to link or combine that code with the unmodified Microsoft .NET runtime, Windows Desktop runtime and Windows SDK redistributables identified in [the Windows component notices](THIRD_PARTY_NOTICES.md#self-contained-windows-executables), and to convey the resulting Windows application and updater. This permission applies to the original code beginning with version 0.9.22. It does not grant any rights in Microsoft or other third-party materials.
+
+The GPL continues to govern the original project code, including the obligation to provide its Corresponding Source. Recipients may remove this additional permission under section 7. Check the licenses and permissions for any added contributions before relying on it for a modified build.
 
 ## Source for a binary distribution
 

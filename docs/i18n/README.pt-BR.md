@@ -20,15 +20,15 @@
 
 ## Como funciona a perseguição
 
-Você pilota o drone azul. Cada segundo fora de alcance conta. O caçador vermelho pode cortar a curva e chegar perto o bastante para pegar você. Basta entrar no raio de captura, sem colisão.
+### Classic
 
-![Classic · 01 A persegue B. 02 A pega B, que mantém o tempo acumulado. 03 B passa a perseguir A e o cronômetro de A começa a contar.](../assets/classic.svg)
+Alex está atrás de você. Você passa por baixo de uma ponte e consegue escapar por **20 segundos**. Alex chega perto o suficiente para pegar você. Os drones não precisam se tocar.
 
-**01** A persegue B. **02** A pega B, que mantém o tempo acumulado. **03** B passa a perseguir A e o cronômetro de A começa a contar.
+**Agora é a sua vez de perseguir Alex.** Seu cronômetro para em `00:20` e o de Alex começa a contar. Quando você pega Alex, volta a fugir. Mais dez segundos e você chega a `00:30`. Vence quem acumular mais tempo em fuga.
 
-- **Classic** · Os dois trocam de papel. Vence quem acumular mais tempo em fuga.
-- **Infection** · Quem for pego também vira caçador. Vence quem somar mais tempo de sobrevivência em todas as rodadas.
-- **Easy Hunter** · O anfitrião pode ampliar o raio de captura quando a perseguição se prolonga ou o caçador está atrás no placar.
+**Infection** · Quem for pego também vira caçador. Vence quem somar mais tempo de sobrevivência em todas as rodadas.
+
+**Easy Hunter** · O anfitrião pode ampliar o raio de captura quando a perseguição se prolonga ou o caçador está atrás no placar.
 
 ## Primeiros passos
 

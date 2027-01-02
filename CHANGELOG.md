@@ -4,22 +4,23 @@ All notable product changes are recorded here. Releases use `vMAJOR.MINOR.PATCH`
 
 ## [Unreleased]
 
+## [0.9.22] - 2027-01-02
+
 ### Changed
 
-- Follow a chase from the first turn to the tag in the illustrated guide, available in eleven languages. Source builds now have a dedicated guide for AI assistants.
-
+- Follow a two-pilot Classic match and see how escape time adds up in eleven languages. Source builds have a dedicated guide for AI assistants.
+- Review the bundled Windows component terms once per Windows profile. The self-contained app needs no separate .NET installation.
 - Use the visual tour to compare Classic and Infection, read the HUD and find the rematch controls. The player guide now covers Windows compatibility and uninstalling the companion.
 - Keep manual download checks in the help section. The portable app still starts from a single extracted ZIP.
 
 ### Fixed
 
-- Align names, times and roles in the flight HUD. All pilots now use the same name weight, with a colored outline on your leaderboard row.
-
+- Align ranks, names, times, gaps and roles on the same text baseline. A colored outline identifies your leaderboard row.
 - Preserve a saved Steam profile sharing choice when upgrading from older settings. If existing settings are incomplete or unreadable, sharing stays off. New profiles still start with sharing on.
 
 ### Validation status
 
-- Public source preview. The Windows package has not been released. Game integration remains limited to approved solo tests.
+- This is a pre-1.0 build. Game integration remains limited to approved solo tests. Shared lobbies have not been verified.
 - Before connecting, check your sharing choice under Settings → Diagnostics & privacy. An older build may already have overwritten an earlier preference.
 
 ### Release checks

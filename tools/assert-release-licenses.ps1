@@ -65,6 +65,16 @@ function Get-ReviewedAudio([string] $Path) {
     return $audio
 }
 
+function Assert-WindowsTerms([xml] $Project, [string] $Digest) {
+    $terms = $Project.SelectNodes('//EmbeddedResource')
+    if ($terms.Count -ne 1 -or
+        $terms[0].GetAttribute('Include') -cne '../../packaging/app/WINDOWS-COMPONENTS.txt' -or
+        $terms[0].GetAttribute('LogicalName') -cne 'WindowsComponentTerms.txt' -or
+        (Get-NoticeDigest (Join-Path $root 'packaging/app/WINDOWS-COMPONENTS.txt')) -cne $Digest) {
+        throw 'Review the embedded Windows terms and any new embedded resource.'
+    }
+}
+
 function Assert-AssetInventory($Visuals, $Audio) {
     $files = @(Get-ChildItem -LiteralPath (Join-Path $app 'Assets') -Recurse -File -Force)
     $count = 0
@@ -80,7 +90,8 @@ function Assert-AssetInventory($Visuals, $Audio) {
     if ($count -ne $Visuals.Count + $Audio.Count) { throw 'The media inventory contains missing files.' }
 
     [xml] $project = Get-Content -Raw -LiteralPath (Join-Path $app 'FPVChaseAndTag.App.csproj')
-    foreach ($item in $project.SelectNodes('//Resource/@Include|//EmbeddedResource/@Include|//ApplicationIcon/text()')) {
+    Assert-WindowsTerms $project $policy.windowsTermsSha256Lf
+    foreach ($item in $project.SelectNodes('//Resource/@Include|//ApplicationIcon/text()')) {
         if (!$Visuals.Contains($item.Value)) { throw 'Review the new embedded resource or application icon.' }
     }
     if ($project.OuterXml -match 'UE4SS[^"<]*\.zip|\.ttf|\.woff2?|\.otf') {
@@ -90,6 +101,7 @@ function Assert-AssetInventory($Visuals, $Audio) {
 
 function Get-LegalDocumentMap($Digests) {
     $documents = @{}
+    $documents['Documentation/WINDOWS-COMPONENTS.txt'] = (Get-FileHash -LiteralPath (Join-Path $root 'packaging/app/WINDOWS-COMPONENTS.txt')).Hash
     foreach ($name in 'LICENSE', 'COPYRIGHT.md', 'THIRD_PARTY_NOTICES.md') {
         $documents["Documentation/$name"] = (Get-FileHash -LiteralPath (Join-Path $root $name)).Hash
     }

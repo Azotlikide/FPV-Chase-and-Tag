@@ -12,6 +12,8 @@ Look for `FPVChaseAndTag-<version>-win-x64.zip` under **Assets**. If only **Sour
 
 Keep the extracted files together. The app includes .NET. This portable build is unsigned, so Windows may show a SmartScreen warning. If you’re unsure where the file came from, stop before opening it.
 
+The first launch shows the [Windows component terms](packaging/app/WINDOWS-COMPONENTS.txt). You can also read them in the extracted Documentation folder. Declining closes the app. Agreeing does not install telemetry.
+
 <details>
 <summary>Windows blocked the ZIP or you want to verify it</summary>
 

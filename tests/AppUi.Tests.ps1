@@ -666,8 +666,8 @@ Assert-True ($previewTool -match 'Start-Process' -and
              $previewTool -match 'existing evidence will not be overwritten' -and
              $previewTool -match '\$missingFiles\.Count -ne 0' -and
              $previewTool -match '\$unexpectedFiles\.Count -ne 0' -and
-              $previewToolFiles.Count -eq 102 -and
-              @($previewToolFiles | Sort-Object -Unique).Count -eq 102 -and
+              $previewToolFiles.Count -eq 104 -and
+              @($previewToolFiles | Sort-Object -Unique).Count -eq 104 -and
              $previewToolFiles -contains 'main-window-infection.png' -and
              $previewToolFiles -contains 'drone-profile-window.png' -and
               $previewToolFiles -contains 'drone-profile-invalid-name-window.png' -and
@@ -889,7 +889,14 @@ Assert-True ($themeXaml -match '<Color x:Key="AccentColor">#087FF5</Color>' -and
              $themeXaml -match '<Color x:Key="EvaderColor">#087FF5</Color>' -and
              $overlayViewModel -match 'RoleAccent\s*=>\s*IsHunter\s*\?\s*"#FF5263"\s*:\s*"#087FF5"') 'Evader accents must use the same #087FF5 product blue as the rest of FPV Chase & Tag.'
 $flightNameStyle = [regex]::Match($overlayXaml, '(?s)<Style x:Key="FlightName".*?</Style>').Value
-Assert-True ($flightNameStyle -match 'Property="FontWeight" Value="SemiBold"' -and
+$flightRow = [regex]::Match($overlayXaml, '(?s)<Style x:Key="FlightRowText".*?</Style>').Value
+Assert-True ($flightRow.Contains('Property="FontWeight" Value="SemiBold"') -and
+             $flightRow.Contains('Property="FontSize" Value="16"') -and
+             $flightNameStyle.Contains('BasedOn="{StaticResource FlightRowText}"') -and
+             $overlayXaml -notmatch 'PilotNamePresenter' -and
+             $overlayXaml -match 'x:Key="FlightRank".+BasedOn="\{StaticResource FlightRowText\}"' -and
+             $overlayXaml -match 'x:Key="RoleTextStyle".+BasedOn="\{StaticResource FlightRowText\}"' -and
+             $leaderboardWidgetXaml.Contains('Text="{Binding TotalText}" Style="{StaticResource FlightRowText}"') -and
              $flightNameStyle -notmatch 'IsLocal|ExtraBold' -and
              $leaderboardWidgetXaml.Contains('Style="{StaticResource FlightName}"') -and
              $playersWidgetXaml.Contains('Style="{StaticResource FlightName}"')) 'Use one semibold name style in both flight lists.'

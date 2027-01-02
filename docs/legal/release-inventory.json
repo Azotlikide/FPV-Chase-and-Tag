@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "reviewedRuntimeVersion": "10.0.16",
+  "windowsTermsSha256Lf": "644579CDD943C4BC73E435B01C7B78A4E1C5754C6435D8E994299F38D6D8C785",
   "managedPackages": {
     "GameNetworkingSockets.Net/0.3.1": "1QAcsLAYRY71YxyxIT8kBdyUSwewQwnZRKYklE3MZKoownMBRPLVuOx24SodnjZf9JNHm8/8USAbRMi/4ivXbw==",
     "GameNetworkingSockets.Net.Certificates/0.3.1": "9n8KpnPCvC+LQ7cMVVrt8+ovnG8Rgt2tBJfawx0DvczGxDtjIAAnyUC/96Q7Vnnqp1U2IELwQCBjodgif7idvg==",

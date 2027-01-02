@@ -1,0 +1,48 @@
+<Window x:Class="FPVChaseAndTag.App.WindowsComponentsWindow"
+        x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="{DynamicResource AppTitle}" Width="560" Height="496"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize" WindowStyle="None"
+        AllowsTransparency="True" Background="Transparent" Icon="Assets/AppMarkWhite.ico"
+        SnapsToDevicePixels="True" UseLayoutRounding="True">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="32" CornerRadius="10" GlassFrameThickness="0"
+                            ResizeBorderThickness="0" UseAeroCaptionButtons="False" />
+    </shell:WindowChrome.WindowChrome>
+    <Grid Background="Transparent">
+        <Rectangle Fill="{StaticResource WindowBrush}" Stroke="{StaticResource BorderBrush}"
+                   StrokeThickness="1" RadiusX="10" RadiusY="10" Margin="0.5"
+                   SnapsToDevicePixels="False" />
+        <Grid Margin="28,30,28,24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="44" />
+            </Grid.RowDefinitions>
+            <TextBlock Text="{DynamicResource WindowsComponentTitle}" Style="{StaticResource SectionTitleStyle}" FontSize="24" />
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                          Margin="0,14,0,8" Focusable="True" AutomationProperties.Name="{DynamicResource WindowsComponentTitle}">
+                <TextBlock x:Name="TermsText" FontSize="14" LineHeight="20" TextWrapping="Wrap" />
+            </ScrollViewer>
+            <TextBlock Grid.Row="2" Text="{DynamicResource WindowsComponentCopyright}" Margin="0,0,0,14"
+                       FontSize="12" Foreground="{StaticResource MutedBrush}" />
+            <Grid Grid.Row="3">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Button x:Name="ExitButton" Content="{DynamicResource WindowsComponentDecline}" IsCancel="True"
+                        IsDefault="True" Style="{StaticResource QuietButtonStyle}" Click="Decline" />
+                <Button x:Name="AgreeButton" Grid.Column="2" Content="{DynamicResource WindowsComponentAccept}"
+                        Style="{StaticResource PrimaryButtonStyle}" Click="Agree" />
+            </Grid>
+        </Grid>
+        <Button Content="&#xE8BB;" Style="{StaticResource CloseCaptionButtonStyle}"
+                AutomationProperties.Name="{DynamicResource Close}" HorizontalAlignment="Right" VerticalAlignment="Top"
+                Click="Decline" Panel.ZIndex="1" shell:WindowChrome.IsHitTestVisibleInChrome="True" />
+    </Grid>
+</Window>

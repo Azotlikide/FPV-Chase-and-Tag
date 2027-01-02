@@ -20,15 +20,15 @@
 
 ## Así funciona una persecución
 
-Pilotas el dron azul. Cada segundo fuera de alcance cuenta. El cazador rojo puede acortar la curva y entrar en el radio de captura para atraparte. No hace falta chocar.
+### Classic
 
-![Classic · 01 A persigue a B. 02 A atrapa a B, que conserva su tiempo. 03 B persigue a A y empieza a correr el reloj de A.](../assets/classic.svg)
+Alex te persigue. Pasas por debajo de un puente y logras escapar durante **20 segundos**. Alex se acerca lo suficiente para atraparte. Los drones no tienen que tocarse.
 
-**01** A persigue a B. **02** A atrapa a B, que conserva su tiempo. **03** B persigue a A y empieza a correr el reloj de A.
+**Ahora te toca perseguir a Alex.** Tu reloj se detiene en `00:20` y el de Alex empieza a correr. Cuando lo atrapas, vuelves a huir. Diez segundos más y ya llevas `00:30`. Gana quien acumule más tiempo de huida.
 
-- **Classic** · Los dos pilotos intercambian papeles. Gana quien acumule más tiempo de huida.
-- **Infection** · Cada piloto atrapado se suma a los cazadores. Gana quien acumule más tiempo de supervivencia entre todas las rondas.
-- **Easy Hunter** · El anfitrión puede ampliar el radio de captura si la persecución se alarga o el cazador va por detrás en el marcador.
+**Infection** · Cada piloto atrapado se suma a los cazadores. Gana quien acumule más tiempo de supervivencia entre todas las rondas.
+
+**Easy Hunter** · El anfitrión puede ampliar el radio de captura si la persecución se alarga o el cazador va por detrás en el marcador.
 
 ## Primeros pasos
 

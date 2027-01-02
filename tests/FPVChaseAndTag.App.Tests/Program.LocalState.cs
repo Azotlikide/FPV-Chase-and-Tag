@@ -61,6 +61,25 @@ partial class Program
         Equal(expected, LocalSettings.LoadFromPath(path));
     }
 
+    static void WindowsTermsRequireConsent()
+    {
+        using var scope = new TemporaryDirectory();
+        var path = Path.Combine(scope.Path, "terms.json");
+        Equal(false, WindowsComponentTerms.Confirm(path, () => false));
+        Equal(false, File.Exists(path));
+        Equal(true, WindowsComponentTerms.Confirm(path, () => true));
+        Equal(true, WindowsComponentTerms.Confirm(path, () => throw new InvalidOperationException("Asked twice.")));
+        foreach (var invalid in new[] { "{}", "{\"accepted\":\"previous edition\"}", "{", new string('x', 129) })
+        {
+            File.WriteAllText(path, invalid);
+            Equal(false, WindowsComponentTerms.Confirm(path, () => false));
+            Equal(invalid, File.ReadAllText(path));
+        }
+        var blocked = Path.Combine(path, "unwritable.json");
+        Equal(true, WindowsComponentTerms.Confirm(blocked, () => true));
+        Equal(false, WindowsComponentTerms.Confirm(blocked, () => false));
+    }
+
     static void FreshLobbyDefaultsMatchRequestedValues()
     {
         var settings = new LocalSettings();

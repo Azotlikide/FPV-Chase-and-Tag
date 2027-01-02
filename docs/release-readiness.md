@@ -37,7 +37,7 @@ The check sends one GET to `/healthz` and one to `/readyz` with redirects disabl
 
 ## Preparing version 1.0.0
 
-Keep the current candidate until the [open items](roadmap.md#before-the-first-windows-release) are resolved. In one reviewed change, pair `1.0.0` and `1.0.0.0` in the [version file](../build/Version.props), promote the relevant [Unreleased entries](../CHANGELOG.md) to a dated section with validation status, and add a matching candidate entry in [validation](validation.md). Keep the unsigned ZIP notice and the component terms. Check the [room service](signaling-operations.md) and the final source commit before tagging.
+Use 0.9.22 for pre-1.0 testing. In one reviewed change, pair `1.0.0` and `1.0.0.0` in the [version file](../build/Version.props), add a dated [changelog section](../CHANGELOG.md) with validation status, and add a matching candidate entry in [validation](validation.md). Rebuild the package even if only the version changed. Keep the unsigned ZIP notice and the component terms. Check the [room service](signaling-operations.md) and the final source commit before tagging.
 
 Verify the shared [Releases link](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases) from English and every [translated README](i18n/). Confirm that the latest release offers exactly one portable Windows x64 ZIP under Assets and that the download works anonymously. Retain the three steps, check the repository description, support guide, documentation index, Windows signing guide and update guides for stale wording, and preserve dated history.
 

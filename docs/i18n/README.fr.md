@@ -20,15 +20,15 @@
 
 ## Comment se déroule une poursuite ?
 
-Tu pilotes le drone bleu. Chaque seconde passée hors de portée te rapporte du temps de fuite. Le chasseur rouge peut couper ton virage et entrer dans le rayon de capture. Pas besoin de percuter ton drone.
+### Classic
 
-![Classic · 01 A poursuit B. 02 A rattrape B, qui conserve son temps. 03 B chasse A et le chrono de A démarre.](../assets/classic.svg)
+Alex te poursuit. Tu passes sous un pont et tu lui échappes pendant **20 secondes**. Alex se rapproche assez pour te capturer. Les drones n’ont pas besoin de se toucher.
 
-**01** A poursuit B. **02** A rattrape B, qui conserve son temps. **03** B chasse A et le chrono de A démarre.
+**À toi de poursuivre Alex.** Ton chrono s’arrête à `00:20` et le sien démarre. Dès que tu le rattrapes, tu repars en fuite. Dix secondes de plus et ton score passe à `00:30`. Le pilote qui a cumulé le plus de temps en fuite gagne.
 
-- **Classic** · À chaque capture, les deux pilotes échangent leurs rôles. Le plus long temps de fuite cumulé l’emporte.
-- **Infection** · Chaque pilote attrapé rejoint les chasseurs. Le plus long temps de survie cumulé sur toutes les manches l’emporte.
-- **Easy Hunter** · L’hôte peut élargir le rayon de capture si la poursuite s’éternise ou si le chasseur est en retard au score.
+**Infection** · Chaque pilote attrapé rejoint les chasseurs. Le plus long temps de survie cumulé sur toutes les manches l’emporte.
+
+**Easy Hunter** · L’hôte peut élargir le rayon de capture si la poursuite s’éternise ou si le chasseur est en retard au score.
 
 ## Démarrage rapide
 

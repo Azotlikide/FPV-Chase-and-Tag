@@ -35,6 +35,20 @@ function Assert-LicenseRejection([string] $Case, [string] $Reason, [scriptblock]
 }
 
 Assert-ReviewedRuntime $policy $policy.reviewedRuntimeVersion
+[xml] $appProject = Get-Content -Raw -LiteralPath (Join-Path $app 'FPVChaseAndTag.App.csproj')
+Assert-LicenseRejection 'changed component terms' 'Review the embedded Windows terms' {
+    Assert-WindowsTerms $appProject ('0' * 64)
+}
+$extraProject = $appProject.Clone()
+$resource = $extraProject.SelectSingleNode('//EmbeddedResource')
+$null = $resource.ParentNode.AppendChild($resource.Clone())
+Assert-LicenseRejection 'unexpected embedded resource' 'Review the embedded Windows terms' {
+    Assert-WindowsTerms $extraProject $policy.windowsTermsSha256Lf
+}
+$appProject.SelectSingleNode('//EmbeddedResource').SetAttribute('Include', 'unreviewed.txt')
+Assert-LicenseRejection 'substituted component terms' 'Review the embedded Windows terms' {
+    Assert-WindowsTerms $appProject $policy.windowsTermsSha256Lf
+}
 foreach ($invalid in '10.0.13', '10.0.999', '', '10.0.16-preview.1') {
     Assert-LicenseRejection 'unexpected runtime' 'Unreviewed .NET runtime' {
         Assert-ReviewedRuntime $policy $invalid

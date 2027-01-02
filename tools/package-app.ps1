@@ -241,6 +241,7 @@ if ($publishedNativeHash -ne $nativeHash) {
 $documentationRoot = Join-Path $publishRoot 'Documentation'
 New-Item -ItemType Directory -Path $documentationRoot -Force | Out-Null
 Copy-Item -LiteralPath (Join-Path $projectRoot 'packaging\app\README-EN.txt') -Destination $documentationRoot
+Copy-Item -LiteralPath (Join-Path $projectRoot 'packaging\app\WINDOWS-COMPONENTS.txt') -Destination $documentationRoot
 Copy-Item -LiteralPath (Join-Path $projectRoot 'LICENSE') -Destination $documentationRoot
 Copy-Item -LiteralPath (Join-Path $projectRoot 'COPYRIGHT.md') -Destination $documentationRoot
 Copy-Item -LiteralPath (Join-Path $projectRoot 'THIRD_PARTY_NOTICES.md') -Destination $documentationRoot

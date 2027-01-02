@@ -1,7 +1,7 @@
 FPV Chase & Tag
 ================
 
-Copyright (c) 2026 FPV Chase & Tag contributors.
+Copyright (c) 2026-2027 FPV Chase & Tag contributors.
 The original project is licensed under GPL-3.0-only. See Documentation\LICENSE
 and Documentation\COPYRIGHT.md for your rights and the matching source.
 
@@ -11,6 +11,7 @@ agree to the applicable terms for those components in
 Documentation\DOTNET-WINDOWS-LIBRARY-LICENSE.txt and
 https://learn.microsoft.com/en-us/legal/windows-sdk/license
 
-Run FPVChaseAndTag.exe, located next to this file.
+Read Documentation\WINDOWS-COMPONENTS.txt for the first-launch terms.
+Run FPVChaseAndTag.exe. Declining exits without starting a session.
 The DLLs and other packaged files are required dependencies: do not move them.
 Read Documentation\README-EN.txt for limitations and safety guidance.

@@ -21,6 +21,12 @@ and repository settings describe the original experiment. For current
 instructions use the [player guide](ui.md), [update guide](application-updates.md)
 and [release rule](release-readiness.md#release-rule).
 
+## `0.9.22` candidate — 2 January 2027
+
+Package checksum pending the verified release workflow.
+
+The Release build passed 120 desktop tests including local agreement storage, rejection, stale receipts and storage failures. The isolated WPF harness exercised agreement, refusal and closing the Windows component dialog. It rendered the dialog at 100% and 150%. Both HUD lists now share one text baseline across columns. These checks use test inputs. The [game and hardware limitations](#open-limitations-before-v1) still apply.
+
 ## `0.9.21` candidate — 30 December 2026
 
 Package checksum pending the verified release workflow.
