@@ -54,6 +54,7 @@ Nur bei einer geprüften ZIP-Datei aus vertrauenswürdiger Quelle vor dem Entpac
 ## Kompatibilität
 
 - Windows x64 und die Steam-Version von Uncrashed. Die App ist auf Englisch.
+- Fehlt Visual C++ für den Mehrspielermodus, bietet die App den Download direkt bei Microsoft an.
 - Telemetrie nur für genehmigte Solotests mit Build [26145167](../decisions/0013-game-build-compatibility-gate.md). Schließe das Spiel vor der Einrichtung.
 - Gemeinsame Lobbys sind noch nicht bestätigt. Verwende das Modul weder im Mehrspielerbetrieb noch in öffentlichen Sitzungen.
 

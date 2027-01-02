@@ -66,6 +66,7 @@ Only for a [verified ZIP](SUPPORT.md#first-launch) from a source you trust, righ
 | | Current support |
 | --- | --- |
 | PC | Windows x64 and the Steam edition of Uncrashed. The app interface is in English. |
+| Rooms | If Visual C++ is missing, the app offers [Microsoft’s official download](SUPPORT.md#visual-c-for-rooms) when you create or join a room. |
 | Telemetry | Solo tests on [build 26145167](docs/decisions/0013-game-build-compatibility-gate.md). The app checks the game executable too. Close Uncrashed before setup. If you see **Game update detected**, stop and [check support](SUPPORT.md#troubleshooting). |
 | Multiplayer | The rules support 2–8 pilots. A real Uncrashed multiplayer-lobby match has not yet been recorded in the [validation evidence](docs/validation.md#open-limitations-before-v1). Keep the module out of multiplayer and public sessions. |
 

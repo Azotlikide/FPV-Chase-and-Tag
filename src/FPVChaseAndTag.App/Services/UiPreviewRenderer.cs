@@ -187,6 +187,7 @@ internal static partial class UiPreviewRenderer
                 VerifyVerticalRhythm(mainWindow);
                 VerifyCaptionPlacement(mainWindow);
                 VerifyWindowsComponents(mainWindow, directory);
+                VerifyNetworkRuntime(mainWindow, directory);
                 var layoutDpi = VisualTreeHelper.GetDpi(mainWindow).PixelsPerInchX;
                 RenderMainDesignAtDpi(mainWindow, layoutDpi, design => RenderElement(design, mainPath));
                 viewModel.SelectedGameMode = ChaseAndTagGameMode.Infection;

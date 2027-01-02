@@ -232,6 +232,9 @@ $createRoomMethod = [regex]::Match(
 $joinRoomMethod = [regex]::Match(
     $mainViewModelShell,
     '(?ms)^    private async Task JoinSessionAsync\(.*?(?=^    private async Task ObserveSessionAsync\()').Value
+Assert-True ($mainCode -match 'ensureNetworkRuntime: \(\) => NetworkRuntimeWindow\.EnsureAvailable\(this\)' -and
+             $createRoomMethod -match '(?s)if \(!_ensureNetworkRuntime\(\)\)\s*\{\s*return;\s*\}.*?await StopSessionAsync\(\).*?PrivateMatchGroupHostCoordinator\.CreateAsync' -and
+             $joinRoomMethod -match '(?s)if \(_enableNetwork && !_ensureNetworkRuntime\(\)\)\s*\{\s*return;\s*\}.*?_invitationAttempts\.TryRegister\(invitation\)') 'Missing runtime must not consume a code, tear down a room or start a connection.'
 $initializeRoomControlMethod = [regex]::Match(
     $mainViewModel,
     '(?ms)^    private PrivateMatchSessionControl InitializeSessionControl\(\).*?(?=^    private void PublishLocalDroneProfile\()').Value
@@ -666,8 +669,8 @@ Assert-True ($previewTool -match 'Start-Process' -and
              $previewTool -match 'existing evidence will not be overwritten' -and
              $previewTool -match '\$missingFiles\.Count -ne 0' -and
              $previewTool -match '\$unexpectedFiles\.Count -ne 0' -and
-              $previewToolFiles.Count -eq 104 -and
-              @($previewToolFiles | Sort-Object -Unique).Count -eq 104 -and
+              $previewToolFiles.Count -eq 109 -and
+              @($previewToolFiles | Sort-Object -Unique).Count -eq 109 -and
              $previewToolFiles -contains 'main-window-infection.png' -and
              $previewToolFiles -contains 'drone-profile-window.png' -and
               $previewToolFiles -contains 'drone-profile-invalid-name-window.png' -and

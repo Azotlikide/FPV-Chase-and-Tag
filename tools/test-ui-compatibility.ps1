@@ -68,7 +68,7 @@ try {
     }
 
     $imageCount = @(Get-ChildItem -LiteralPath $renderRoot -Filter '*.png' -File).Count
-    if ($imageCount -ne 104) {
+    if ($imageCount -ne 109) {
         throw [InvalidOperationException]::new('UI_RENDER_COUNT_FAILED')
     }
 

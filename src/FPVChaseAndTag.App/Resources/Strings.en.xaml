@@ -6,6 +6,14 @@
     <sys:String x:Key="WindowsComponentCopyright">Copyright © 2026–2027 FPV Chase &amp; Tag contributors</sys:String>
     <sys:String x:Key="WindowsComponentDecline">Decline and exit</sys:String>
     <sys:String x:Key="WindowsComponentAccept">Agree and continue</sys:String>
+    <sys:String x:Key="NetworkRuntimeTitle">Visual C++ required</sys:String>
+    <sys:String x:Key="NetworkRuntimeDescription">To create or join a room, install Microsoft Visual C++ v14 (x64). Run the downloaded file, finish setup, then select Check now.</sys:String>
+    <sys:String x:Key="NetworkRuntimeHint">The download opens in your browser. Nothing installs automatically.</sys:String>
+    <sys:String x:Key="NetworkRuntimeDownload">Download from Microsoft</sys:String>
+    <sys:String x:Key="NetworkRuntimeRetry">Check now</sys:String>
+    <sys:String x:Key="NetworkRuntimeOpened">Look for vc_redist.x64.exe in your browser’s downloads.</sys:String>
+    <sys:String x:Key="NetworkRuntimeMissing">Still missing. Finish setup or choose Repair in the Microsoft installer, then select Check now.</sys:String>
+    <sys:String x:Key="NetworkRuntimeBrowserError">Couldn’t open your browser. Copy this address to download the installer.</sys:String>
     <sys:String x:Key="AppSubtitle">Private companion for Uncrashed</sys:String>
     <sys:String x:Key="CreateSession">Create a session</sys:String>
     <sys:String x:Key="CreateDescription">Prepare a private lobby and an invitation to share.</sys:String>

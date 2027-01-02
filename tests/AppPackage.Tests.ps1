@@ -545,8 +545,8 @@ $applicationUpdateRelaunchFailedPreview = Get-Item -LiteralPath (Join-Path $prev
 $applicationUpdateFailedPreview = Get-Item -LiteralPath (Join-Path $previewRoot 'application-update-failed.png')
 $settingsUpdateNotificationPreview = Get-Item -LiteralPath (Join-Path $previewRoot 'settings-update-notification-dpi-150.png')
 $settingsUpdateMenuPreview = Get-Item -LiteralPath (Join-Path $previewRoot 'settings-update-available-menu-dpi-150.png')
-if (@(Get-ChildItem -LiteralPath $previewRoot -Filter '*.png' -File).Count -ne 104) {
-    throw 'The separate test-only harness must produce exactly 104 deterministic UI previews.'
+if (@(Get-ChildItem -LiteralPath $previewRoot -Filter '*.png' -File).Count -ne 109) {
+    throw 'The separate test-only harness must produce exactly 109 deterministic UI previews.'
 }
 if ($mainPreview.Length -lt 20000 -or $mainDpi150Preview.Length -lt 40000 -or $mainUpdateAvailableDpi150Preview.Length -lt 40000 -or $joinDpi150Preview.Length -lt 40000 -or $joinInvalidFocusedPreview.Length -lt 20000 -or $createAfterInvalidJoinPreview.Length -lt 20000 -or $connectionFailedPreview.Length -lt 20000 -or $invalidDroneProfilePreview.Length -lt 20000 -or $numericDroneProfilePreview.Length -lt 20000 -or $droneProfilePreview.Length -lt 20000 -or $dronePreviewOpen.Length -lt 5000 -or $dronePreviewOpenDpi150.Length -lt 7000 -or $disconnectedFinishedPreview.Length -lt 20000 -or $waitingPreview.Length -lt 20000 -or @($waitingDpiCases | Where-Object { $_.File.Length -lt 20000 }).Count -ne 0 -or @($waitingDesignDpiCases | Where-Object { $_.File.Length -lt 20000 }).Count -ne 0 -or $gameRunningPreview.Length -lt 20000 -or $numericMaximumPreview.Length -lt 20000 -or $overlayPreview.Length -lt 10000 -or @($overlayHudPreviews | Where-Object { $_.Length -lt 10000 }).Count -ne 0 -or
     $telemetrySetupPreview.Length -lt 15000 -or $telemetrySettingsPreview.Length -lt 15000 -or
@@ -834,7 +834,7 @@ for ($index = 0; $index -lt $packagedRenders.Count; $index++) {
 Write-Host "PASS portable app manifest: $($manifest.files.Count) files verified"
 Write-Host 'PASS portable app folder view: one explicit System folder and exact Generic Explorer template metadata retained'
 Write-Host 'PASS portable app executable: extracted executable SHA-256 is exact and the primary executable contains no test, simulation, preview or layout-inspector marker'
-Write-Host 'PASS separate test-only UI harness: 104 WPF renders are pixel-equivalent, including the HUD editor scenes and canvas states, invalid punctuation rejection, numeric drone names, drone cropping, click enlargement, terminal disconnects, Infection settings, rounds, intermissions, final outcomes, player densities and the full 100-400-percent DPI matrix'
+Write-Host 'PASS separate test-only UI harness: 109 WPF renders are pixel-equivalent, including the HUD editor scenes and canvas states, invalid punctuation rejection, numeric drone names, drone cropping, click enlargement, terminal disconnects, Infection settings, rounds, intermissions, final outcomes, player densities and the full 100-400-percent DPI matrix'
 Write-Host 'PASS semantic visuals: unboxed white mark, green Ready, red invalid invitation and complete 150-percent Settings frame'
 Write-Host 'PASS borderless geometry: Create, invitation actions, Copy, footer Ready and Match settings keep solid fills with zero sampled persistent-outline pixels at every tested DPI'
 Write-Host 'PASS portable app telemetry payload: consented setup, repair, update, removal and diagnostics included'

@@ -1,6 +1,6 @@
 <Project>
   <PropertyGroup>
-    <FPVCTApplicationVersion>0.9.22</FPVCTApplicationVersion>
-    <FPVCTFileVersion>0.9.22.0</FPVCTFileVersion>
+    <FPVCTApplicationVersion>0.9.23</FPVCTApplicationVersion>
+    <FPVCTFileVersion>0.9.23.0</FPVCTFileVersion>
   </PropertyGroup>
 </Project>

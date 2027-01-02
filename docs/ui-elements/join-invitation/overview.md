@@ -2,6 +2,8 @@
 
 ## Purpose
 
+The [Visual C++ check](../network-runtime/overview.md) can be cancelled without spending the invitation.
+
 This row lets a participant paste or type an invitation received from a host, then request access to that private match. It occupies the invitation area of the main window only while **Join** mode is selected.
 
 ## What the user sees

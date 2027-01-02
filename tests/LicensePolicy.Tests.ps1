@@ -77,7 +77,7 @@ foreach ($page in $guides) {
         $target = [IO.Path]::GetRelativePath((Split-Path (Join-Path $root $page)), (Join-Path $root $other)).Replace('\', '/')
         if (!$menu.Contains('href="' + $target + '"')) { throw "Missing language link in $page to $other." }
     }
-    foreach ($item in '### Classic', '00:20', '00:30', '### Infection', 'Easy Hunter', '26145167', 'GPL-3.0-only',
+    foreach ($item in '### Classic', '00:20', '00:30', '### Infection', 'Easy Hunter', '26145167', 'GPL-3.0-only', 'Visual C++',
         'win-x64.zip', 'FPVChaseAndTag.exe', 'https://github.com/Azotlikide/FPV-Chase-and-Tag/releases') {
         if (!$guide.Contains($item)) { throw "Missing player guide item in $page ($item)." }
     }

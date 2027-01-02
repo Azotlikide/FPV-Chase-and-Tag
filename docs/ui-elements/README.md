@@ -59,6 +59,7 @@ The visual catalog under `artifacts/ui-display-report-20261107-final-v2/` is gen
 | Element | Simple description | Technical specification |
 |---|---|---|
 | Windows component terms | [Overview](windows-components/overview.md) | [Technical](windows-components/technical.md) |
+| Visual C++ for rooms | [Overview](network-runtime/overview.md) | [Technical](network-runtime/technical.md) |
 | Telemetry setup and authorization | [Overview](telemetry-setup/overview.md) | [Technical](telemetry-setup/technical.md) |
 | Telemetry management and live data | [Overview](telemetry-live-management/overview.md) | [Technical](telemetry-live-management/technical.md) |
 | Help window | [Overview](help-window/overview.md) | [Technical](help-window/technical.md) |

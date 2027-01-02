@@ -18,6 +18,26 @@ using System.Windows.Media.Imaging;
 
 partial class Program
 {
+    static void NetworkRuntimePresence()
+    {
+        Equal("https://aka.ms/vc14/vc_redist.x64.exe", NetworkRuntime.DownloadUrl);
+        const string root = @"C:\Windows\System32";
+        var files = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            Path.Combine(root, "VCRUNTIME140.dll"),
+            Path.Combine(root, "VCRUNTIME140_1.dll"),
+            Path.Combine(root, "MSVCP140.dll"),
+        };
+        Equal(true, NetworkRuntime.HasRuntimeFiles(root, files.Contains));
+        foreach (var file in files)
+        {
+            var without = new HashSet<string>(files) { Path.Combine(root, "vcruntime140_cor3.dll") };
+            without.Remove(file);
+            Equal(false, NetworkRuntime.HasRuntimeFiles(root, without.Contains));
+        }
+        Equal(false, NetworkRuntime.HasRuntimeFiles(".", _ => throw new InvalidOperationException()));
+    }
+
     static void LocalSettingsRoundTrip()
     {
         using var scope = new TemporaryDirectory();

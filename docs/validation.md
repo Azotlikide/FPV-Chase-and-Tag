@@ -21,6 +21,14 @@ and repository settings describe the original experiment. For current
 instructions use the [player guide](ui.md), [update guide](application-updates.md)
 and [release rule](release-readiness.md#release-rule).
 
+## `0.9.23` candidate — 2 January 2027
+
+Package checksum pending the verified release workflow.
+
+Local dependency inspection of the preceding Windows x64 ZIP identified three external Visual C++ imports. See the [runtime decision](decisions/0073-system-visual-cpp-runtime.md). A presence check does not establish compatibility with every Windows installation. The [open limitations](#open-limitations-before-v1) still apply.
+
+The Release build passed 121 desktop tests. Isolated dialog checks covered cancellation, the requested download, a browser failure, a missing runtime after retry and resuming when the prerequisite becomes available. The tests used an injected browser action and did not run a real installer.
+
 ## `0.9.22` candidate — 2 January 2027
 
 Package checksum pending the verified release workflow.

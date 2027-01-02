@@ -28,7 +28,7 @@ $componentDirectories = @(
         Where-Object Name -ne 'shared' |
         Sort-Object Name
 )
-Assert-True ($componentDirectories.Count -eq 39) "Expected 39 documented UI components, found $($componentDirectories.Count)."
+Assert-True ($componentDirectories.Count -eq 40) "Expected 40 documented UI components, found $($componentDirectories.Count)."
 
 $indexText = Get-Content -LiteralPath $catalogIndex -Raw
 $indexOverviewMatches = [regex]::Matches($indexText, '\[[^\]]+\]\(([^/)]+)/overview\.md\)')
@@ -36,8 +36,8 @@ $indexTechnicalMatches = [regex]::Matches($indexText, '\[[^\]]+\]\(([^/)]+)/tech
 $indexedOverviewNames = @($indexOverviewMatches | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
 $indexedTechnicalNames = @($indexTechnicalMatches | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
 
-Assert-True ($indexedOverviewNames.Count -eq 39) "The catalog index links to $($indexedOverviewNames.Count) overview files instead of 39."
-Assert-True ($indexedTechnicalNames.Count -eq 39) "The catalog index links to $($indexedTechnicalNames.Count) technical files instead of 39."
+Assert-True ($indexedOverviewNames.Count -eq 40) "The catalog index links to $($indexedOverviewNames.Count) overview files instead of 40."
+Assert-True ($indexedTechnicalNames.Count -eq 40) "The catalog index links to $($indexedTechnicalNames.Count) technical files instead of 40."
 
 foreach ($directory in $componentDirectories) {
     $overviewPath = Join-Path $directory.FullName 'overview.md'

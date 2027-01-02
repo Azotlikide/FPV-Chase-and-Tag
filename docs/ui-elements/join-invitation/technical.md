@@ -2,6 +2,8 @@
 
 ## Scope and sources
 
+For an eligible request the [system runtime check](../network-runtime/technical.md) precedes registration of an invitation attempt. Cancelling returns before the input is cleared.
+
 This specification covers the Join-mode invitation field, embedded paste action, validation presentation, Join command, and pending indicator. Shared clipboard timing is specified separately.
 
 - [`MainWindow.xaml`](../../../src/FPVChaseAndTag.App/MainWindow.xaml)
