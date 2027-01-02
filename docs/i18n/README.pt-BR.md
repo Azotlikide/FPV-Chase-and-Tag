@@ -20,19 +20,19 @@
 
 ## Como funciona a perseguição
 
-A asa azul indica quem está fugindo e somando tempo. A mira vermelha indica quem está caçando. Para pegar outro piloto, basta chegar perto o suficiente. Os drones não precisam se tocar.
+O vermelho persegue o azul. Para pegar outro piloto, basta chegar perto o suficiente do drone dele. Os drones não precisam se tocar.
 
 ### Classic
 
-**A cada captura, os dois pilotos trocam de papel.** Alex pega Sam aos `00:20`. Dez segundos depois, Sam pega Alex e seu cronômetro volta a correr. Com mais dez segundos de fuga, Sam chega a `00:30`. Ganha quem acumular mais tempo de fuga.
+Alex persegue Sam. Assim que Alex pega Sam, **é a vez de Sam perseguir Alex.** Ganha quem passar mais tempo fugindo.
 
-![Sam foge por 20 segundos, caça por 10 e foge por mais 10. Sam soma 30 segundos e Alex soma 10.](../assets/classic-time.svg)
+![Alex alcança Sam. Os papéis se invertem e a perseguição muda de direção.](../assets/classic-chase.svg)
 
 ### Infection
 
-**Quem é pego passa a caçar também.** Alex pega Sam aos 20 segundos. Juntos, eles pegam Mia aos 40 segundos. Mia foi quem resistiu mais nessa rodada. Ganha quem somar mais tempo de sobrevivência em todas as rodadas.
+Quem é pego também vira caçador. Alex pega Sam e **os dois passam a perseguir Mia.** Ganha quem somar mais tempo de sobrevivência em todas as rodadas.
 
-![Alex começa caçando. Sam se junta à caçada aos 20 segundos. Mia resiste por 40 segundos.](../assets/infection-time.svg)
+![Alex pega Sam enquanto Mia escapa. Depois, Alex e Sam perseguem Mia juntos.](../assets/infection-chase.svg)
 
 **Easy Hunter** · O anfitrião pode ampliar o raio de captura quando a perseguição se prolonga ou o caçador está atrás no placar.
 

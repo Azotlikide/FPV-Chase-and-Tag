@@ -77,16 +77,16 @@ foreach ($page in $guides) {
         $target = [IO.Path]::GetRelativePath((Split-Path (Join-Path $root $page)), (Join-Path $root $other)).Replace('\', '/')
         if (!$menu.Contains('href="' + $target + '"')) { throw "Missing language link in $page to $other." }
     }
-    foreach ($item in '### Classic', '00:20', '00:30', '### Infection', 'Easy Hunter', '26145167', 'GPL-3.0-only', 'Visual C++',
+    foreach ($item in '### Classic', '### Infection', 'Easy Hunter', '26145167', 'GPL-3.0-only', 'Visual C++',
         'win-x64.zip', 'FPVChaseAndTag.exe', 'https://github.com/Azotlikide/FPV-Chase-and-Tag/releases') {
         if (!$guide.Contains($item)) { throw "Missing player guide item in $page ($item)." }
     }
     $assets = if ($page -eq 'README.md') { 'docs/assets' } else { '../assets' }
     foreach ($mode in 'Classic', 'Infection') {
         $section = [regex]::Match($guide, "(?ms)^### $mode\r?\n(.*?)(?=^##? |^### |\z)").Groups[1].Value
-        $path = [regex]::Escape("$assets/$($mode.ToLowerInvariant())-time.svg")
+        $path = [regex]::Escape("$assets/$($mode.ToLowerInvariant())-chase.svg")
         if ([regex]::Matches($section, "!\[[^\]\r\n]+\]\($path\)").Count -ne 1) {
-            throw "Expected a single $mode diagram with alternative text in $page."
+            throw "Expected a single $mode chase illustration with alternative text in $page."
         }
     }
     $start = [regex]::Match($guide, '(?m)^## ([^\r\n]+)\r?\n\r?\n1\. ').Groups[1].Value
@@ -94,7 +94,7 @@ foreach ($page in $guides) {
     if (!$start -or !$guide.Contains('href="#' + $anchor + '"')) {
         throw "The quick start link should lead directly to the three launch steps in $page."
     }
-    if ($guide -match 'Source preview|classic\.svg|hud-leaderboard\.png|hud-players\.png' -or
+    if ($guide -match 'Source preview|classic\.svg|(?:classic|infection)-time\.svg|hud-leaderboard\.png|hud-players\.png' -or
         [regex]::Matches($guide, '(?m)^\d+\. ').Count -ne 3 -or [regex]::Matches($guide, '<summary>').Count -ne 7) {
         throw "Recheck the chase, launch help and six FAQ entries in $page."
     }
@@ -183,8 +183,8 @@ if ($svg.DocumentElement.LocalName -ne 'svg' -or
 }
 
 $presentation = @{
-    'classic-time.svg' = '7972E01FF4BF5FF799142C49CE4CDE5C975FDC3962EF0425CD10D0A012D1DF5C'
-    'infection-time.svg' = 'DDE104925B4A7E82C2B4474B13B42C3B7ADC8C486239810A1B19A7245039E02F'
+    'classic-chase.svg' = 'F0629CF64BF7BD3A979FE304ED699963A85579FAD3B20890C6574008B371B877'
+    'infection-chase.svg' = 'A55994C482CFC3DC46D0EBF649DEFBD9AD8C6737ED0562F817C1D9B99654BC2C'
     'hero.svg' = 'D7D82CB99091CE6056FF31D45F93AF938453B2AECC4F08488C4376D66AAA545A'
     'social-preview.png' = '84D238F6417AF09B43372C181045DEACD676F99D5DE1838BD7AD309DC53AB606'
     'social-preview.provenance.json' = '5C8C7504E97B1BFD81C0639849BBD789D3988AF69A9ACC415B789B82CCA85D3D'

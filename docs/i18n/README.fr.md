@@ -20,19 +20,19 @@
 
 ## Comment se déroule une poursuite ?
 
-L’aile bleue indique qui s’échappe et marque des points. La cible rouge indique qui chasse. Pour capturer un pilote, il suffit de s’approcher assez près de son drone, sans avoir à le toucher.
+En rouge, tu chasses. En bleu, tu t’échappes. Pour attraper un pilote, rapproche-toi de son drone. Pas besoin de le toucher.
 
 ### Classic
 
-**À chaque capture, les rôles s’inversent.** Alex attrape Sam au bout de `00:20`. Dix secondes plus tard, Sam rattrape Alex et son chrono repart. Encore dix secondes de fuite et Sam passe à `00:30`. Le pilote qui cumule le plus de temps en fuite gagne.
+Alex poursuit Sam. Dès qu’Alex l’attrape, **c’est Sam qui poursuit Alex.** Le pilote qui cumule le plus de temps en fuite gagne.
 
-![Sam fuit pendant 20 secondes, chasse pendant 10 secondes, puis fuit encore 10 secondes. Sam totalise 30 secondes et Alex 10.](../assets/classic-time.svg)
+![Alex rattrape Sam. Les rôles s’inversent et la poursuite repart dans l’autre sens.](../assets/classic-chase.svg)
 
 ### Infection
 
-**Chaque pilote attrapé rejoint les chasseurs.** Alex attrape Sam au bout de 20 secondes. Ensemble, ils rattrapent Mia à la 40ᵉ seconde. Mia a tenu le plus longtemps sur cette manche. Pour gagner la partie, il faut cumuler le plus de temps de survie sur l’ensemble des manches.
+Chaque pilote attrapé rejoint la chasse. Alex attrape Sam et **ils poursuivent Mia ensemble.** Le pilote qui cumule le plus de temps de survie sur toutes les manches gagne.
 
-![Alex chasse dès le départ. Sam rejoint Alex après 20 secondes. Mia tient 40 secondes.](../assets/infection-time.svg)
+![Alex attrape Sam pendant que Mia s’échappe. Alex et Sam poursuivent alors Mia ensemble.](../assets/infection-chase.svg)
 
 **Easy Hunter** · L’hôte peut élargir le rayon de capture si la poursuite s’éternise ou si le chasseur est en retard au score.
 
