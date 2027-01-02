@@ -3,7 +3,7 @@
 Use this guide to understand the Windows controls, the information shared in a companion room and the conditions that enable each action. For the portable ZIP, start with [first launch](../SUPPORT.md#first-launch).
 
 > [!WARNING]
-> A room in FPV Chase & Tag is separate from an Uncrashed lobby. I designed the companion for [private games with friends](decisions/0008-real-two-player-integration-boundary.md#distribution-and-play). Shared lobbies remain unverified. Use telemetry only for approved solo tests on the audited build, with each player’s consent. Keep the module out of public and multiplayer sessions. [See the test results](validation.md#open-limitations-before-v1).
+> A room in FPV Chase & Tag is separate from an Uncrashed lobby. I designed the companion for [private games with friends](decisions/0008-real-two-player-integration-boundary.md#distribution-and-play). Shared lobbies remain unverified. Use telemetry only for approved solo tests on the audited build, with each player’s consent. Keep the module out of public and multiplayer sessions. [See the test results](validation.md#open-limitations).
 
 ## Before you connect
 

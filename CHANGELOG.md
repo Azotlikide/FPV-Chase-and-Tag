@@ -4,9 +4,25 @@ All notable product changes are recorded here. Releases use `vMAJOR.MINOR.PATCH`
 
 ## [Unreleased]
 
+## [1.0.0] - 2027-01-02
+
+### Added
+
+- FPV Chase & Tag brings two ways to play tag to Uncrashed. In Classic, a tag swaps the two roles. In Infection, every pilot you catch joins the hunt.
+- Move the HUD panels, track escape time and see the standings after each round.
+- Download one portable Windows x64 ZIP with .NET included. Extract it and open FPVChaseAndTag.exe. Review the Windows component terms on first launch.
+- Choose from eleven player guides with animated examples of both modes. The app interface is in English.
+
 ### Changed
 
-- Watch Classic and Infection in two looping animations. Each of the eleven guides now identifies this edition as FPV Chase & Tag for Uncrashed. The guides, lobby placeholders and HUD editor now use Player A, Player B and the remaining letters consistently. Connected players keep their own names.
+- The lobby and HUD examples now use Player A, Player B and Player C. Connected pilots keep their own names.
+- Public updates work without a GitHub account. Private builds explain who can sign in.
+
+### Validation status
+
+- The ZIP is unsigned. If Visual C++ is missing, the app offers the Microsoft download when you create or join a room.
+- Use telemetry only for approved solo tests on the audited build. Keep the module out of multiplayer and public sessions.
+- I have not verified shared Uncrashed lobbies, a two-PC match, physical HUD behavior or a complete Windows update and removal with this version.
 
 ## [0.9.23] - 2027-01-02
 
@@ -370,7 +386,7 @@ All notable product changes are recorded here. Releases use `vMAJOR.MINOR.PATCH`
 - The complete local Release aggregate passes 444/444 managed checks: 35
   Telemetry, 58 Core, 105 App, 33 Updates, 91 Networking, 93 Integration, 24
   Signaling and 5 adversarial. The final 90-render WPF matrix passes at
-  100–400 percent DPI with no P0/P1/P2 visual finding. The supplied screenshots
+  100–400 percent DPI with no P0/P1/P2 visual finding. The screenshots
   and installed `0.8.3` frame remain pre-fix evidence; this does not validate a
   post-fix physical Uncrashed selection, distinct-PC profile transfer or
   successful in-application update.
@@ -409,7 +425,7 @@ All notable product changes are recorded here. Releases use `vMAJOR.MINOR.PATCH`
 - The final WPF compatibility matrix passed 89/89 isolated renders across
   eight DPI densities with no remaining P0/P1/P2 finding. The exact crop
   fixture verifies zero badge-colored pixels in the decoded local preview.
-- The supplied screenshot and installed `0.8.2` frame are pre-fix evidence.
+- The screenshot and installed `0.8.2` frame are pre-fix evidence.
   Installer mutation was safely skipped because Uncrashed remained open; no
   post-fix physical selection, distinct-PC profile transfer, Internet/NAT path
   or published-update result is inferred from deterministic tests.
@@ -431,14 +447,14 @@ All notable product changes are recorded here. Releases use `vMAJOR.MINOR.PATCH`
 
 ### Validation status
 
-- Deterministic coverage reproduces the supplied `Meteor 75 Pro II` failure by
+- Deterministic coverage reproduces the reported `Meteor 75 Pro II` failure by
   giving two model names the same legacy identity and shared card resource. It
   proves the stale entry is rejected, a fresh crop replaces it, identical
   model/asset observations remain stable, and distinct models now produce
   distinct identities.
 - Release compilation, complete aggregate, packaged-render verification and
   final WPF review results are recorded in `docs/test-results.md`.
-- The supplied screenshot is pre-fix evidence. No post-fix physical Uncrashed
+- The screenshot is pre-fix evidence. No post-fix physical Uncrashed
   selection, distinct-PC transfer, Internet/NAT path or published-update result
   is inferred from deterministic tests.
 
@@ -465,7 +481,7 @@ All notable product changes are recorded here. Releases use `vMAJOR.MINOR.PATCH`
   final WPF evidence contains 88/88 compatibility renders and a 131-image
   labelled display report with no remaining P0/P1/P2 finding; the centered
   marker is within one physical pixel.
-- The supplied screenshots establish the pre-fix two-PC symptoms. No post-fix
+- The screenshots establish the pre-fix two-PC symptoms. No post-fix
   physical direction-bar session, localized menu capture, distinct-PC match,
   Internet/NAT path or published-update result is claimed by the local tests.
 
@@ -570,7 +586,7 @@ All notable product changes are recorded here. Releases use `vMAJOR.MINOR.PATCH`
 
 ### Validation status
 
-- The supplied real-session 0.8.6 host trace records a valid countdown and client acknowledgement through state version 4805, followed by a silent client close and the exact two-version `ParticipantAbandoned -> Finished` sequence at version 4807. In the 0.834 seconds around that close, the host sent 46 telemetry updates, 32 state updates and 2 latency updates—more than the former 64-item UI queue could retain while the overlay blocked its dispatcher.
+- The real-session 0.8.6 host trace records a valid countdown and client acknowledgement through state version 4805, followed by a silent client close and the exact two-version `ParticipantAbandoned -> Finished` sequence at version 4807. In the 0.834 seconds around that close, the host sent 46 telemetry updates, 32 state updates and 2 latency updates—more than the former 64-item UI queue could retain while the overlay blocked its dispatcher.
 - A deterministic blocked-dispatcher regression drives more than 100 interleaved telemetry, state, latency and diagnostics cycles through a five-item queue without throwing, preserves the Countdown-to-Running edge and retains each latest routine value. Separate regressions keep a disconnected host roster at `1/2`, revoke start/rematch authority and terminate an initialized fixed room on participant loss.
 - The Release build completed with zero warnings and zero errors. All 424 managed tests passed across the verified suites, including 98/98 desktop application and 90/90 real-integration preparation tests. The native two-process networking demo, direct-IP authentication, wrong-server-identity rejection, signaling-service process integration and Cloudflare worker checks also passed; consent-gated private-LAN and separate native ICE/app scenarios were not requested.
 - The v0.8.7 source tag was superseded before a usable release after an empty immutable GitHub entry prevented asset upload. Version 0.8.8 carries the same verified product correction on a fresh immutable tag.
@@ -586,7 +602,7 @@ All notable product changes are recorded here. Releases use `vMAJOR.MINOR.PATCH`
 
 ### Validation status
 
-- The supplied real-session 0.8.5 diagnostic records 750 `Running -> Paused -> Running` cycles, 2,660 timing-ambiguous capture decisions and only about 7.5 seconds of scored time across roughly 102 seconds of connected play. Live observation independently showed the HUD frozen at `00:04` across consecutive captures while the authenticated connection remained healthy at about 23–24 ms.
+- The real-session 0.8.5 diagnostic records 750 `Running -> Paused -> Running` cycles, 2,660 timing-ambiguous capture decisions and only about 7.5 seconds of scored time across roughly 102 seconds of connected play. Live observation independently showed the HUD frozen at `00:04` across consecutive captures while the authenticated connection remained healthy at about 23–24 ms.
 - A regression reproduces the measured 32 ms source cadence, 16 ms stagger and 11.931 ms clock uncertainty. The corrected group runtime stays Running, advances the exact authoritative clock and accepts the deep synchronized tag without emitting a pause.
 - The complete local Release aggregate built with 0 warnings and 0 errors and passed all 423/423 managed tests, including 53/53 Core and 90/90 Integration tests. The native two-process networking demo, direct-IP authentication, wrong-server-identity rejection and signaling-service process integration also passed; consent-gated private-LAN and separate native ICE/app scenarios were not requested.
 
@@ -612,7 +628,7 @@ All notable product changes are recorded here. Releases use `vMAJOR.MINOR.PATCH`
 
 ### Validation status
 
-- The supplied redacted 0.8.3 diagnostics record a joined client accepting the authoritative countdown at state version 1182, then rejecting the next coalesced pause as `state-rejected`; the matching host trace records pause state 1184 and recovery state 1186. This explains the disconnect and immediate `Draw 00:00` symptom without exposing invitation material, identities or endpoints.
+- The redacted 0.8.3 diagnostics record a joined client accepting the authoritative countdown at state version 1182, then rejecting the next coalesced pause as `state-rejected`; the matching host trace records pause state 1184 and recovery state 1186. This explains the disconnect and immediate `Draw 00:00` symptom without exposing invitation material, identities or endpoints.
 - Deterministic replica and group-runtime regressions reproduce the exact 1182/1184/1186 phase sequence, retain the client through recovery, and continue to reject unrelated invalid phase changes. A desktop regression proves that Paste alone leaves the app idle and that only Join changes the connection state.
 - I still need to test the published 0.8.4 build on two PCs, including a portable update, a direct Internet connection across NAT and a separately authorized Uncrashed multiplayer session.
 
@@ -656,7 +672,7 @@ All notable product changes are recorded here. Releases use `vMAJOR.MINOR.PATCH`
 - Stores opt-in detailed private-match diagnostics in bounded, segmented, process-owned temporary journals with an 8,192-entry memory window, hostile-content revalidation on export, and deletion on normal shutdown. Up to four consecutive sessions can be exported in one compressed bundle.
 - Adds bounded process snapshots and identifier-free authoritative lifecycle records to detailed diagnostics without recording invitation material, addresses, Steam identifiers, display names, personal paths, match identifiers or scores.
 - Adds one-second monotonic Copy/Paste confirmation, a real-session Join activity indicator, a compact latency placeholder, restrained gear motion and a simplified menu that surfaces Update only when an update is actually available.
-- Rewords the start checklist around launching Uncrashed and loading a solo session, disables Tab traversal and focus outlines as requested while retaining Escape/system shortcuts, and harmonizes lobby spacing at the existing fixed window size.
+- Rewords the start checklist around launching Uncrashed and loading a solo session, disables Tab traversal and focus outlines while retaining Escape/system shortcuts, and harmonizes lobby spacing at the existing fixed window size.
 
 ### Validation status
 
@@ -921,7 +937,7 @@ All notable product changes are recorded here. Releases use `vMAJOR.MINOR.PATCH`
 - Added a Settings update flow for official portable ZIP releases: show the latest version, verify the GitHub asset digest, replace the extracted package after exit, preserve added local files, and reopen the application. Signed installer updates keep their existing certificate checks.
 - Wrapped the portable application in one `FPV Chase & Tag` folder whose Windows Generic template avoids the default Downloads-style date grouping without changing user-wide Explorer settings.
 - Reworked retained-session rematches: win/loss results show each player's Ready state and local Match details, Rematch and timed Back actions; the host synchronizes a bounded 5–30 second return delay, and two Ready players enter a `3–2–1–GO!` restart after the existing telemetry gates pass.
-- Replaced the maintainer-only room-creation credential with bounded public room creation so every installation can host without receiving a Cloudflare secret.
+- Replaced my original room-creation credential with bounded public room creation so every installation can host without receiving a Cloudflare secret.
 - Kept the server secret exclusively in Cloudflare as an HMAC key for requester pseudonyms, with six creations per minute, eight active rooms per requester, and the existing global capacity limit.
 - Removed the public application's DPAPI organizer-credential dependency and preserved the package guards that reject credentials from release artifacts.
 

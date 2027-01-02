@@ -41,7 +41,7 @@ Player A가 Player B를 쫓습니다. 잡는 순간 **Player B가 술래가 되�
 
 ## 시작하기
 
-1. [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases)의 **Assets**에서 이름이 **win-x64.zip**으로 끝나는 Windows x64 파일을 찾습니다.
+1. **[Windows x64용 ZIP 다운로드](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases/download/v1.0.0/FPVChaseAndTag-1.0.0-win-x64.zip)** · [Windows 구성 요소 사용 조건](../../packaging/app/WINDOWS-COMPONENTS.txt)
 2. ZIP 파일을 마우스 오른쪽 버튼으로 클릭하고 **모두 추출**을 선택합니다.
 3. 압축을 푼 **FPV Chase & Tag** 폴더에서 `FPVChaseAndTag.exe` 파일을 두 번 클릭합니다. 처음 실행할 때 Windows 구성 요소의 사용 조건을 읽어 보세요.
 
@@ -113,7 +113,7 @@ Cloudflare는 연결을 주선합니다. 게임 데이터는 참가자끼리 직
 
 ## 개발과 기여
 
-[소스 빌드](../../CONTRIBUTING.md#build-from-source) · [AI로 빌드](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [문서](../README.md) · [검증 결과](../validation.md#open-limitations-before-v1) · [Changelog](../../CHANGELOG.md)
+[소스 빌드](../../CONTRIBUTING.md#build-from-source) · [AI로 빌드](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [문서](../README.md) · [검증 결과](../validation.md#open-limitations) · [Changelog](../../CHANGELOG.md)
 
 ## 라이선스
 

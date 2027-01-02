@@ -41,7 +41,7 @@ Chi viene preso si unisce alla caccia. Player A prende Player B e **insieme inse
 
 ## Primi passi
 
-1. In [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases) → **Assets**, cerca lo ZIP per Windows x64 che termina con **win-x64.zip**.
+1. **[Scarica lo ZIP per Windows x64](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases/download/v1.0.0/FPVChaseAndTag-1.0.0-win-x64.zip)** · [Condizioni dei componenti Windows](../../packaging/app/WINDOWS-COMPONENTS.txt)
 2. Fai clic destro sullo ZIP e scegli **Estrai tutto**.
 3. Apri la cartella estratta **FPV Chase & Tag** e fai doppio clic su `FPVChaseAndTag.exe`. Al primo avvio leggi le condizioni dei componenti di Windows.
 
@@ -113,7 +113,7 @@ Cloudflare facilita il contatto. I piloti si scambiano direttamente i dati. L’
 
 ## Sviluppo e contributi
 
-[Compilare dai sorgenti](../../CONTRIBUTING.md#build-from-source) · [Compilare con l’IA](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [Documentazione](../README.md) · [Verifiche](../validation.md#open-limitations-before-v1) · [Changelog](../../CHANGELOG.md)
+[Compilare dai sorgenti](../../CONTRIBUTING.md#build-from-source) · [Compilare con l’IA](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [Documentazione](../README.md) · [Verifiche](../validation.md#open-limitations) · [Changelog](../../CHANGELOG.md)
 
 ## Licenza
 

@@ -2,7 +2,7 @@
 
 Date: 16 November 2026
 
-Status: accepted from supplied live-menu and installed-frame evidence; post-fix
+Status: accepted based on live-menu and installed-frame evidence; post-fix
 real-menu revalidation pending
 
 Supersedes: ADR 0056
@@ -64,6 +64,6 @@ and cannot be persisted or sent to a peer.
 Deterministic coverage must reproduce the exact `Rookie` fallback against each
 of `Air 75 II Racing`, `Air 65 II Champion` and `1`, verify fresh-card
 preemption, keep punctuation-only rejection, and render the numeric identity
-with its clickable preview. The supplied screenshots and installed `0.8.3`
+with its clickable preview. The screenshots and installed `0.8.3`
 frame remain pre-fix evidence. They do not establish a successful post-fix
 physical menu selection, distinct-PC transfer or published update.

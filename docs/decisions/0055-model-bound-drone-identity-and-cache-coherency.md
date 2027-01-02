@@ -2,7 +2,7 @@
 
 Date: 15 November 2026
 
-Status: accepted from supplied live-menu evidence; post-fix real-menu
+Status: accepted based on live-menu evidence; post-fix real-menu
 revalidation pending
 
 ## Context
@@ -50,5 +50,5 @@ signaling rules from ADRs 0051–0053 remain unchanged.
 
 Deterministic tests reproduce a shared-resource/shared-key collision, require
 an automatic replacement crop, prove stable repeat identity and verify the
-module and installer payload. The supplied screenshot is pre-fix evidence;
+module and installer payload. The screenshot is pre-fix evidence;
 only a new recorded menu selection can establish real post-fix behavior.

@@ -48,10 +48,10 @@ for private play on 29 December and for free public distribution on
 verified written agreement to cite. This project is unofficial and independent
 of the studio.
 
-- The distribution decision covers the companion. It confers no rights to
-  redistribute Uncrashed files, game artwork or other third-party materials.
+- I share the companion only. This permission does not cover redistribution
+  of Uncrashed files, game artwork or other third-party materials.
   Review the [package components](../legal/component-provenance.md) separately.
-- The project's choice to distribute for free leaves recipients' rights under
+- My decision to share the app for free leaves your rights under
   [GPL-3.0-only](../../LICENSE) unchanged. See [ADR 0024](0024-gpl-3.0-only-licensing.md).
 - Public availability does not authorize public lobbies or multiplayer module
   tests. Each player must consent locally to installation or removal. The
@@ -62,5 +62,5 @@ of the studio.
 A historical host report recorded two real telemetry streams on a common map
 and 15 captures over a direct Internet connection. The report does not identify
 the client versions or establish that both players were in the same Uncrashed
-lobby. The [current test boundary](../validation.md#open-limitations-before-v1)
+lobby. The [current test boundary](../validation.md#open-limitations)
 remains solo while shared-lobby compatibility is unverified.

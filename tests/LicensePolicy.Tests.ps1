@@ -72,6 +72,9 @@ foreach ($fragment in @(
 $languages = @('de', 'es', 'fr', 'it', 'ja', 'ko', 'pt-BR', 'ru', 'uk', 'zh-CN')
 $guides = @('README.md') + @($languages | ForEach-Object { "docs/i18n/README.$_.md" })
 $scope = '0008-real-two-player-integration-boundary.md#distribution-and-play'
+[xml] $versionProps = Get-Content -LiteralPath (Join-Path $root 'build/Version.props') -Raw
+$version = [string] $versionProps.Project.PropertyGroup.FPVCTApplicationVersion
+$download = "https://github.com/Azotlikide/FPV-Chase-and-Tag/releases/download/v$version/FPVChaseAndTag-$version-win-x64.zip"
 foreach ($page in $guides) {
     $guide = Get-Content -LiteralPath (Join-Path $root $page) -Raw
     $menu = [regex]::Match($guide, '(?s)<p align="center">(.*?)</p>').Groups[1].Value
@@ -113,11 +116,35 @@ foreach ($page in $guides) {
     if (!$start -or !$guide.Contains('href="#' + $anchor + '"')) {
         throw "The quick start link should lead directly to the three launch steps in $page."
     }
+    $step = [regex]::Match($guide, '(?m)^1\. [^\r\n]+').Value
+    $prefix = if ($page -eq 'README.md') { '' } else { '../../' }
+    if ($version -notmatch '-' -and
+        (!$step.Contains("]($download)") -or !$step.Contains("](${prefix}packaging/app/WINDOWS-COMPONENTS.txt)"))) {
+        throw "Check the Windows ZIP link and component terms in $page."
+    }
     if ($guide -match 'Source preview|classic\.svg|(?:classic|infection)-(?:chase|time)\.svg|hud-leaderboard\.png|hud-players\.png' -or
         [regex]::Matches($guide, '(?m)^\d+\. ').Count -ne 3 -or [regex]::Matches($guide, '<summary>').Count -ne 7) {
         throw "Recheck the chase, launch help and six FAQ entries in $page."
     }
 }
+
+# Attribute project decisions to the person writing the guides. Keep technical
+# references to window ownership, file permissions and third-party authors.
+$copyPaths = @(& git -C $root ls-files -- '*.md' 'packaging/*.txt' 'src/*/Resources/Strings.en.xaml' 'tools/create-release-notes.ps1' '.github/workflows/*.yml' ':!third_party/**')
+if ($LASTEXITCODE -ne 0 -or $copyPaths.Count -lt $guides.Count) { throw 'Unable to enumerate project copy.' }
+$indirectVoice = @(
+    '\b(?:the\s+)?(?:project|repository|repo)\s+(?:owner|maintainer|author|creator)\b',
+    '\b(?:the\s+)?(?:owner|maintainer|distributor|user)\s+(?:reports?|reported|claims?|states?|confirms?|confirmed|authorized|approved|provided|supplied|requests?|requested|says|decided|reconfirmed)\b',
+    '\b(?:owner|user)[- ](?:supplied|provided|reported)\s+(?:evidence|exports?|screenshots?|traces?|permission)\b',
+    'le responsable indique|laut Projektleitung|el responsable indica|il responsabile del progetto|プロジェクト所有者|プロジェクトの管理者|운영자는|segundo o responsável|по словам владельца|за словами власника|项目负责人'
+)
+foreach ($relative in $copyPaths) {
+    $text = Get-Content -LiteralPath (Join-Path $root $relative) -Raw
+    if ($text -match ($indirectVoice -join '|')) {
+        throw "Check project attribution in $relative near '$($Matches[0])'."
+    }
+}
+
 foreach ($relative in @(
     'README.md', 'docs/README.md', 'docs/feasibility.md', 'docs/release-readiness.md',
     'docs/security/threat-model.md', 'docs/telemetry-protocol.md', 'docs/ui.md',
@@ -127,9 +154,6 @@ foreach ($relative in @(
     $document = Get-Content -LiteralPath (Join-Path $root $relative) -Raw
     if (-not $document.Contains($scope, [StringComparison]::Ordinal)) {
         throw "Missing reference to the distribution and play scope in $relative."
-    }
-    if ($document -match '(?i)\b(?:the )?(?:project )?owner (?:reports|reported|claims|states|confirms)\b') {
-        throw "Describe the distribution scope directly in $relative."
     }
 }
 $decision = Get-Content -LiteralPath (Join-Path $root 'docs/decisions/0008-real-two-player-integration-boundary.md') -Raw

@@ -15,7 +15,7 @@ The application also accepts `FPVCT_SIGNALING_ENDPOINT`,
 overrides. Signaling and signer values must pass their validation checks. If no
 valid GitHub repository is configured, update checks use the official
 `Azotlikide/FPV-Chase-and-Tag` repository. Portable ZIP update checks
-do not require a signer pin or GitHub authentication. Until the first public release, there is no ZIP to download.
+do not require a signer pin or GitHub authentication.
 When a valid signer pin is present, the updater uses the signed installer path.
 This file must never contain `FPVCT_SIGNALING_CREATION_KEY`, invitation
 codes, certificate private keys, PFX data, passwords, or tokens.

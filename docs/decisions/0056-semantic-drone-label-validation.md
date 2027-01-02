@@ -2,7 +2,7 @@
 
 Date: 15 November 2026
 
-Status: accepted from supplied live-menu evidence; post-fix real-menu
+Status: accepted based on live-menu evidence; post-fix real-menu
 revalidation pending
 
 ## Context
@@ -51,7 +51,7 @@ The deterministic WPF harness exercises the shared acceptance path for both
 states and retains the existing click-to-enlarge evidence. Its source card
 also includes a deliberate top-left badge; a bounded edge-margin tolerance
 lets the content crop move just beyond that badge without discarding detected
-model pixels, and the decoded preview must contain none of its color. The supplied
+model pixels, and the decoded preview must contain none of its color. The
 screenshot and installed `0.8.2` frame are pre-fix evidence only; a physical
 installation of `0.8.3` and a newly recorded Uncrashed menu selection are still
 required to establish post-fix real-game behavior.

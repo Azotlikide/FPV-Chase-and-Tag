@@ -6,8 +6,8 @@ Status: crop/retry policy retained; menu/cache/preview policy superseded by ADR 
 
 ## Context
 
-ADR 0051 allowed one retry 500 ms after a selected-drone cache miss. Supplied
-real-session observations showed two shortcomings: the settings card can become
+ADR 0051 allowed one retry 500 ms after a selected-drone cache miss. A live session
+revealed two limitations. The settings card can become
 capturable later than that single retry, and normalizing the complete card can
 leave a small drone occupying only a few pixels in the participant row.
 

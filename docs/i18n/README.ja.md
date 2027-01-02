@@ -41,7 +41,7 @@ Player A が Player B を追います。捕まえると、**今度は Player B �
 
 ## 始め方
 
-1. [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases) の **Assets** で、末尾が **win-x64.zip** の Windows x64 用ファイルを探します。
+1. **[Windows x64 版の ZIP をダウンロード](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases/download/v1.0.0/FPVChaseAndTag-1.0.0-win-x64.zip)** · [Windows コンポーネントの使用条件](../../packaging/app/WINDOWS-COMPONENTS.txt)
 2. ZIP を右クリックし、**すべて展開** を選びます。
 3. 展開した **FPV Chase & Tag** フォルダーを開き、`FPVChaseAndTag.exe` をダブルクリックします。初回起動時に Windows コンポーネントの使用条件をご確認ください。
 
@@ -113,7 +113,7 @@ Cloudflare が接続を仲介し、ゲームデータは参加者間で直接送
 
 ## 開発と貢献
 
-[ソースからビルド](../../CONTRIBUTING.md#build-from-source) · [AI を使う](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [ドキュメント](../README.md) · [検証結果](../validation.md#open-limitations-before-v1) · [Changelog](../../CHANGELOG.md)
+[ソースからビルド](../../CONTRIBUTING.md#build-from-source) · [AI を使う](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [ドキュメント](../README.md) · [検証結果](../validation.md#open-limitations) · [Changelog](../../CHANGELOG.md)
 
 ## ライセンス
 

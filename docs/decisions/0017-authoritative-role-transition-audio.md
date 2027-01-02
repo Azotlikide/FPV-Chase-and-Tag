@@ -7,7 +7,7 @@
 
 Each participant needs a distinct cue when a retag makes them the Evader or Hunter. Authoritative snapshots may be delivered more than once, and initial state already assigns a role without being a retag. Playing audio on every role refresh would therefore create duplicates or a false cue at startup.
 
-The supplied bank contains thirteen paired families, each with Evader and Hunter variants in WAV and MP3.
+The audio bank contains thirteen paired families, each with Evader and Hunter variants in WAV and MP3.
 
 ## Decision
 

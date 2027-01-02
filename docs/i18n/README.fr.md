@@ -41,7 +41,7 @@ Chaque pilote rattrapé rejoint la chasse. Player A attrape Player B et **tous l
 
 ## Démarrage rapide
 
-1. Dans [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases), ouvre **Assets** et cherche le ZIP Windows x64 dont le nom se termine par **win-x64.zip**.
+1. **[Télécharger le ZIP pour Windows x64](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases/download/v1.0.0/FPVChaseAndTag-1.0.0-win-x64.zip)** · [Conditions des composants Windows](../../packaging/app/WINDOWS-COMPONENTS.txt)
 2. Fais un clic droit sur le ZIP et choisis **Extraire tout**.
 3. Ouvre le dossier extrait **FPV Chase & Tag** et double-clique sur `FPVChaseAndTag.exe`. Au premier lancement, lis les conditions des composants Windows.
 
@@ -113,7 +113,7 @@ Cloudflare met les participants en relation. Les données de jeu circulent direc
 
 ## Compiler et contribuer
 
-[Compiler les sources](../../CONTRIBUTING.md#build-from-source) · [Compiler avec une IA](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [Documentation](../README.md) · [Validations](../validation.md#open-limitations-before-v1) · [Changelog](../../CHANGELOG.md)
+[Compiler les sources](../../CONTRIBUTING.md#build-from-source) · [Compiler avec une IA](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [Documentation](../README.md) · [Validations](../validation.md#open-limitations) · [Changelog](../../CHANGELOG.md)
 
 ## Licence
 

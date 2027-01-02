@@ -48,7 +48,7 @@ The host can enable **Easy Hunter** to widen the capture radius in a long chase 
 
 ## Get started
 
-1. Open [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases) and look under **Assets** for the **Windows x64 ZIP** marked `win-x64.zip`.
+1. **[Download the Windows x64 ZIP](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases/download/v1.0.0/FPVChaseAndTag-1.0.0-win-x64.zip)** · [Windows component terms](packaging/app/WINDOWS-COMPONENTS.txt)
 2. Right-click the ZIP and choose **Extract All**.
 3. Open the extracted **FPV Chase & Tag** folder and double-click `FPVChaseAndTag.exe`. Review the Windows component terms on first launch.
 
@@ -68,7 +68,7 @@ Only for a [verified ZIP](SUPPORT.md#first-launch) from a source you trust, righ
 | PC | Windows x64 and the Steam edition of Uncrashed. The app interface is in English. |
 | Rooms | If Visual C++ is missing, the app offers [Microsoft’s official download](SUPPORT.md#visual-c-for-rooms) when you create or join a room. |
 | Telemetry | Solo tests on [build 26145167](docs/decisions/0013-game-build-compatibility-gate.md). The app checks the game executable too. Close Uncrashed before setup. If you see **Game update detected**, stop and [check support](SUPPORT.md#troubleshooting). |
-| Multiplayer | The rules support 2–8 pilots. A real Uncrashed multiplayer-lobby match has not yet been recorded in the [validation evidence](docs/validation.md#open-limitations-before-v1). Keep the module out of multiplayer and public sessions. |
+| Multiplayer | The rules support 2–8 pilots. A real Uncrashed multiplayer-lobby match has not yet been recorded in the [validation evidence](docs/validation.md#open-limitations). Keep the module out of multiplayer and public sessions. |
 
 ## FAQ
 

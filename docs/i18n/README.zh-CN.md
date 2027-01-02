@@ -41,7 +41,7 @@ Player A 追赶 Player B。追上之后，**就轮到 Player B 追 Player A 了�
 
 ## 快速开始
 
-1. 打开 [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases)，在 **Assets** 中查找文件名以 **win-x64.zip** 结尾的 Windows x64 压缩包。
+1. **[下载 Windows x64 版 ZIP 压缩包](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases/download/v1.0.0/FPVChaseAndTag-1.0.0-win-x64.zip)** · [Windows 组件使用条款](../../packaging/app/WINDOWS-COMPONENTS.txt)
 2. 右键单击 ZIP 文件，选择 **全部解压缩**。
 3. 打开解压后的 **FPV Chase & Tag** 文件夹，双击 `FPVChaseAndTag.exe`。首次启动时，请阅读 Windows 组件的使用条款。
 
@@ -113,7 +113,7 @@ Cloudflare 协助双方建立连接，游戏数据由飞手直接交换。房主
 
 ## 开发与贡献
 
-[从源码构建](../../CONTRIBUTING.md#build-from-source) · [借助 AI 构建](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [文档](../README.md) · [验证结果](../validation.md#open-limitations-before-v1) · [Changelog](../../CHANGELOG.md)
+[从源码构建](../../CONTRIBUTING.md#build-from-source) · [借助 AI 构建](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [文档](../README.md) · [验证结果](../validation.md#open-limitations) · [Changelog](../../CHANGELOG.md)
 
 ## 许可证
 

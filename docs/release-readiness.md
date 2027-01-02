@@ -35,20 +35,17 @@ The check sends one GET to `/healthz` and one to `/readyz` with redirects disabl
 - Recheck the tag target, checksums and generated notes before publishing. An installer draft adds `FPVChaseAndTag-Setup.exe` for review. Public distribution of a signed installer requires independent verification of the exact signer and the installed result.
 - After publication, compare the hosted assets and digests to the verified local files. Record the tag commit, date, byte count, hash and actual observations in the [public summary](validation.md) with detailed evidence retained privately. Never infer an end-user update from a download or a helper test.
 
-## Preparing version 1.0.0
+## Public release checks
 
-Use 0.9.23 for pre-1.0 testing. In one reviewed change, pair `1.0.0` and `1.0.0.0` in the [version file](../build/Version.props), add a dated [changelog section](../CHANGELOG.md) with validation status, and add a matching candidate entry in [validation](validation.md). Rebuild the package even if only the version changed. Keep the unsigned ZIP notice and the component terms. Check the [room service](signaling-operations.md) and the final source commit before tagging.
-
-Verify the shared [Releases link](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases) from English and every [translated README](i18n/). Confirm that the latest release offers exactly one portable Windows x64 ZIP under Assets and that the download works anonymously. Retain the three steps, check the repository description, support guide, documentation index, Windows signing guide and update guides for stale wording, and preserve dated history.
-
-## Before a public V1
-
-These requirements remain separate from the automated package checks.
+I chose the portable Windows x64 ZIP for 1.0.0 and deferred the physical
+checks in step 4. I keep the results and remaining limits in the
+[validation record](validation.md#open-limitations). Check all eleven
+guides when changing the release or download links.
 
 1. **Preserve the separate publication history.** Keep the original beta repository private. Publish only reviewed changes in the public repository. Check branches, tags, earlier commits, release assets and Actions logs for private material and [excluded assets](legal/asset-provenance.md). Removing a file from the latest tree leaves earlier copies accessible.
 2. **Verify repository controls.** Check secret scanning, push protection, dependency alerts, enforceable `main` and environment protection, private vulnerability reporting and actual CodeQL analysis. Resolve findings. The [CodeQL workflow](../.github/workflows/codeql.yml) runs analysis for public repositories or when `CODEQL_PRIVATE_GHAS_ENABLED` is explicitly `true` with GitHub Advanced Security available. The variable alone cannot enable that service. A `SKIP - CodeQL unavailable without GHAS` result supplies no analysis evidence. See [ADR 0023](decisions/0023-explicit-codeql-availability-gate.md).
-3. **Check game compatibility and distribution scope.** Check the [scope for this Uncrashed companion](decisions/0008-real-two-player-integration-boundary.md#distribution-and-play). Keep distribution free and the project non-commercial. The intended use is private play among friends. Verify [third-party terms and source access](legal/component-provenance.md) for each package. The test procedure remains limited to solo telemetry on the audited build. Keep the module out of public and multiplayer sessions. Shared-lobby compatibility, larger groups and retained sessions need separate observations. See [open evidence gaps](validation.md#open-limitations-before-v1).
-4. **Verify the physical lifecycle.** On an authorized disposable Windows account, check extraction, first launch, telemetry installation, update, repair, recovery and removal. Record preservation of unrelated mods and files. Test the overlay, actual audio, results, reconnects, monitor changes and DPI transitions on real hardware. Separate these results from isolated fixture runs.
+3. **Check game compatibility and distribution scope.** Check the [scope for this Uncrashed companion](decisions/0008-real-two-player-integration-boundary.md#distribution-and-play). Keep distribution free and the project non-commercial. The intended use is private play among friends. Verify [third-party terms and source access](legal/component-provenance.md) for each package. The test procedure remains limited to solo telemetry on the audited build. Keep the module out of public and multiplayer sessions. Shared-lobby compatibility, larger groups and retained sessions need separate observations. See [open evidence gaps](validation.md#open-limitations).
+4. **Follow up on physical testing.** On an authorized disposable Windows account, check extraction, first launch, telemetry installation, update, repair, recovery and removal. Record preservation of unrelated mods and files. Test the overlay, actual audio, results, reconnects, monitor changes and DPI transitions on real hardware. Separate these results from isolated fixture runs.
 5. **Check public distribution.** Publish from this public repository. The workflow blocks private releases from `v1.0.0` onward. Verify anonymous access to the release metadata and downloads, then recheck the published version and ZIP.
 
 ## Historical context

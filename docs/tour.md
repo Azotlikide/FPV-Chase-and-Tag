@@ -33,4 +33,4 @@ The green **Ready** belongs to Player B. Select **Rematch** to mark yourself rea
 
 [Room and invitation guide](ui.md#create-or-join-a-companion-room) · [How scoring works](rules-engine.md) · [Project overview](../README.md)
 
-The telemetry module is limited to approved solo tests on the [supported build](telemetry-protocol.md). [Shared-lobby compatibility remains unverified](validation.md#open-limitations-before-v1).
+The telemetry module is limited to approved solo tests on the [supported build](telemetry-protocol.md). [Shared-lobby compatibility remains unverified](validation.md#open-limitations).

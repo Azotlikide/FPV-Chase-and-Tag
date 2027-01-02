@@ -41,7 +41,7 @@ Player A женеться за Player B. Щойно Player A наздоганя�
 
 ## Швидкий старт
 
-1. У розділі [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases) → **Assets** знайдіть архів Windows x64 із закінченням **win-x64.zip**.
+1. **[Завантажити ZIP для Windows x64](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases/download/v1.0.0/FPVChaseAndTag-1.0.0-win-x64.zip)** · [Умови використання компонентів Windows](../../packaging/app/WINDOWS-COMPONENTS.txt)
 2. Клацніть ZIP правою кнопкою миші й виберіть **Видобути все**.
 3. Відкрийте розпаковану папку **FPV Chase & Tag** і двічі клацніть `FPVChaseAndTag.exe`. Під час першого запуску ознайомтеся з умовами використання компонентів Windows.
 
@@ -113,7 +113,7 @@ Cloudflare допомагає встановити зв’язок. Учасни
 
 ## Розробка
 
-[Збірка з вихідного коду](../../CONTRIBUTING.md#build-from-source) · [Збірка зі ШІ](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [Документація](../README.md) · [Результати перевірок](../validation.md#open-limitations-before-v1) · [Changelog](../../CHANGELOG.md)
+[Збірка з вихідного коду](../../CONTRIBUTING.md#build-from-source) · [Збірка зі ШІ](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [Документація](../README.md) · [Результати перевірок](../validation.md#open-limitations) · [Changelog](../../CHANGELOG.md)
 
 ## Ліцензія
 
