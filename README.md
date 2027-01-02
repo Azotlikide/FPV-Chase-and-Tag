@@ -30,13 +30,19 @@
 
 ## How a chase works
 
+A blue wing means the pilot is escaping and scoring. A red target marks a hunter. A tag counts as soon as the drones are close enough, even if they don’t touch.
+
 ### Classic
 
-Alex is chasing you. You duck under a bridge and stay ahead for **20 seconds**. Alex gets close enough to tag you. The drones don’t have to touch.
+**A tag swaps the roles.** Alex catches Sam after `00:20`. Ten seconds later Sam catches Alex and starts scoring again. Another ten seconds of escape brings Sam to `00:30`. The pilot with the most escape time wins.
 
-**Now you chase Alex.** Your clock stops at `00:20` and Alex’s starts. Catch Alex and you’re the one escaping again. Another ten seconds in front takes your score to `00:30`. Whoever spends the most time escaping wins.
+![Sam escapes for 20 seconds, hunts for 10, then escapes for another 10. Sam scores 30 seconds and Alex scores 10.](docs/assets/classic-time.svg)
 
-**Infection** · Every pilot you catch joins the hunt. The pilot with the most survival time across all rounds wins.
+### Infection
+
+**Every pilot caught joins the hunt.** Alex catches Sam after 20 seconds. Together they catch Mia at 40 seconds. Mia survives longest this round. The highest total survival time across all rounds wins.
+
+![Alex hunts from the start. Sam joins Alex at 20 seconds. Mia survives for 40 seconds.](docs/assets/infection-time.svg)
 
 The host can enable **Easy Hunter** to widen the capture radius in a long chase or when the Hunter trails on score. [Explore the HUD and results](docs/tour.md) · [Arrange your HUD](docs/ui.md#edit-the-hud)
 
@@ -44,7 +50,7 @@ The host can enable **Easy Hunter** to widen the capture radius in a long chase 
 
 1. Open [Releases](https://github.com/Azotlikide/FPV-Chase-and-Tag/releases) and look under **Assets** for the **Windows x64 ZIP** marked `win-x64.zip`.
 2. Right-click the ZIP and choose **Extract All**.
-3. Open the extracted **FPV Chase & Tag** folder and double-click `FPVChaseAndTag.exe`.
+3. Open the extracted **FPV Chase & Tag** folder and double-click `FPVChaseAndTag.exe`. Review the Windows component terms on first launch.
 
 The portable app includes .NET. The ZIP is unsigned. [First launch help](SUPPORT.md#first-launch) · [Build from source](CONTRIBUTING.md#build-from-source)
 
