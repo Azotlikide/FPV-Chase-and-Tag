@@ -113,7 +113,7 @@ Cloudflare 协助双方建立连接，游戏数据由飞手直接交换。房主
 
 ## 开发与贡献
 
-[从源码构建](../../CONTRIBUTING.md#build-from-source) · [借助 AI 构建](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [文档](../README.md) · [验证结果](../validation.md#open-limitations-before-v1) · [Changelog](../../CHANGELOG.md)
+[从源码构建](../../CONTRIBUTING.md#build-from-source) · [借助 AI 构建](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [文档](../README.md) · [验证结果](../validation.md#open-limitations) · [Changelog](../../CHANGELOG.md)
 
 ## 许可证
 

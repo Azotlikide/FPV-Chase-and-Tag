@@ -113,7 +113,7 @@ Cloudflare が接続を仲介し、ゲームデータは参加者間で直接送
 
 ## 開発と貢献
 
-[ソースからビルド](../../CONTRIBUTING.md#build-from-source) · [AI を使う](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [ドキュメント](../README.md) · [検証結果](../validation.md#open-limitations-before-v1) · [Changelog](../../CHANGELOG.md)
+[ソースからビルド](../../CONTRIBUTING.md#build-from-source) · [AI を使う](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [ドキュメント](../README.md) · [検証結果](../validation.md#open-limitations) · [Changelog](../../CHANGELOG.md)
 
 ## ライセンス
 

@@ -113,7 +113,7 @@ Cloudflare помогает установить связь. Участники 
 
 ## Разработка
 
-[Сборка из исходников](../../CONTRIBUTING.md#build-from-source) · [Сборка с ИИ](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [Документация](../README.md) · [Результаты проверок](../validation.md#open-limitations-before-v1) · [Changelog](../../CHANGELOG.md)
+[Сборка из исходников](../../CONTRIBUTING.md#build-from-source) · [Сборка с ИИ](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [Документация](../README.md) · [Результаты проверок](../validation.md#open-limitations) · [Changelog](../../CHANGELOG.md)
 
 ## Лицензия
 

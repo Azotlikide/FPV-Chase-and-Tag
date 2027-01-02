@@ -6,7 +6,7 @@ Windows and Steam registry data, Steam-declared libraries and the Uncrashed
 installation directory. It did not modify or launch the game.
 
 For current behavior see [telemetry management](ui.md#manage-telemetry),
-the [telemetry protocol](telemetry-protocol.md) and [validation limits](validation.md#open-limitations-before-v1).
+the [telemetry protocol](telemetry-protocol.md) and [validation limits](validation.md#open-limitations).
 
 ## Conclusion
 

@@ -9,7 +9,7 @@ Supersedes: the LoadMap-hook portions of ADR 0058
 ## Context
 
 After telemetry component 0.8.5 was installed, Uncrashed crashed immediately
-three times before reaching its first screen. The supplied native stack reports
+three times before reaching its first screen. The native stack reports
 MSVC exception `0xe06d7363` through `VCRUNTIME140.dll` and four UE4SS frames.
 The local UE4SS log ends after the module loads and opens IPC, without a Lua
 error.

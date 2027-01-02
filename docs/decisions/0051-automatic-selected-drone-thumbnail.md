@@ -21,7 +21,7 @@ though the application already knew exactly when the selected identity changed.
   capture the already-visible approved Uncrashed window without activating it,
   sending input or changing game state.
 - ADR 0052 replaces the single 500 ms retry and full-card normalization after
-  supplied real-session evidence showed that initial discovery can take longer
+  observations from a live session showed that initial discovery can take longer
   and that small models remain unreadable inside the complete card. The key,
   cancellation and stale-result rules below remain unchanged.
 - The full frame remains short-lived and is cleared by the extractor. ADR 0053

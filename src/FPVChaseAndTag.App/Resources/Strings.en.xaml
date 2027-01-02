@@ -451,9 +451,9 @@
     <sys:String x:Key="ApplicationUpdateOffline">The update service is unavailable. Your current version was not changed.</sys:String>
     <sys:String x:Key="ApplicationUpdateRateLimited">GitHub temporarily limited update checks. Please try again later.</sys:String>
     <sys:String x:Key="ApplicationUpdateInvalidRelease">The latest release did not pass the update safety checks.</sys:String>
-    <sys:String x:Key="ApplicationUpdateAuthenticationRequired">This release is private. The repository owner can connect their GitHub account to update here.</sys:String>
-    <sys:String x:Key="ApplicationUpdateGitHubAccess">Owner access for private releases</sys:String>
-    <sys:String x:Key="ApplicationUpdateGitHubAccessHelp">The GitHub App is private, so only the repository owner can authorize it. Other collaborators must download private releases from GitHub manually. The owner's connection is stored securely for their Windows account. Public releases work without signing in.</sys:String>
+    <sys:String x:Key="ApplicationUpdateAuthenticationRequired">This private release requires GitHub access. Public updates work without signing in.</sys:String>
+    <sys:String x:Key="ApplicationUpdateGitHubAccess">Private release access</sys:String>
+    <sys:String x:Key="ApplicationUpdateGitHubAccessHelp">Only my GitHub account can authorize this private app. If you have access to a private release, download it from GitHub. Windows protects the saved connection in the signed-in profile.</sys:String>
     <sys:String x:Key="ApplicationUpdateConnectGitHub">Connect GitHub</sys:String>
     <sys:String x:Key="ApplicationUpdateDisconnectGitHub">Disconnect</sys:String>
     <sys:String x:Key="ApplicationUpdateDeviceInstructions">Enter this code at https://github.com/login/device in your browser, then authorize the app. This window will continue automatically.</sys:String>

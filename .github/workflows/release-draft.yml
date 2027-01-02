@@ -162,7 +162,7 @@ jobs:
             exit 1
           fi
           if [ "$REPOSITORY_PRIVATE" = "true" ] && ! printf '%s' "$PUBLIC_GITHUB_APP_CLIENT_ID" | grep -Eq '^[A-Za-z0-9.-]{5,128}$'; then
-            echo "Private releases require the reviewed GitHub App client ID for owner sign-in."
+            echo "Private releases require the reviewed GitHub App client ID for private update access."
             exit 1
           fi
           if ! printf '%s' "$PINNED_VCPKG_COMMIT" | grep -Eq '^[A-Fa-f0-9]{40}$'; then

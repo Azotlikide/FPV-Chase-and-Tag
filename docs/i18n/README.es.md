@@ -113,7 +113,7 @@ Cloudflare facilita el contacto. Los pilotos intercambian los datos del juego di
 
 ## Desarrollo y contribuciones
 
-[Compilar el código](../../CONTRIBUTING.md#build-from-source) · [Compilar con IA](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [Documentación](../README.md) · [Validación](../validation.md#open-limitations-before-v1) · [Changelog](../../CHANGELOG.md)
+[Compilar el código](../../CONTRIBUTING.md#build-from-source) · [Compilar con IA](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [Documentación](../README.md) · [Validación](../validation.md#open-limitations) · [Changelog](../../CHANGELOG.md)
 
 ## Licencia
 

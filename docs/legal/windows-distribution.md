@@ -1,6 +1,6 @@
 # Windows distribution review
 
-**Current decision** · Publish the source. Hold the Windows binary until the distributor has resolved the items below. Keep the app self-contained and ship one portable ZIP. The player does not need to run a shell command to open it.
+I approved distribution of FPV Chase & Tag 1.0.0 for Uncrashed as one free Windows x64 ZIP on 2 January 2027. It includes .NET and the portable updater. Extract the ZIP and open `FPVChaseAndTag.exe`. If Visual C++ is missing, the app offers the [Microsoft download](../decisions/0073-system-visual-cpp-runtime.md) when you create or join a room.
 
 ## What ships
 
@@ -12,15 +12,14 @@ The [Windows binary license map](https://github.com/dotnet/core/blob/main/licens
 | D3DCompiler_47_cor3.dll | Review [Windows SDK section 2(a)](https://learn.microsoft.com/en-us/legal/windows-sdk/license). Preserve the unmodified redistributable and the notice identifying it. |
 | Project code and remaining components | Preserve [GPL v3 rights](../../LICENSE) in the original project, the [third-party notices](../../THIRD_PARTY_NOTICES.md) and the individual licenses. Keep the source tag, build scripts, patches and dependency revisions available to recipients. |
 
-## What the distributor needs to record
+## How I distribute this build
 
-For 0.9.22 I authorized a [limited GPLv3 section 7 permission](../../COPYRIGHT.md#additional-permission-for-the-windows-build) for the original code. The self-contained app displays [component terms](../../packaging/app/WINDOWS-COMPONENTS.txt) before opening the main window. The same text is available beside the notices in the ZIP. A changed text triggers a fresh decision. The [first-launch dialog](../ui-elements/windows-components/technical.md) records only a local choice. Neither the permission nor the dialog resolves the distributor’s indemnity obligations or establishes legal sufficiency.
+I accept the distribution conditions that apply to the Microsoft components, including the defense and indemnity obligations in .NET Library section 3(a) and Windows SDK section 2(a). My [additional GPLv3 permission](../../COPYRIGHT.md#additional-permission-for-the-windows-build) covers the original project code in this combination. I publish the corresponding sources, build scripts and dependency information with the release tag. The third-party licenses remain separate.
 
-Keep the decision with the private release evidence. Do not enter personal or legal correspondence in a public issue.
+- **Downloading the ZIP** — Read the [component terms](../../packaging/app/WINDOWS-COMPONENTS.txt) and [notices](../../THIRD_PARTY_NOTICES.md). The release page and the start file in the ZIP explain which terms apply. The same executable is in the direct download.
+- **First launch and updates** — You must agree to the terms for the Microsoft components before using the app. Declining closes it. The [dialog](../ui-elements/windows-components/technical.md) saves your choice locally and asks again if the text changes. The same terms cover the updater. A download or checksum alone does not record agreement.
+- **Redistribution** — Anyone redistributing the bundle must comply with the applicable Microsoft terms, preserve notices and require the same protections from recipients. Those conditions apply only to the covered components. The [GPL rights](../../LICENSE) in the project remain unchanged.
 
-1. Identify the candidate commit, SDK, runtime, reviewed Microsoft license editions and final package inventory. Check the rights for each binary and preserve notices and restrictions on modifying or relicensing Microsoft components.
-2. Document how downstream distributors and external users agree to protective terms for the affected components. Cover the release page, direct asset links, redistribution and in-app updates. The [release note generator](../../tools/create-release-notes.ps1) and [start file](../../packaging/app/START-HERE.txt) provide notice. A link, a ZIP download or a successful hash check alone cannot establish assent.
-3. Record the distributor’s decision on the applicable indemnity obligations, the basis for combining the components with GPL code, and corresponding source access. Obtain a qualified review or separate permission if the applicable terms remain unclear. Limit any component-specific terms to those components.
-4. Confirm that the final package passes the [license checks](../../tools/assert-release-licenses.ps1), that the matching source is accessible and that the distribution method is approved before enabling the existing `PUBLIC_RELEASE_ASSETS_APPROVED` flag. Leave it off if any item remains open. Revisit the decision when a component, license or delivery path changes.
+## What I verify for each release
 
-The first source review verified notice coverage for the current candidate. It did not establish downstream assent, settle the applicability of any license exception, or accept an agreement on the distributor’s behalf.
+I check the exact source commit, SDK, runtime, dependency revisions and [package inventory](release-inventory.json). The [license checks](../../tools/assert-release-licenses.ps1) compare the actual archive with the reviewed files and notices. They cannot establish legal sufficiency or verify individual consent. I keep private release evidence out of public issues and revisit the decision if the components, terms or delivery method change.

@@ -48,11 +48,11 @@ wire traffic unless the protocol and serialization change.
 
 This report uses read-only inspection of the current source tree, the existing
 v0.7.17 portable ZIP, the normal Release build output, and the two private
-detailed-diagnostic exports supplied for this investigation. It did not launch
+detailed-diagnostic exports from this investigation. It did not launch
 Uncrashed, install or update UE4SS, start a service, create a network session,
 or run a real multiplayer match.
 
-No representative process trace was supplied for `FPVChaseAndTag.exe`.
+I had no representative process trace for `FPVChaseAndTag.exe`.
 Consequently, this report does **not** claim a measured steady-state RAM, CPU,
 GPU, disk-I/O, or network-bandwidth value. Package size and diagnostic export
 size are measured; live resource behavior is not. Serialized JSON size must
@@ -80,9 +80,9 @@ larger because they include the runtime. WPF is currently not trim-compatible,
 so enabling trimming is not a safe package-size shortcut. Native AOT requires
 trimming and therefore is not a drop-in option for this WPF application.
 
-### Diagnostic footprint observed in the supplied exports
+### Diagnostic footprint observed in the exports
 
-Both supplied traces retained the configured maximum of 131,072 entries.
+Both traces retained the configured maximum of 131,072 entries.
 
 | Side | Compressed export | Decompressed JSON | Dropped entries |
 |---|---:|---:|---:|
@@ -175,7 +175,7 @@ startup and package comparisons.
 ### Network data
 
 The current diagnostics record message counts but not a trustworthy total byte
-count for the supplied session. GNS already exposes per-connection inbound and
+count for the recorded session. GNS already exposes per-connection inbound and
 outbound bytes per second. Capture those counters for the same benchmark
 scenarios before deciding the application consumes excessive network data.
 
@@ -524,7 +524,7 @@ The following classes of commands produced the local measurements above:
   `System.IO.Compression.ZipFile` and sum entry lengths without extraction;
 - search production source for explicit two-player contracts and bounded queue
   capacities;
-- read only the metadata and aggregate counts of the supplied gzip diagnostics.
+- read only the metadata and aggregate counts of the archived gzip diagnostics.
 
 No product file, game file, installation, service, port, firewall rule, or
 network room was changed for this report.

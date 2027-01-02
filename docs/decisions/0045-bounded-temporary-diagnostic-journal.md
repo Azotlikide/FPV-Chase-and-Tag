@@ -7,7 +7,7 @@ Status: accepted for deterministic implementation; physical performance remains 
 ## Context
 
 Detailed private-match diagnostics used one in-memory ring with a maximum of
-131,072 entries. Two user-supplied exports from 6 November 2026 both reached
+131,072 entries. Two diagnostic exports from 6 November 2026 both reached
 that exact limit. The host export reported 242,491 dropped entries and the
 client export reported 62,168. Their uncompressed JSON documents occupied
 about 42.7 MB and 45.6 MB even after the older entries had already been lost.

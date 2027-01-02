@@ -8,6 +8,8 @@ This register covers the source tree and the portable Windows package. The [rele
 
 On 27 October 2026 I confirmed distribution of the then-current project media. On 29 October I authorized original code, documentation and assets under `GPL-3.0-only` and reconfirmed that the audio bank and both result cues required no additional credits. These are dated project records. They do not cover later additions automatically or override third-party terms.
 
+I approved the listed media for the 1.0.0 package on 2 January 2027, subject to the uses and exclusions below. I recorded the [Windows component decision](windows-distribution.md) separately. Review changes to this inventory before distributing a new build.
+
 ## Register
 
 | Asset family | Repository path | Evidence | Status | Action |

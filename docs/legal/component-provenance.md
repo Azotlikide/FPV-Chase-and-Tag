@@ -1,6 +1,6 @@
 # Windows package provenance review
 
-## Candidate 0.9.23
+## Windows package for 1.0.0
 
 The [Visual C++ room prerequisite](../decisions/0073-system-visual-cpp-runtime.md) is external. The native network libraries import MSVCP140.dll, VCRUNTIME140.dll and VCRUNTIME140_1.dll across the package. The app checks the system directory and offers Microsoft's x64 download only when a file is missing. Neither the installer nor those three DLLs are bundled.
 
@@ -34,13 +34,13 @@ The Windows x64 runtime package and the matching Microsoft source revision provi
 
 ## Microsoft distribution terms
 
-**Windows release decision** · Keep the single portable ZIP design. Windows binaries remain on hold pending the [distributor review and acceptance record](windows-distribution.md). Source publication, asset clearance and a successful package build do not record acceptance.
+I approved the [portable Windows package for 1.0.0](windows-distribution.md). The same component terms cover the app and its updater.
 
 The [Windows licensing overview](https://github.com/dotnet/core/blob/main/license-information-windows.md) distinguishes binary terms from the MIT source and package metadata. It assigns the runtime embedded in both single-file executables, PresentationNative, vcruntime140 and wpfgfx to the [.NET Library License](https://dotnet.microsoft.com/en-us/dotnet_library_license.htm). The .NET SDKs 10.0.402 and 10.0.405 for Windows supplied a separate `LICENSE.txt`, preserved in full, including the original bilingual terms, as `DOTNET-WINDOWS-LIBRARY-LICENSE.txt`. The online and installed editions differ in wording. Review the edition governing the actual build.
 
 The packaged `D3DCompiler_47_cor3.dll` matched the x64 `Redist/D3D/d3dcompiler_47.dll` shipped by Windows SDK 10.0.26100.0, file version 10.0.26100.7705, SHA-256 `A05F99734F7C4822FEFC12B367AF21FD0976ED6608752FB1E1E80B6ECE7ECBBB`. See the [Windows SDK license](https://learn.microsoft.com/en-us/legal/windows-sdk/license) and [WPF redistributable design](https://github.com/dotnet/wpf/blob/main/Documentation/redistributables.md).
 
-**Distributor decision before release.** Review .NET Library section 3(a) and Windows SDK section 2(a), including terms for downstream distributors and end users, indemnification, retention of notices and limitations on relicensing Microsoft code. Neither copying license files nor displaying the project GPL text demonstrates agreement. No evidence in this review establishes downstream acceptance, the applicability of a GPL system library exception to this packaging, or a separate permission from the rights holders. Determine how the applicable agreements will be satisfied while preserving the GPL rights in the project, or revisit deployment if that cannot be established. Automated checks establish file identity and notice coverage only.
+I distribute the Microsoft binaries unmodified as part of the Windows app. I keep the notices intact and require agreement to the [component terms](../../packaging/app/WINDOWS-COMPONENTS.txt). See [how I distribute this build](windows-distribution.md#how-i-distribute-this-build) for direct downloads, updates, redistribution and the separate GPL permission. The archive checks cover file identity and notice coverage.
 
 ## Asset comparisons and decisions
 

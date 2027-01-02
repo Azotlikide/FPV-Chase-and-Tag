@@ -13,7 +13,7 @@ Victory uses a native WPF layer rendered behind the result content. A determinis
 
 The layer is non-interactive (`IsHitTestVisible = false`) and subscribes to rendering only while an animated victory is active. It unsubscribes when inactive or unloaded. Reduced-motion mode replaces the sequence with a light static composition. Automated previews inject a fixed instant to produce repeatable evidence.
 
-The Evader and Hunter marks reproduce the two supplied SVG files. The trophy and laurels use the supplied **RGBA PNG** directly; it must not be described as an SVG. All of these elements are local application resources.
+The Evader and Hunter marks reproduce the two original SVG files. The trophy and laurels use the original **RGBA PNG** directly. All of these elements are local application resources.
 
 ## Consequences
 

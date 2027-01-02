@@ -113,7 +113,7 @@ Cloudflare met les participants en relation. Les données de jeu circulent direc
 
 ## Compiler et contribuer
 
-[Compiler les sources](../../CONTRIBUTING.md#build-from-source) · [Compiler avec une IA](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [Documentation](../README.md) · [Validations](../validation.md#open-limitations-before-v1) · [Changelog](../../CHANGELOG.md)
+[Compiler les sources](../../CONTRIBUTING.md#build-from-source) · [Compiler avec une IA](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [Documentation](../README.md) · [Validations](../validation.md#open-limitations) · [Changelog](../../CHANGELOG.md)
 
 ## Licence
 

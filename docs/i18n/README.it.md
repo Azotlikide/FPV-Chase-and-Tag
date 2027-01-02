@@ -113,7 +113,7 @@ Cloudflare facilita il contatto. I piloti si scambiano direttamente i dati. L’
 
 ## Sviluppo e contributi
 
-[Compilare dai sorgenti](../../CONTRIBUTING.md#build-from-source) · [Compilare con l’IA](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [Documentazione](../README.md) · [Verifiche](../validation.md#open-limitations-before-v1) · [Changelog](../../CHANGELOG.md)
+[Compilare dai sorgenti](../../CONTRIBUTING.md#build-from-source) · [Compilare con l’IA](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [Documentazione](../README.md) · [Verifiche](../validation.md#open-limitations) · [Changelog](../../CHANGELOG.md)
 
 ## Licenza
 

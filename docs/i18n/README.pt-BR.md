@@ -113,7 +113,7 @@ A Cloudflare ajuda os participantes a se encontrar. Os dados do jogo circulam di
 
 ## Desenvolvimento
 
-[Compilar o código-fonte](../../CONTRIBUTING.md#build-from-source) · [Compilar com IA](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [Documentação](../README.md) · [Validação](../validation.md#open-limitations-before-v1) · [Changelog](../../CHANGELOG.md)
+[Compilar o código-fonte](../../CONTRIBUTING.md#build-from-source) · [Compilar com IA](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [Documentação](../README.md) · [Validação](../validation.md#open-limitations) · [Changelog](../../CHANGELOG.md)
 
 ## Licença
 

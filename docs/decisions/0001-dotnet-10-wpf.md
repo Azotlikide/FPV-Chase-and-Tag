@@ -26,4 +26,4 @@ The local SDK now enables reproducible builds without a system-wide installation
 
 - .NET 8: LTS, but too close to end of support at project start.
 - .NET 9: STS in maintenance with imminent end of support.
-- WinUI, Avalonia, or Electron: no concrete benefit justifies departing from the requested WPF choice and Windows-only target.
+- WinUI, Avalonia, or Electron: no concrete benefit justifies departing from my choice of WPF for Windows.

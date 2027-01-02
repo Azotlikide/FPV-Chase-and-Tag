@@ -2,7 +2,7 @@
 
 Date: 15 November 2026
 
-Status: accepted from supplied real two-PC evidence; post-fix real-session
+Status: accepted based on real two-PC evidence; post-fix real-session
 revalidation pending
 
 ## Context

@@ -113,7 +113,7 @@ Cloudflare vermittelt den Kontakt. Die Piloten tauschen Spieldaten direkt aus. D
 
 ## Entwicklung
 
-[Selbst kompilieren](../../CONTRIBUTING.md#build-from-source) · [Mit KI bauen](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [Dokumentation](../README.md) · [Prüfergebnisse](../validation.md#open-limitations-before-v1) · [Changelog](../../CHANGELOG.md)
+[Selbst kompilieren](../../CONTRIBUTING.md#build-from-source) · [Mit KI bauen](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [Dokumentation](../README.md) · [Prüfergebnisse](../validation.md#open-limitations) · [Changelog](../../CHANGELOG.md)
 
 ## Lizenz
 

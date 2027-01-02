@@ -113,7 +113,7 @@ Cloudflare는 연결을 주선합니다. 게임 데이터는 참가자끼리 직
 
 ## 개발과 기여
 
-[소스 빌드](../../CONTRIBUTING.md#build-from-source) · [AI로 빌드](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [문서](../README.md) · [검증 결과](../validation.md#open-limitations-before-v1) · [Changelog](../../CHANGELOG.md)
+[소스 빌드](../../CONTRIBUTING.md#build-from-source) · [AI로 빌드](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [문서](../README.md) · [검증 결과](../validation.md#open-limitations) · [Changelog](../../CHANGELOG.md)
 
 ## 라이선스
 

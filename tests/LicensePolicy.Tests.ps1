@@ -118,6 +118,24 @@ foreach ($page in $guides) {
         throw "Recheck the chase, launch help and six FAQ entries in $page."
     }
 }
+
+# Attribute project decisions to the person writing the guides. Keep technical
+# references to window ownership, file permissions and third-party authors.
+$copyPaths = @(& git -C $root ls-files -- '*.md' 'packaging/*.txt' 'src/*/Resources/Strings.en.xaml' 'tools/create-release-notes.ps1' '.github/workflows/*.yml' ':!third_party/**')
+if ($LASTEXITCODE -ne 0 -or $copyPaths.Count -lt $guides.Count) { throw 'Unable to enumerate project copy.' }
+$indirectVoice = @(
+    '\b(?:the\s+)?(?:project|repository|repo)\s+(?:owner|maintainer|author|creator)\b',
+    '\b(?:the\s+)?(?:owner|maintainer|distributor|user)\s+(?:reports?|reported|claims?|states?|confirms?|confirmed|authorized|approved|provided|supplied|requests?|requested|says|decided|reconfirmed)\b',
+    '\b(?:owner|user)[- ](?:supplied|provided|reported)\s+(?:evidence|exports?|screenshots?|traces?|permission)\b',
+    'le responsable indique|laut Projektleitung|el responsable indica|il responsabile del progetto|プロジェクト所有者|プロジェクトの管理者|운영자는|segundo o responsável|по словам владельца|за словами власника|项目负责人'
+)
+foreach ($relative in $copyPaths) {
+    $text = Get-Content -LiteralPath (Join-Path $root $relative) -Raw
+    if ($text -match ($indirectVoice -join '|')) {
+        throw "Check project attribution in $relative near '$($Matches[0])'."
+    }
+}
+
 foreach ($relative in @(
     'README.md', 'docs/README.md', 'docs/feasibility.md', 'docs/release-readiness.md',
     'docs/security/threat-model.md', 'docs/telemetry-protocol.md', 'docs/ui.md',
@@ -127,9 +145,6 @@ foreach ($relative in @(
     $document = Get-Content -LiteralPath (Join-Path $root $relative) -Raw
     if (-not $document.Contains($scope, [StringComparison]::Ordinal)) {
         throw "Missing reference to the distribution and play scope in $relative."
-    }
-    if ($document -match '(?i)\b(?:the )?(?:project )?owner (?:reports|reported|claims|states|confirms)\b') {
-        throw "Describe the distribution scope directly in $relative."
     }
 }
 $decision = Get-Content -LiteralPath (Join-Path $root 'docs/decisions/0008-real-two-player-integration-boundary.md') -Raw

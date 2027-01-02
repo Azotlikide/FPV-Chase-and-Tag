@@ -2,9 +2,9 @@
 
 Use this record to check the evidence for a particular version. Each entry
 describes the build, environment and scope observed at that time. Detailed
-maintainer logs and participant diagnostics stay private.
+release logs and participant diagnostics stay private.
 
-[Open limitations](#open-limitations-before-v1) · [Release checklist](release-readiness.md) · [Changelog](../CHANGELOG.md) · [Documentation](README.md)
+[Open limitations](#open-limitations) · [Release checklist](release-readiness.md) · [Changelog](../CHANGELOG.md) · [Documentation](README.md)
 
 ## How to read the results
 
@@ -20,6 +20,14 @@ Historical references to older protocols, release titles, installation steps
 and repository settings describe the original experiment. For current
 instructions use the [player guide](ui.md), [update guide](application-updates.md)
 and [release rule](release-readiness.md#release-rule).
+
+## `1.0.0` candidate — 2 January 2027
+
+Package checksum pending the verified release workflow.
+
+I chose to release the portable ZIP with the [Windows component terms](legal/windows-distribution.md).
+I deferred the [physical and two-PC checks](#open-limitations).
+Telemetry remains limited to approved solo tests on the audited build.
 
 ## Infection loop
 
@@ -40,7 +48,7 @@ and example names only.
 
 Package checksum pending the verified release workflow.
 
-Local dependency inspection of the preceding Windows x64 ZIP identified three external Visual C++ imports. See the [runtime decision](decisions/0073-system-visual-cpp-runtime.md). A presence check does not establish compatibility with every Windows installation. The [open limitations](#open-limitations-before-v1) still apply.
+Local dependency inspection of the preceding Windows x64 ZIP identified three external Visual C++ imports. See the [runtime decision](decisions/0073-system-visual-cpp-runtime.md). A presence check does not establish compatibility with every Windows installation. The [open limitations](#open-limitations) still apply.
 
 The Release build passed 121 desktop tests. Isolated dialog checks covered cancellation, the requested download, a browser failure, a missing runtime after retry and resuming when the prerequisite becomes available. The tests used an injected browser action and did not run a real installer.
 
@@ -48,7 +56,7 @@ The Release build passed 121 desktop tests. Isolated dialog checks covered cance
 
 Package checksum pending the verified release workflow.
 
-The Release build passed 120 desktop tests including local agreement storage, rejection, stale receipts and storage failures. The isolated WPF harness exercised agreement, refusal and closing the Windows component dialog. It rendered the dialog at 100% and 150%. Both HUD lists now share one text baseline across columns. These checks use test inputs. The [game and hardware limitations](#open-limitations-before-v1) still apply.
+The Release build passed 120 desktop tests including local agreement storage, rejection, stale receipts and storage failures. The isolated WPF harness exercised agreement, refusal and closing the Windows component dialog. It rendered the dialog at 100% and 150%. Both HUD lists now share one text baseline across columns. These checks use test inputs. The [game and hardware limitations](#open-limitations) still apply.
 
 ## `0.9.21` candidate — 30 December 2026
 
@@ -152,7 +160,7 @@ This check used a separate application folder on the same PC. It did not exercis
 
 The 29 December dependency checks used the same dependency inputs as the release. The direct and transitive NuGet check passed for 26 projects. npm reported zero known vulnerabilities for both the signaling and Lua tooling lockfiles. The private CodeQL run skipped analysis. Package advisory results alone cannot establish application security.
 
-## Open limitations before V1
+## Open limitations
 
 **Game integration remains limited to approved private solo telemetry tests on
 an audited build.** Keep the module out of public and multiplayer sessions.
@@ -182,10 +190,10 @@ Shared-lobby compatibility remains unverified.
   for portable distribution.
 - **Repository controls.** Recheck protection, scanning, private reporting,
   actual CodeQL results and artifact provenance against the
-  [release checklist](release-readiness.md#before-a-public-v1). A skipped
+  [release checklist](release-readiness.md#public-release-checks). A skipped
   analysis or an unenforced rule leaves that check open.
 
 For each new observation, record the version, date, command or report,
-environment, exact scope, outcome and limitations. Keep private material in
-the local maintainer log. Use the [asset register](legal/asset-provenance.md)
+environment, exact scope, outcome and limitations. I keep the detailed evidence in
+my private test log. Use the [asset register](legal/asset-provenance.md)
 and [third-party notices](../THIRD_PARTY_NOTICES.md) for licensing evidence.

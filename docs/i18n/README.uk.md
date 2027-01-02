@@ -113,7 +113,7 @@ Cloudflare допомагає встановити зв’язок. Учасни
 
 ## Розробка
 
-[Збірка з вихідного коду](../../CONTRIBUTING.md#build-from-source) · [Збірка зі ШІ](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [Документація](../README.md) · [Результати перевірок](../validation.md#open-limitations-before-v1) · [Changelog](../../CHANGELOG.md)
+[Збірка з вихідного коду](../../CONTRIBUTING.md#build-from-source) · [Збірка зі ШІ](../ai/README.md) · [AGENTS.md](../../AGENTS.md) · [Документація](../README.md) · [Результати перевірок](../validation.md#open-limitations) · [Changelog](../../CHANGELOG.md)
 
 ## Ліцензія
 
