@@ -6,11 +6,11 @@ The Windows companion keeps score while Uncrashed handles flight. Use [Edit HUD]
 
 ## Read the HUD
 
-In this Classic round, **Local pilot** leads by 32 seconds. The blue wing marks the Evader. The red target marks the Hunter.
+In this Classic round, **Player A** leads by 32 seconds. The blue wing marks the Evader. The red target marks the Hunter.
 
 | Leaderboard · top left | Roles · top right |
 | --- | --- |
-| ![Local pilot leads with 01:24. Rival pilot has 00:52 and trails by 00:32.](assets/screenshots/hud-leaderboard.png) | ![Local pilot is the Evader. Rival pilot is the Hunter.](assets/screenshots/hud-players.png) |
+| ![Player A leads with 01:24. Player B has 00:52 and trails by 00:32.](assets/screenshots/hud-leaderboard.png) | ![Player A is the Evader. Player B is the Hunter.](assets/screenshots/hud-players.png) |
 
 Your row has an outline in your role color. Both lists use the same order, so you can glance across to see who is chasing.
 
@@ -27,9 +27,9 @@ The host chooses a mode in **Settings → Game rules**.
 
 ## See the result
 
-![Victory panel. Local pilot wins with 01:24. Rival pilot is ready for a rematch.](assets/screenshots/result-victory.png)
+![Victory panel. Player A wins with 01:24. Player B is ready for a rematch.](assets/screenshots/result-victory.png)
 
-The green **Ready** belongs to the other pilot. Select **Rematch** to mark yourself ready too, or **Back to lobby** to close the result on your PC.
+The green **Ready** belongs to Player B. Select **Rematch** to mark yourself ready too, or **Back to lobby** to close the result on your PC.
 
 [Room and invitation guide](ui.md#create-or-join-a-companion-room) · [How scoring works](rules-engine.md) · [Project overview](../README.md)
 

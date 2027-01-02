@@ -138,7 +138,7 @@ internal static partial class UiPreviewRenderer
             trace.WriteLine("PASS Settings navigation and scale menu");
             settings.Close();
 
-            using var setup = new TelemetryWindow(requiredSetup: true, displayNameOverride: "SkyRider", previewMode: true);
+            using var setup = new TelemetryWindow(requiredSetup: true, displayNameOverride: ParticipantViewModel.SlotName(0), previewMode: true);
             setup.Show();
             await IdleAsync();
             var setupContent = (FrameworkElement)setup.Content;

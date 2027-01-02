@@ -24,15 +24,15 @@ Il drone rosso insegue quello blu. Per prendere un altro pilota basta avvicinars
 
 ### Classic
 
-Alex insegue Sam. Appena lo prende, **è Sam a inseguire Alex.** Vince chi passa più tempo in fuga.
+Player A insegue Player B. Appena lo prende, **è Player B a inseguire Player A.** Vince chi passa più tempo in fuga.
 
-![Alex raggiunge Sam. I ruoli si invertono e la corsa riparte nella direzione opposta.](../assets/classic-chase.svg)
+![Player A supera Player B. I droni si scambiano i colori e Player B parte all’inseguimento.](../assets/classic-chase.gif)
 
 ### Infection
 
-Chi viene preso si unisce alla caccia. Alex prende Sam e **insieme inseguono Mia.** Vince chi accumula più tempo di sopravvivenza sommando tutti i round.
+Chi viene preso si unisce alla caccia. Player A prende Player B e **insieme inseguono Player C.** Vince chi accumula più tempo di sopravvivenza sommando tutti i round.
 
-![Alex prende Sam mentre Mia scappa. Poi Alex e Sam inseguono Mia insieme.](../assets/infection-chase.svg)
+![Player A prende Player B. I due droni rossi inseguono Player C.](../assets/infection-chase.svg)
 
 **Easy Hunter** · L’host può ampliare il raggio di cattura se l’inseguimento si prolunga o il cacciatore è indietro nel punteggio.
 

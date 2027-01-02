@@ -17,6 +17,8 @@ public sealed class ParticipantViewModel(
     double captureRadiusMeters = 1.5d,
     bool isPlaceholder = false) : ObservableObject
 {
+    internal static string SlotName(int zeroBasedIndex) => $"Player {(char)('A' + zeroBasedIndex)}";
+
     private string _displayName = displayName;
     private bool _isReady = isReady;
     private PlayerRole? _role;

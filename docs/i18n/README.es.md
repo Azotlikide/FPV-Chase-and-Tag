@@ -24,15 +24,15 @@ El rojo persigue al azul. Para atrapar a otro piloto, basta con acercarte a su d
 
 ### Classic
 
-Alex persigue a Sam. En cuanto lo atrapa, **Sam pasa a perseguir a Alex.** Gana quien acumule más tiempo huyendo.
+Player A persigue a Player B. En cuanto lo atrapa, **Player B pasa a perseguir a Player A.** Gana quien acumule más tiempo huyendo.
 
-![Alex alcanza a Sam. Se intercambian los papeles y la persecución cambia de sentido.](../assets/classic-chase.svg)
+![Player A adelanta a Player B. Los drones intercambian colores y Player B inicia la persecución.](../assets/classic-chase.gif)
 
 ### Infection
 
-Cada piloto atrapado se une a la caza. Alex atrapa a Sam y **los dos persiguen a Mia.** Gana quien acumule más tiempo de supervivencia entre todas las rondas.
+Cada piloto atrapado se une a la caza. Player A atrapa a Player B y **los dos persiguen a Player C.** Gana quien acumule más tiempo de supervivencia entre todas las rondas.
 
-![Alex atrapa a Sam mientras Mia escapa. Después, Alex y Sam persiguen juntos a Mia.](../assets/infection-chase.svg)
+![Player A atrapa a Player B. Los dos drones rojos persiguen a Player C.](../assets/infection-chase.svg)
 
 **Easy Hunter** · El anfitrión puede ampliar el radio de captura si la persecución se alarga o el cazador va por detrás en el marcador.
 

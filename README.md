@@ -34,15 +34,15 @@ Red chases blue. Fly close enough to another drone to tag it. The drones don’t
 
 ### Classic
 
-Alex chases Sam. As soon as Alex tags Sam, **Sam chases Alex.** Whoever spends the most time on the run wins.
+Player A chases Player B. One tag and **Player B is chasing Player A.** The player who spends the most time on the run wins.
 
-![Alex catches Sam. They swap roles, and the chase reverses.](docs/assets/classic-chase.svg)
+![Player A overtakes Player B. They swap colors, and Player B gives chase.](docs/assets/classic-chase.gif)
 
 ### Infection
 
-Every pilot you tag joins the hunt. Alex tags Sam, and **they chase Mia together.** The pilot with the most survival time across all rounds wins.
+Each pilot you tag joins the hunt. Player A tags Player B, and **both chase Player C.** The highest total survival time across all rounds wins.
 
-![Alex catches Sam while Mia escapes. Alex and Sam both go after Mia.](docs/assets/infection-chase.svg)
+![Player B turns red and joins Player A in pursuit of Player C.](docs/assets/infection-chase.svg)
 
 The host can enable **Easy Hunter** to widen the capture radius in a long chase or when the Hunter trails on score. [Explore the HUD and results](docs/tour.md) · [Arrange your HUD](docs/ui.md#edit-the-hud)
 

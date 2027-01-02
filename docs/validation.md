@@ -21,6 +21,14 @@ and repository settings describe the original experiment. For current
 instructions use the [player guide](ui.md), [update guide](application-updates.md)
 and [release rule](release-readiness.md#release-rule).
 
+## Classic loop and player labels
+
+The local Release build passed 121 desktop tests. The isolated WPF harness
+rendered 109 views, including the lobby, HUD editor and results. The two HUD
+lists share a text baseline for each row. All eleven player guides reference
+the same 384-frame Classic animation. These checks cover the presentation
+and example names only.
+
 ## `0.9.23` candidate — 2 January 2027
 
 Package checksum pending the verified release workflow.

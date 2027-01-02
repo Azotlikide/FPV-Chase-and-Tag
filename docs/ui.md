@@ -50,7 +50,7 @@ In **Classic**, **Total escape** adds up your time as Evader. In **Infection**, 
 
 | Leaderboard at top left | Players at top right |
 | --- | --- |
-| ![Local pilot leads with 01:24. Rival pilot has 00:52 and a gap of minus 32 seconds.](assets/screenshots/hud-leaderboard.png) | ![The first pilot is the Evader. The second is the Hunter.](assets/screenshots/hud-players.png) |
+| ![Player A leads with 01:24. Player B has 00:52 and a gap of minus 32 seconds.](assets/screenshots/hud-leaderboard.png) | ![Player A is the Evader. Player B is the Hunter.](assets/screenshots/hud-players.png) |
 
 Both lists follow the same score order. Find your outlined row on the left and read across to the same row on the right to check roles. Here, **−00:32** means the second pilot trails the leader by 32 seconds. Long names end in an ellipsis. A role symbol fills in for a missing portrait.
 
@@ -81,7 +81,7 @@ Find **(You)** beside your name. Each row shows the final rank, rematch readines
 
 | Two pilots | Three pilots |
 | --- | --- |
-| ![Victory with the local pilot first](assets/screenshots/result-victory.png) | ![Defeat with the local pilot second](assets/screenshots/result-defeat.png) |
+| ![Player A wins ahead of Player B](assets/screenshots/result-victory.png) | ![Player B wins ahead of Player A and Player C](assets/screenshots/result-defeat.png) |
 
 **Rematch** toggles your readiness for another round on the retained connection. **Ready for rematch** means your choice was recorded locally. A new start still requires fresh readiness and telemetry from the group. An Infection intermission advances the series and is separate from a final result.
 

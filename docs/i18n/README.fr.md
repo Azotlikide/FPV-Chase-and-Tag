@@ -24,15 +24,15 @@ En rouge, tu chasses. En bleu, tu t’échappes. Pour attraper un pilote, rappro
 
 ### Classic
 
-Alex poursuit Sam. Dès qu’Alex l’attrape, **c’est Sam qui poursuit Alex.** Le pilote qui cumule le plus de temps en fuite gagne.
+Player A poursuit Player B. Dès que Player A le rattrape, **c’est Player B qui poursuit Player A.** Le pilote qui cumule le plus de temps en fuite gagne.
 
-![Alex rattrape Sam. Les rôles s’inversent et la poursuite repart dans l’autre sens.](../assets/classic-chase.svg)
+![Player A dépasse Player B. Les couleurs s’inversent et Player B se lance à sa poursuite.](../assets/classic-chase.gif)
 
 ### Infection
 
-Chaque pilote attrapé rejoint la chasse. Alex attrape Sam et **ils poursuivent Mia ensemble.** Le pilote qui cumule le plus de temps de survie sur toutes les manches gagne.
+Chaque pilote rattrapé rejoint la chasse. Player A attrape Player B et **tous les deux poursuivent Player C.** Le pilote qui cumule le plus de temps de survie sur toutes les manches gagne.
 
-![Alex attrape Sam pendant que Mia s’échappe. Alex et Sam poursuivent alors Mia ensemble.](../assets/infection-chase.svg)
+![Player A rattrape Player B. Les deux drones rouges poursuivent alors Player C.](../assets/infection-chase.svg)
 
 **Easy Hunter** · L’hôte peut élargir le rayon de capture si la poursuite s’éternise ou si le chasseur est en retard au score.
 

@@ -84,7 +84,12 @@ foreach ($page in $guides) {
     $assets = if ($page -eq 'README.md') { 'docs/assets' } else { '../assets' }
     foreach ($mode in 'Classic', 'Infection') {
         $section = [regex]::Match($guide, "(?ms)^### $mode\r?\n(.*?)(?=^##? |^### |\z)").Groups[1].Value
-        $path = [regex]::Escape("$assets/$($mode.ToLowerInvariant())-chase.svg")
+        $file = if ($mode -eq 'Classic') { 'classic-chase.gif' } else { 'infection-chase.svg' }
+        $path = [regex]::Escape("$assets/$file")
+        $labels = if ($mode -eq 'Classic') { 'Player A', 'Player B' } else { 'Player A', 'Player B', 'Player C' }
+        foreach ($label in $labels) {
+            if (!$section.Contains($label)) { throw "Missing $label in $mode in $page." }
+        }
         if ([regex]::Matches($section, "!\[[^\]\r\n]+\]\($path\)").Count -ne 1) {
             throw "Expected a single $mode chase illustration with alternative text in $page."
         }
@@ -94,7 +99,7 @@ foreach ($page in $guides) {
     if (!$start -or !$guide.Contains('href="#' + $anchor + '"')) {
         throw "The quick start link should lead directly to the three launch steps in $page."
     }
-    if ($guide -match 'Source preview|classic\.svg|(?:classic|infection)-time\.svg|hud-leaderboard\.png|hud-players\.png' -or
+    if ($guide -match 'Source preview|classic-chase\.svg|classic\.svg|(?:classic|infection)-time\.svg|hud-leaderboard\.png|hud-players\.png' -or
         [regex]::Matches($guide, '(?m)^\d+\. ').Count -ne 3 -or [regex]::Matches($guide, '<summary>').Count -ne 7) {
         throw "Recheck the chase, launch help and six FAQ entries in $page."
     }
@@ -183,11 +188,11 @@ if ($svg.DocumentElement.LocalName -ne 'svg' -or
 }
 
 $presentation = @{
-    'classic-chase.svg' = 'F0629CF64BF7BD3A979FE304ED699963A85579FAD3B20890C6574008B371B877'
-    'infection-chase.svg' = 'A55994C482CFC3DC46D0EBF649DEFBD9AD8C6737ED0562F817C1D9B99654BC2C'
-    'hero.svg' = 'D7D82CB99091CE6056FF31D45F93AF938453B2AECC4F08488C4376D66AAA545A'
-    'social-preview.png' = '84D238F6417AF09B43372C181045DEACD676F99D5DE1838BD7AD309DC53AB606'
-    'social-preview.provenance.json' = '5C8C7504E97B1BFD81C0639849BBD789D3988AF69A9ACC415B789B82CCA85D3D'
+    'classic-chase.gif' = '40249704B22889EAC27C5FB94FCCFAEAA3BDD3EA037190B42C1887C3BF07737B'
+    'infection-chase.svg' = '7D208C7F8CB06100E5F95B56E46CA94C2373351D5636897681C5BF6942A6E7A3'
+    'hero.svg' = '6FDB31649F2C5FD33011349FA329372994C5C3BBDB63E9CF13B2FC486FDCB870'
+    'social-preview.png' = 'F6F3BCC12B64266C8823C477805C5C83C9D6956DD3E83ABACFA43C038977A790'
+    'social-preview.provenance.json' = '15ED507AA5F5740CAD2C636D508D6C5C389C30C960D99F307094A4AD72A50A8F'
 }
 foreach ($file in $presentation.Keys) {
     if ((Get-FileHash -LiteralPath (Join-Path $root "docs/assets/$file")).Hash -cne $presentation[$file]) {

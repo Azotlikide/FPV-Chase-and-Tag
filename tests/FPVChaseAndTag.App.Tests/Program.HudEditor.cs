@@ -48,6 +48,12 @@ partial class Program
         var preview = new OverlayEditPreviewViewModel();
 
         Equal(8, preview.Players.Count);
+        for (var index = 0; index < preview.Players.Count; index++)
+        {
+            var expected = "Player " + "ABCDEFGH"[index];
+            Equal(expected, preview.Players[index].DisplayName);
+            Equal(expected, preview.Leaderboard[index].DisplayName);
+        }
         Equal(8, preview.Players.Select(player => player.DisplayName).Distinct(StringComparer.Ordinal).Count());
         Equal(8, preview.Players.Select(player => player.AvatarSource).Distinct().Count());
         Equal(true, preview.Players.All(player => player.AvatarSource is not null));

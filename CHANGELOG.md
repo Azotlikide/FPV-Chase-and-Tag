@@ -4,6 +4,10 @@ All notable product changes are recorded here. Releases use `vMAJOR.MINOR.PATCH`
 
 ## [Unreleased]
 
+### Changed
+
+- Follow the Classic chase in a looping animation. The guides, lobby placeholders and HUD editor now use Player A, Player B and the remaining letters consistently. Connected players keep their own names.
+
 ## [0.9.23] - 2027-01-02
 
 ### Changed

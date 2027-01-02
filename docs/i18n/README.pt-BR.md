@@ -24,15 +24,15 @@ O vermelho persegue o azul. Para pegar outro piloto, basta chegar perto o sufici
 
 ### Classic
 
-Alex persegue Sam. Assim que Alex pega Sam, **é a vez de Sam perseguir Alex.** Ganha quem passar mais tempo fugindo.
+Player A persegue Player B. Assim que o alcança, **é a vez de Player B perseguir Player A.** Ganha quem passar mais tempo fugindo.
 
-![Alex alcança Sam. Os papéis se invertem e a perseguição muda de direção.](../assets/classic-chase.svg)
+![Player A ultrapassa Player B. Os drones trocam de cor e Player B começa a perseguir Player A.](../assets/classic-chase.gif)
 
 ### Infection
 
-Quem é pego também vira caçador. Alex pega Sam e **os dois passam a perseguir Mia.** Ganha quem somar mais tempo de sobrevivência em todas as rodadas.
+Quem é pego também vira caçador. Player A pega Player B e **os dois passam a perseguir Player C.** Ganha quem somar mais tempo de sobrevivência em todas as rodadas.
 
-![Alex pega Sam enquanto Mia escapa. Depois, Alex e Sam perseguem Mia juntos.](../assets/infection-chase.svg)
+![Player A pega Player B. Os dois drones vermelhos perseguem Player C.](../assets/infection-chase.svg)
 
 **Easy Hunter** · O anfitrião pode ampliar o raio de captura quando a perseguição se prolonga ou o caçador está atrás no placar.
 

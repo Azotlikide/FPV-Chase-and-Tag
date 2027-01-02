@@ -155,12 +155,11 @@ internal static partial class UiPreviewRenderer
     {
         string Shot(string state) => Path.Combine(folder, $"reference-{state}.png");
         var view = new Size(1280, 720);
-        var names = new[] { "Vesper", "Rook", "Mica", "Kestrel", "Nova", "Echo", "Sable", "Zephyr" };
         var totals = new[] { 84, 53, 77, 92, 67, 48, 39, 27 };
-        var players = names.Select((name, index) => new PrivateMatchPlayerSnapshot(
+        var players = totals.Select((total, index) => new PrivateMatchPlayerSnapshot(
             index == 0 ? PrivateMatchOptions.HostParticipantId : $"pilot-{index}",
-            name, index % 2 == 1, index == 1 ? PlayerRole.Hunter : PlayerRole.Evader,
-            TimeSpan.FromSeconds(index == 0 ? 17 : 0), TimeSpan.FromSeconds(30), TimeSpan.FromSeconds(totals[index]))).ToArray();
+            ParticipantViewModel.SlotName(index), index % 2 == 1, index == 1 ? PlayerRole.Hunter : PlayerRole.Evader,
+            TimeSpan.FromSeconds(index == 0 ? 17 : 0), TimeSpan.FromSeconds(30), TimeSpan.FromSeconds(total))).ToArray();
         var running = CreateOverlayState(MatchPhase.Running, OverlayMatchOutcome.Victory) with { Players = players[..4] };
         GroupDirectionIndicatorProjection Marker(int pilot, double angle, double distance) =>
             new(players[pilot].ParticipantId, angle, distance, 34 - (distance - 4) / 6,

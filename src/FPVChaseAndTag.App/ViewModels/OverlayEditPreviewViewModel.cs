@@ -255,19 +255,19 @@ internal sealed class OverlayEditPreviewViewModel : ObservableObject
     {
         var definitions = new[]
         {
-            new PilotDefinition("preview-local", "SkyRider", PlayerRole.Evader, "#1677FF", "#55B8FF", 222_800, 34_600, true, true),
-            new PilotDefinition("preview-rotorfox", "RotorFox", PlayerRole.Hunter, "#C92E45", "#FF7B62", 198_400, 32_900, false, true),
-            new PilotDefinition("preview-neonwing", "NeonWing", PlayerRole.Evader, "#7956D9", "#C084FC", 187_100, 31_400, false, false),
-            new PilotDefinition("preview-apexloop", "ApexLoop", PlayerRole.Evader, "#008F87", "#35D0BA", 174_600, 30_800, false, true),
-            new PilotDefinition("preview-vortex", "Vortex", PlayerRole.Evader, "#C66A12", "#FFB454", 160_300, 29_700, false, false),
-            new PilotDefinition("preview-bluecomet", "BlueComet", PlayerRole.Evader, "#2C63B7", "#63B3ED", 145_900, 28_900, false, true),
-            new PilotDefinition("preview-driftbee", "DriftBee", PlayerRole.Evader, "#B13F91", "#F687D4", 131_700, 27_600, false, false),
-            new PilotDefinition("preview-zerog", "ZeroG", PlayerRole.Evader, "#2E8A52", "#68D391", 116_200, 26_800, false, true),
+            new PilotDefinition("preview-local", PlayerRole.Evader, "#1677FF", "#55B8FF", 222_800, 34_600, true, true),
+            new PilotDefinition("preview-rotorfox", PlayerRole.Hunter, "#C92E45", "#FF7B62", 198_400, 32_900, false, true),
+            new PilotDefinition("preview-neonwing", PlayerRole.Evader, "#7956D9", "#C084FC", 187_100, 31_400, false, false),
+            new PilotDefinition("preview-apexloop", PlayerRole.Evader, "#008F87", "#35D0BA", 174_600, 30_800, false, true),
+            new PilotDefinition("preview-vortex", PlayerRole.Evader, "#C66A12", "#FFB454", 160_300, 29_700, false, false),
+            new PilotDefinition("preview-bluecomet", PlayerRole.Evader, "#2C63B7", "#63B3ED", 145_900, 28_900, false, true),
+            new PilotDefinition("preview-driftbee", PlayerRole.Evader, "#B13F91", "#F687D4", 131_700, 27_600, false, false),
+            new PilotDefinition("preview-zerog", PlayerRole.Evader, "#2E8A52", "#68D391", 116_200, 26_800, false, true),
         };
 
         return definitions.Select((definition, index) => new PreviewPilot(
             definition.Id,
-            definition.DisplayName,
+            ParticipantViewModel.SlotName(index),
             definition.Role,
             CreateAvatar(definition.PrimaryHex, definition.SecondaryHex, index),
             TimeSpan.FromMilliseconds(definition.TotalMilliseconds),
@@ -330,7 +330,6 @@ internal sealed class OverlayEditPreviewViewModel : ObservableObject
 
     private sealed record PilotDefinition(
         string Id,
-        string DisplayName,
         PlayerRole Role,
         string PrimaryHex,
         string SecondaryHex,

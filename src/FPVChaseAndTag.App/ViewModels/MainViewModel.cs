@@ -1781,7 +1781,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     {
         if (!_enableNetwork)
         {
-            _localDisplayName = "SkyRider";
+            _localDisplayName = ParticipantViewModel.SlotName(0);
             _localAvatarBase64 = AvatarImageService.TryCreateBundledPreviewPayload();
             _sharedDisplayName = _localDisplayName;
             _sharedAvatarBase64 = _localAvatarBase64;
@@ -1832,8 +1832,8 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         InvitationCode = "7K4M-2Q9D";
         InitializeSessionControl();
         Participants.Clear();
-        Participants.Add(new ParticipantViewModel("SkyRider", true, true, false, PrivateMatchOptions.HostParticipantId, _localAvatarBase64));
-        Participants.Add(new ParticipantViewModel("PixelFPV", false, false, true, PrivateMatchOptions.ClientParticipantId));
+        Participants.Add(new ParticipantViewModel(ParticipantViewModel.SlotName(0), true, true, false, PrivateMatchOptions.HostParticipantId, _localAvatarBase64));
+        Participants.Add(new ParticipantViewModel(ParticipantViewModel.SlotName(1), false, false, true, PrivateMatchOptions.ClientParticipantId));
         _connectedParticipantCount = 2;
         RefreshChaserOptions();
         OnPropertyChanged(nameof(PlayerCountText));

@@ -64,6 +64,7 @@ partial class Program
         Equal(24, root.GetProperty("correlationId").GetString()?.Length ?? 0);
         Equal(1, root.GetProperty("entries").GetArrayLength());
         Equal(false, json.Contains("SkyRider", StringComparison.Ordinal));
+        Equal(false, json.Contains("Player A", StringComparison.Ordinal));
         Equal(false, json.Contains("203.0.113.42", StringComparison.Ordinal));
         Equal(false, json.Contains("FPVCT-MATCH1", StringComparison.Ordinal));
         Equal(false, json.Contains(sessionId, StringComparison.Ordinal));

@@ -24,15 +24,15 @@
 
 ### Classic
 
-알렉스가 샘을 쫓습니다. 알렉스가 샘을 잡으면 **이번에는 샘이 알렉스를 쫓습니다.** 도망친 시간을 합쳐 가장 긴 사람이 이깁니다.
+Player A가 Player B를 쫓습니다. 잡는 순간 **Player B가 술래가 되어 Player A를 쫓습니다.** 도망친 시간을 합쳐 가장 긴 사람이 이깁니다.
 
-![알렉스가 샘을 잡으면 술래가 바뀌고 추격 방향도 반대로 바뀝니다.](../assets/classic-chase.svg)
+![Player A가 Player B를 추월하면 두 드론의 색이 바뀌고 Player B가 추격을 시작합니다.](../assets/classic-chase.gif)
 
 ### Infection
 
-잡힌 사람도 술래가 됩니다. 알렉스가 샘을 잡으면 **둘이 함께 미아를 쫓습니다.** 모든 라운드의 생존 시간을 합쳐 가장 긴 사람이 이깁니다.
+잡힌 사람도 술래가 됩니다. Player A가 Player B를 잡으면 **둘이 함께 Player C를 쫓습니다.** 모든 라운드의 생존 시간을 합쳐 가장 긴 사람이 이깁니다.
 
-![미아가 도망치는 동안 알렉스가 샘을 잡습니다. 이제 알렉스와 샘이 함께 미아를 쫓습니다.](../assets/infection-chase.svg)
+![Player A가 Player B를 잡습니다. 두 빨간 드론이 함께 Player C를 쫓습니다.](../assets/infection-chase.svg)
 
 **Easy Hunter** · 추격이 길어지거나 술래가 점수에서 뒤처질 때 호스트가 포획 반경을 넓히도록 설정할 수 있습니다.
 
